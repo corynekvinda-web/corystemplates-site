@@ -1,0 +1,346 @@
+{
+ "id": "lesson-03",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    18.519,
+    1.267,
+    9.741,
+    8.187
+   ],
+   "caption": "New: start fresh, build a planner or pick a template",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    27.772,
+    1.267,
+    20.976,
+    8.187
+   ],
+   "caption": "Your planner's name",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    39.48,
+    1.17,
+    20.976,
+    8.382
+   ],
+   "caption": "Page size: your tablet or paper",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.835,
+    1.267,
+    8.266,
+    8.187
+   ],
+   "caption": "Undo and redo",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    44.832,
+    1.462,
+    10.272,
+    7.797
+   ],
+   "caption": "+ Page: add a page after this one",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.349,
+    1.267,
+    9.415,
+    8.187
+   ],
+   "caption": "Snap: line boxes up on a grid",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    42.081,
+    1.267,
+    15.922,
+    8.187
+   ],
+   "caption": "Test Links: tap your links like in the PDF",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.905,
+    1.462,
+    16.132,
+    7.797
+   ],
+   "caption": "Build a Planner: a whole year, month or week",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    50.49,
+    1.462,
+    5.366,
+    7.797
+   ],
+   "caption": "Menu: Restyle, My Projects, themes and more",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    56.235,
+    1.267,
+    9.28,
+    8.187
+   ],
+   "caption": "Save: an editable copy of your planner",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    64.539,
+    1.267,
+    9.316,
+    8.187
+   ],
+   "caption": "Load: open a planner you saved",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    72.879,
+    1.462,
+    10.745,
+    7.797
+   ],
+   "caption": "Export: your linked PDF",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    82.649,
+    1.267,
+    16.62,
+    8.187
+   ],
+   "caption": "How to use this: help any time",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0,
+    9.747,
+    12.397,
+    9.747
+   ],
+   "caption": "Widgets: boxes you can add",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    10.934,
+    9.747,
+    13.131,
+    9.747
+   ],
+   "caption": "Pages: every page, drag to reorder",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 2112,
+   "h": 1320,
+   "hot": [
+    0,
+    20.303,
+    27.746,
+    79.697
+   ],
+   "caption": "Click a page to open it",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    22.601,
+    9.747,
+    13.129,
+    9.747
+   ],
+   "caption": "Symbols: icons for your pages",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 2880,
+   "h": 1800,
+   "hot": [
+    0,
+    9.889,
+    20.347,
+    90.111
+   ],
+   "caption": "Click one to add it",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 2880,
+   "h": 1800,
+   "hot": [
+    0,
+    9.889,
+    20.347,
+    90.111
+   ],
+   "caption": "Click a box to add it to the page",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    35.854,
+    11.014,
+    15.023,
+    6.628
+   ],
+   "caption": "Flip through your pages",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.37,
+    10.819,
+    18.874,
+    7.018
+   ],
+   "caption": "Zoom in, zoom out, or Fit",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s22.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    8.705,
+    40.088,
+    85.041
+   ],
+   "caption": "The page you are designing",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s23.jpg",
+   "w": 2406,
+   "h": 1504,
+   "hot": [
+    37.772,
+    8.511,
+    20.2,
+    82.952
+   ],
+   "caption": "Click a box to select it",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s24.jpg",
+   "w": 2406,
+   "h": 1504,
+   "hot": [
+    37.772,
+    8.511,
+    20.2,
+    82.952
+   ],
+   "caption": "Drag to move it, corners to resize",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s25.jpg",
+   "w": 2880,
+   "h": 1800,
+   "hot": [
+    77.361,
+    5.556,
+    22.639,
+    94.444
+   ],
+   "caption": "Box settings: text, colors, borders and more",
+   "chapter": "A tour of the builder"
+  },
+  {
+   "img": "img/s26.jpg",
+   "w": 2880,
+   "h": 1800,
+   "hot": [
+    77.361,
+    5.556,
+    22.639,
+    94.444
+   ],
+   "caption": "Page settings: size, background, section",
+   "chapter": "A tour of the builder"
+  }
+ ],
+ "next": null
+}
