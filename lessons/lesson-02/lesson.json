@@ -1,0 +1,294 @@
+{
+ "id": "lesson-02",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 2136,
+   "h": 1334,
+   "hot": [
+    30.805,
+    45.446,
+    38.39,
+    7.721
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    28.293,
+    74.123,
+    17.315,
+    7.895
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    48.554,
+    59.795,
+    10.779,
+    8.967
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 2012,
+   "h": 1258,
+   "hot": [
+    36.779,
+    28.219,
+    45.129,
+    6.995
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    22.927,
+    45.906,
+    54.146,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2012,
+   "h": 1258,
+   "hot": [
+    51.623,
+    42.846,
+    15.44,
+    9.857
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 2012,
+   "h": 1258,
+   "hot": [
+    74.438,
+    80.684,
+    7.471,
+    6.359
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    42.081,
+    1.267,
+    15.922,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    39.024,
+    61.91,
+    21.951,
+    9.981
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    34.927,
+    38.558,
+    30.146,
+    22.807
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    19.646,
+    46.628,
+    60.707,
+    6.569
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    46.415,
+    27.29,
+    7.098,
+    9.981
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    47.976,
+    41.891,
+    4.024,
+    16.257
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    44.634,
+    27.29,
+    10.683,
+    9.298
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.907,
+    1.267,
+    16.075,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    10.934,
+    9.747,
+    13.131,
+    9.747
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.488,
+    43.665,
+    34.024,
+    12.671
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    62.073,
+    46.004,
+    36.951,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    24.512,
+    49.61,
+    50.976,
+    8.967
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    64.889,
+    60.721,
+    10.598,
+    8.577
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    72.879,
+    1.462,
+    10.745,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  },
+  {
+   "img": "img/s22.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    24.024,
+    42.727,
+    51.951,
+    9.357
+   ],
+   "caption": "",
+   "chapter": "Building a notebook"
+  }
+ ],
+ "next": null
+}
