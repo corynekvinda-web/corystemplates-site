@@ -1,0 +1,216 @@
+{
+ "id": "widgets-07",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    67.836,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    35.049,
+    30.955,
+    29.805,
+    37.817
+   ],
+   "caption": "Drag it to the top, and size it to fill the space",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 2254,
+   "h": 1408,
+   "hot": [
+    93.075,
+    79.474,
+    2.218,
+    3.551
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    23.702,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    71.758,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 2044,
+   "h": 1278,
+   "hot": [
+    78.767,
+    43.818,
+    15.02,
+    5.947
+   ],
+   "caption": "Year: 2027",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 2344,
+   "h": 1464,
+   "hot": [
+    86.22,
+    40.164,
+    13.097,
+    5.191
+   ],
+   "caption": "Month: 3 is March",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    42.081,
+    1.267,
+    15.922,
+    8.187
+   ],
+   "caption": "A date with its own page is a link. Turn on Test Links",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.085,
+    44.971,
+    9.829,
+    9.981
+   ],
+   "caption": "Tap the 17th",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.907,
+    1.267,
+    16.075,
+    8.187
+   ],
+   "caption": "Wednesday's page. Turn Test Links off",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    82.943,
+    33.537,
+    15.497
+   ],
+   "caption": "The Week Strip links each day of a week the same way",
+   "chapter": "Widgets: the Month Calendar"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    8.705,
+    40.088,
+    85.041
+   ],
+   "caption": "The finished March page",
+   "chapter": "Widgets: the Month Calendar"
+  }
+ ],
+ "next": null
+}
