@@ -1,0 +1,255 @@
+{
+ "id": "widgets-01",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    39.961,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1882,
+   "h": 1176,
+   "hot": [
+    37.45,
+    10.85,
+    25.08,
+    78.231
+   ],
+   "caption": "Drag it under the divider, on the left",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 2312,
+   "h": 1444,
+   "hot": [
+    93.249,
+    87.742,
+    2.163,
+    3.463
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    36.489,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    74.402,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    32.723,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.779,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 2210,
+   "h": 1380,
+   "hot": [
+    75.928,
+    32.464,
+    13.891,
+    5.507
+   ],
+   "caption": "Start Hr: when your day begins. Type 7",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 2316,
+   "h": 1448,
+   "hot": [
+    86.054,
+    35.773,
+    13.256,
+    5.249
+   ],
+   "caption": "End Hr: when it stops. 21 is 9 PM",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 2210,
+   "h": 1380,
+   "hot": [
+    75.928,
+    40.29,
+    13.891,
+    5.652
+   ],
+   "caption": "Interval: the time in each row",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 2210,
+   "h": 1380,
+   "hot": [
+    76.561,
+    54.203,
+    12.986,
+    6.087
+   ],
+   "caption": "60 minutes: one row an hour",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 2016,
+   "h": 1260,
+   "hot": [
+    78.472,
+    55.238,
+    15.228,
+    6.19
+   ],
+   "caption": "Interval",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 2006,
+   "h": 1254,
+   "hot": [
+    79.362,
+    66.029,
+    14.307,
+    6.699
+   ],
+   "caption": "Back to 30 minutes",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 2316,
+   "h": 1448,
+   "hot": [
+    86.054,
+    40.608,
+    13.256,
+    5.249
+   ],
+   "caption": "Row Spacing: 28 fills the column",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 2672,
+   "h": 1670,
+   "hot": [
+    76.722,
+    38.982,
+    1.871,
+    2.994
+   ],
+   "caption": "Use 24-Hour Military Clock, if you like",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 2672,
+   "h": 1670,
+   "hot": [
+    76.722,
+    38.982,
+    1.871,
+    2.994
+   ],
+   "caption": "We leave it off",
+   "chapter": "Widgets: the Schedule"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    7.421,
+    40.088,
+    85.041
+   ],
+   "caption": "Your schedule, 7 AM to 9 PM",
+   "chapter": "Widgets: the Schedule"
+  }
+ ],
+ "next": null
+}
