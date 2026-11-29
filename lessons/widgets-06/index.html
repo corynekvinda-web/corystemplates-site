@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn BLOC Planner · BLOC Planner lessons</title>
+<meta name="theme-color" content="#0a1220">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(../assets/fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#f4f1ea;--gold:#e2c48c;--dim:#b0b8c6;--night:#060a14;--line:rgba(226,196,140,.22);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.5;min-height:100vh;
+  background:radial-gradient(1200px 700px at 50% -10%,#1a2a48 0%,rgba(26,42,72,0) 70%),var(--night);background-attachment:fixed}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 6px}
+header a{color:var(--dim);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+header a:hover{color:var(--gold)}
+.brand{font-family:var(--serif);font-weight:600;font-size:24px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:18px 0 4px}
+.sub{color:var(--dim);margin:0 0 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.col{min-width:0}
+.lid{position:relative;padding:2.1% 2.1% 2.6%;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#2b3140 0%,#161a24 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6)}
+.lid::before{content:"";position:absolute;top:.9%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#0a0d14;box-shadow:0 0 0 1.5px #232938}
+.base{position:relative;height:16px;margin:0 -3.2%;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#4a5164 0%,#262b39 55%,#161a24 100%);box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.base::after{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(#10131b,#1d212d)}
+.stage{position:relative;border-radius:5px;overflow:hidden;background:#0b1120;aspect-ratio:16/10;user-select:none;-webkit-user-select:none}
+.tabs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:rgba(18,28,48,.72);overflow:hidden}
+.tabs li+li{border-top:1px solid rgba(255,255,255,.06)}
+.tabs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;padding:12px 16px;cursor:pointer;color:var(--dim);font:500 14.5px/1.35 var(--sans)}
+.tabs button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tabs .n{font-family:var(--serif);font-size:21px;font-weight:600;color:rgba(226,196,140,.55);text-align:center}
+.tabs .k{font-size:11px;color:#7d889c}
+.tabs button[aria-current="true"]{background:rgba(226,196,140,.1);color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.tabs button[aria-current="true"] .n{color:var(--gold)}
+.tabs button.past .n{color:rgba(226,196,140,.85)}
+@media (max-width:1020px){.layout{grid-template-columns:1fr;gap:22px}}
+@media (max-width:640px){.lid{padding:2.4% 2.4% 3%;border-radius:12px 12px 6px 6px}.lid::before{display:none}.base{height:10px;margin:0 -3%;border-radius:0 0 14px 14px}}
+.stage img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .18s ease}
+.stage.fading img{opacity:.15}
+.hot{position:absolute;border-radius:10px;cursor:pointer;
+  box-shadow:0 0 0 3px var(--gold),0 0 0 9999px rgba(4,8,16,.28);transition:box-shadow .2s}
+.hot::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:3px solid var(--gold);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.hot:hover{box-shadow:0 0 0 4px #f3dcae,0 0 0 9999px rgba(4,8,16,.18)}
+.stage.nudge .hot{animation:nudge .5s}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(80%,640px);background:rgba(6,10,20,.88);
+  border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:15px;font-weight:500;text-align:center;pointer-events:none}
+.cap:empty{display:none}
+.cap2{display:none;margin:12px 0 0;font-size:15px;font-weight:500;color:var(--ink)}
+.cap2:empty{display:none!important}
+.bar{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.count{color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-right:auto}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 15px/1 var(--sans);
+  padding:12px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.btn:hover{background:rgba(226,196,140,.12);border-color:rgba(226,196,140,.5)}
+.btn[disabled]{opacity:.35;cursor:default;background:none}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#0a1220;font-weight:600}
+.progress{height:3px;background:rgba(255,255,255,.1);margin-top:14px;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.hint{color:#8691a5;font-size:13px;margin:12px 0 40px}
+kbd{font:500 12px var(--sans);border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--dim)}
+/* autoplay: a pointer glides to the outlined box and clicks it */
+.ptr{position:absolute;left:50%;top:92%;width:26px;height:26px;margin:-3px 0 0 -5px;pointer-events:none;z-index:5;
+  transition:left .75s cubic-bezier(.45,.05,.25,1),top .75s cubic-bezier(.45,.05,.25,1),opacity .2s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.ptr.press{transform:scale(.82);transition:left .75s cubic-bezier(.45,.05,.25,1),top .75s cubic-bezier(.45,.05,.25,1),transform .12s}
+.ripple{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;z-index:4;animation:ripple .55s ease-out forwards}
+@keyframes ripple{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4)}}
+.hot.flash{box-shadow:0 0 0 5px #fff1d0,0 0 0 9999px rgba(4,8,16,.12)}
+@media (max-width:640px){.cap{display:none!important}.cap2{display:block}.ptr{width:18px;height:18px}.hint .keys{display:none}.cap{font-size:13px;bottom:8px;padding:7px 14px}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">BLOC Planner</div><a href="../index.html">All lessons</a></header>
+<main class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <div class="layout"><div class="col">
+  <div class="lid"><div class="stage" id="stage">
+    <img id="shot" alt="" draggable="false">
+    <div class="hot" id="hot" role="button" tabindex="0" aria-label="Click here to go to the next step"></div>
+    <div class="cap" id="cap"></div>
+    <svg class="ptr" id="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9.5-7.3 1.6L9.6 20z" fill="#fff" stroke="#0a1220" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div></div><div class="base" aria-hidden="true"></div>
+  <p class="cap2" id="cap2" aria-live="polite"></p>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <button class="btn" id="back" type="button">&larr; Back</button>
+    <button class="btn primary" id="next" type="button">Next &rarr;</button>
+    <button class="btn" id="play" type="button">Pause</button>
+    <button class="btn" id="restart" type="button">Start over</button>
+  </div>
+  </div>
+  <ol class="tabs" id="tabs" aria-label="Parts of this lesson"></ol>
+  </div>
+  <p class="hint">The lesson plays by itself. Click the outlined spot to skip ahead, or Pause and go at your own pace. <span class="keys">Arrow keys <kbd>&larr;</kbd> <kbd>&rarr;</kbd> work too.</span></p>
+</main>
+<script>
+(function () {
+  var L = {"id":"widgets-06","title":"Learn BLOC Planner","subtitle":"Watch each click, or pause and follow along in the app.","steps":[{"img":"img/s01.jpg","w":1640,"h":1026,"hot":[0.732,42.105,33.537,15.497],"caption":"","chapter":"Widgets: the Habit Tracker"},{"img":"img/s02.jpg","w":1640,"h":1026,"hot":[20.537,34.464,58.829,30.994],"caption":"Drag it above the goals, full width","chapter":"Widgets: the Habit Tracker"},{"img":"img/s03.jpg","w":2288,"h":1430,"hot":[93.178,76.993,2.185,3.497],"caption":"No fill","chapter":"Widgets: the Habit Tracker"},{"img":"img/s04.jpg","w":1640,"h":1026,"hot":[80,46.004,4.878,7.797],"caption":"","chapter":"Widgets: the Habit Tracker"},{"img":"img/s05.jpg","w":2058,"h":1286,"hot":[67.195,41.466,3.752,6.005],"caption":"Deep teal","chapter":"Widgets: the Habit Tracker"},{"img":"img/s06.jpg","w":2058,"h":1286,"hot":[78.892,79.379,7.891,7.465],"caption":"","chapter":"Widgets: the Habit Tracker"},{"img":"img/s07.jpg","w":1640,"h":1026,"hot":[80,47.953,4.878,7.797],"caption":"","chapter":"Widgets: the Habit Tracker"},{"img":"img/s08.jpg","w":2058,"h":1286,"hot":[83.04,32.723,3.752,6.005],"caption":"Sand border","chapter":"Widgets: the Habit Tracker"},{"img":"img/s09.jpg","w":2058,"h":1286,"hot":[78.892,80.779,7.891,7.465],"caption":"","chapter":"Widgets: the Habit Tracker"},{"img":"img/s10.jpg","w":2078,"h":1300,"hot":[79.115,27.692,14.774,6],"caption":"Tracking Span: a week or a month","chapter":"Widgets: the Habit Tracker"},{"img":"img/s11.jpg","w":2068,"h":1292,"hot":[79.981,32.663,13.878,6.502],"caption":"31-Day Monthly","chapter":"Widgets: the Habit Tracker"},{"img":"img/s12.jpg","w":2378,"h":1486,"hot":[86.417,30.552,12.91,5.114],"caption":"Row Spacing: 34, so they fit","chapter":"Widgets: the Habit Tracker"},{"img":"img/s13.jpg","w":2378,"h":1486,"hot":[73.844,37.55,25.484,12.651],"caption":"Habits: one per line","chapter":"Widgets: the Habit Tracker"},{"img":"img/s14.jpg","w":2742,"h":1714,"hot":[29.92,7.421,40.088,85.041],"caption":"A month of habits","chapter":"Widgets: the Habit Tracker"}],"next":null};
+  var shot = document.getElementById('shot'), hot = document.getElementById('hot'), stage = document.getElementById('stage');
+  var cap = document.getElementById('cap'), count = document.getElementById('count'), prog = document.getElementById('prog');
+  var back = document.getElementById('back'), next = document.getElementById('next'), N = L.steps.length, cur = -1;
+  document.getElementById('title').textContent = L.title; document.getElementById('subtitle').textContent = L.subtitle || '';
+  var ptr = document.getElementById('ptr'), playBtn = document.getElementById('play');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing = !reduce, onScreen = true, token = 0;
+  var T = { look: 550, glide: 750, settle: 300, press: 300, first: 1200 };   // about 2 s a step; longer when there's a caption to read
+  function later(ms, fn) { var t = token; setTimeout(function () { if (t === token && playing && onScreen && !document.hidden) fn(); }, ms); }
+  function setPlay() { playBtn.textContent = playing ? 'Pause' : 'Play'; playBtn.setAttribute('aria-label', playing ? 'Pause the lesson' : 'Play the lesson'); }
+  // one step on its own: look, glide the pointer to the outlined box, click it, move on
+  function schedule() {
+    token++; if (!playing) return;
+    var s = L.steps[cur];
+    // a step with a caption waits long enough to read it (about 280 ms a word, on top of a 1.5 s pause)
+    var words = (s.caption || '').trim().split(/\s+/).filter(Boolean).length;
+    var look = words ? Math.max(T.look, 1500 + words * 280) : T.look;
+    later(cur === 0 ? Math.max(T.first, look) : look, function () {
+      ptr.style.left = (s.hot[0] + s.hot[2] / 2) + '%'; ptr.style.top = (s.hot[1] + s.hot[3] / 2) + '%';
+      later(T.glide + T.settle, function () {
+        ptr.classList.add('press'); hot.classList.add('flash');
+        var r = document.createElement('div'); r.className = 'ripple'; r.style.left = ptr.style.left; r.style.top = ptr.style.top; stage.appendChild(r); setTimeout(function () { r.remove(); }, 600);
+        later(T.press, function () { ptr.classList.remove('press'); hot.classList.remove('flash'); go(cur + 1); });
+      });
+    });
+  }
+  playBtn.onclick = function () { playing = !playing; setPlay(); schedule(); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { var was = onScreen; onScreen = en[0].isIntersecting; if (onScreen && !was) schedule(); }, { threshold: .3 }).observe(stage);
+  var tabs = document.getElementById('tabs'), groups = [];
+  L.steps.forEach(function (s, i) { var c = s.chapter || ''; if (!groups.length || groups[groups.length - 1].name !== c) groups.push({ name: c, first: i, n: 0 }); groups[groups.length - 1].n++; });
+  tabs.innerHTML = groups.map(function (g, k) { return '<li><button type="button" data-first="' + g.first + '"><span class="n">' + (k + 1) + '</span><span>' + (g.name || ('Steps ' + (g.first + 1) + '–' + (g.first + g.n))) + '</span><span class="k">' + g.n + '</span></button></li>'; }).join('');
+  var tabBtns = [].slice.call(tabs.querySelectorAll('button'));
+  tabBtns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.first);
+    var r = stage.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }); });
+  function markTab(i) { var k = -1; groups.forEach(function (g, j) { if (i >= g.first) k = j; }); tabBtns.forEach(function (b, j) { if (j === k && i < N) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); b.classList.toggle('past', j < k || i >= N); }); }
+  var pre = {}; function preload(i) { if (i >= 0 && i < N && !pre[i]) { pre[i] = new Image(); pre[i].src = L.steps[i].img; } }
+  function place(s) { var h = s.hot; hot.style.left = h[0] + '%'; hot.style.top = h[1] + '%'; hot.style.width = h[2] + '%'; hot.style.height = h[3] + '%'; }
+  function go(i) {
+    if (i >= N) i = 0;
+    i = Math.max(0, Math.min(N - 1, i)); stage.classList.remove('finished');
+    var s = L.steps[i], first = cur < 0; cur = i;
+    count.textContent = 'Step ' + (i + 1) + ' of ' + N; prog.style.width = (i / N * 100) + '%';
+    back.disabled = i === 0; next.disabled = false; markTab(i);
+    var show = function () { shot.src = s.img; shot.width = s.w; shot.height = s.h; place(s); cap.textContent = s.caption || ''; document.getElementById('cap2').textContent = s.caption || ''; stage.classList.remove('fading'); };
+    if (first) show(); else { stage.classList.add('fading'); setTimeout(show, 140); }
+    preload(i + 1); preload(i + 2);
+    if (history.replaceState) history.replaceState(null, '', '#step-' + (i + 1));
+    schedule();
+  }
+  hot.addEventListener('click', function (e) { e.stopPropagation(); go(cur + 1); });
+  hot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(cur + 1); } });
+  shot.addEventListener('click', function () { stage.classList.remove('nudge'); void stage.offsetWidth; stage.classList.add('nudge'); });
+  back.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+  document.getElementById('restart').onclick = function () { go(0); };
+  document.addEventListener('keydown', function (e) { if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+  setPlay();
+  var m = /^#step-(\d+)$/.exec(location.hash); go(m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0);
+})();
+</script>
+</body>
+</html>

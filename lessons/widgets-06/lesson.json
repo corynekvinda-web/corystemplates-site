@@ -1,0 +1,190 @@
+{
+ "id": "widgets-06",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    42.105,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    20.537,
+    34.464,
+    58.829,
+    30.994
+   ],
+   "caption": "Drag it above the goals, full width",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 2288,
+   "h": 1430,
+   "hot": [
+    93.178,
+    76.993,
+    2.185,
+    3.497
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    41.466,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    79.379,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    47.953,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    32.723,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.779,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 2078,
+   "h": 1300,
+   "hot": [
+    79.115,
+    27.692,
+    14.774,
+    6
+   ],
+   "caption": "Tracking Span: a week or a month",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 2068,
+   "h": 1292,
+   "hot": [
+    79.981,
+    32.663,
+    13.878,
+    6.502
+   ],
+   "caption": "31-Day Monthly",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 2378,
+   "h": 1486,
+   "hot": [
+    86.417,
+    30.552,
+    12.91,
+    5.114
+   ],
+   "caption": "Row Spacing: 34, so they fit",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 2378,
+   "h": 1486,
+   "hot": [
+    73.844,
+    37.55,
+    25.484,
+    12.651
+   ],
+   "caption": "Habits: one per line",
+   "chapter": "Widgets: the Habit Tracker"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    7.421,
+    40.088,
+    85.041
+   ],
+   "caption": "A month of habits",
+   "chapter": "Widgets: the Habit Tracker"
+  }
+ ],
+ "next": null
+}
