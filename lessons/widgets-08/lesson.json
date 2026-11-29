@@ -1,0 +1,567 @@
+{
+ "id": "widgets-08",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    44.832,
+    1.462,
+    10.272,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1888,
+   "h": 1180,
+   "hot": [
+    37.354,
+    17.034,
+    25.212,
+    6.78
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    10.934,
+    9.747,
+    13.131,
+    9.747
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.488,
+    43.665,
+    34.024,
+    12.671
+   ],
+   "caption": "Drag it to the top",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.488,
+    42.105,
+    34.024,
+    15.595
+   ],
+   "caption": "Open the daily page",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    63.415,
+    46.394,
+    28.226,
+    7.018
+   ],
+   "caption": "Apply to All Pages: the same paper everywhere",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.488,
+    43.665,
+    34.024,
+    12.671
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    19.561,
+    27.29,
+    60.878,
+    11.072
+   ],
+   "caption": "Click the header",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    90.482,
+    56.238,
+    3.049,
+    4.873
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80.305,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.438,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal text",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    79.135,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 2190,
+   "h": 1368,
+   "hot": [
+    72.603,
+    66.996,
+    25.662,
+    5.702
+   ],
+   "caption": "Heading font",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 2180,
+   "h": 1362,
+   "hot": [
+    72.936,
+    75.073,
+    24.862,
+    6.167
+   ],
+   "caption": "Playfair",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    63.415,
+    42.105,
+    34.268,
+    5.458
+   ],
+   "caption": "Text size: bigger",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 2206,
+   "h": 1378,
+   "hot": [
+    71.804,
+    42.671,
+    27.471,
+    5.515
+   ],
+   "caption": "Clear the small caption",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 2206,
+   "h": 1378,
+   "hot": [
+    71.804,
+    19.594,
+    27.471,
+    6.096
+   ],
+   "caption": "Title: Contents",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 2374,
+   "h": 1484,
+   "hot": [
+    29.014,
+    8.679,
+    42.056,
+    82.749
+   ],
+   "caption": "Now the contents box",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 2374,
+   "h": 1484,
+   "hot": [
+    29.014,
+    8.679,
+    42.056,
+    82.749
+   ],
+   "caption": "Move it under the header, and stretch it down the page",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    93.142,
+    66.878,
+    2.197,
+    3.516
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s22.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s23.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s24.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s25.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    28.524,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s26.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    76.58,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s27.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    72.671,
+    16.878,
+    26.626,
+    5.485
+   ],
+   "caption": "Index Scope: which pages are listed",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s28.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    73.111,
+    26.16,
+    25.747,
+    5.907
+   ],
+   "caption": "All Other Pages",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s29.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    72.671,
+    16.878,
+    26.626,
+    5.485
+   ],
+   "caption": "Index Scope",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s30.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    73.111,
+    30.38,
+    25.747,
+    5.907
+   ],
+   "caption": "Filter by Section Tag",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s31.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    72.671,
+    24.895,
+    26.626,
+    5.485
+   ],
+   "caption": "Target Section",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s32.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    73.111,
+    55.274,
+    25.747,
+    5.907
+   ],
+   "caption": "Just the daily pages",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s33.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    72.671,
+    16.878,
+    26.626,
+    5.485
+   ],
+   "caption": "Index Scope",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s34.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    73.111,
+    34.599,
+    25.747,
+    5.907
+   ],
+   "caption": "Pick Specific Pages",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s35.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    78.822,
+    23.84,
+    2.197,
+    3.516
+   ],
+   "caption": "Tick the pages you want",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s36.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    72.671,
+    16.878,
+    26.626,
+    5.485
+   ],
+   "caption": "Index Scope",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s37.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    73.111,
+    21.941,
+    25.747,
+    5.907
+   ],
+   "caption": "Back to Pages After This Index",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s38.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    78.383,
+    22.855,
+    2.197,
+    3.516
+   ],
+   "caption": "Show Section Tags: on or off",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s39.jpg",
+   "w": 2276,
+   "h": 1422,
+   "hot": [
+    78.383,
+    22.855,
+    2.197,
+    3.516
+   ],
+   "caption": "We leave them on",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s40.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    42.081,
+    1.267,
+    15.922,
+    8.187
+   ],
+   "caption": "Turn on Test Links",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s41.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    19.988,
+    46.628,
+    60.024,
+    6.569
+   ],
+   "caption": "Every line jumps to its page",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s42.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.907,
+    1.267,
+    16.075,
+    8.187
+   ],
+   "caption": "Turn Test Links off",
+   "chapter": "Widgets: a contents page"
+  },
+  {
+   "img": "img/s43.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    8.705,
+    40.088,
+    85.041
+   ],
+   "caption": "Your planner: a contents page, a daily page and a month page",
+   "chapter": "Widgets: a contents page"
+  }
+ ],
+ "next": null
+}
