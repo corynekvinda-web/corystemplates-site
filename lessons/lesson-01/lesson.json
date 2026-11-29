@@ -1,0 +1,297 @@
+{
+ "id": "lesson-01",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 2136,
+   "h": 1334,
+   "hot": [
+    30.805,
+    38.325,
+    38.39,
+    7.721
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    16.707,
+    36.16,
+    66.585,
+    8.967
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    16.707,
+    45.322,
+    66.585,
+    9.162
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    17.317,
+    45.906,
+    65.366,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    33.293,
+    45.322,
+    33.293,
+    9.162
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    33.902,
+    45.906,
+    32.073,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    16.707,
+    44.152,
+    66.585,
+    11.696
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    16.707,
+    45.322,
+    66.585,
+    9.162
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    17.317,
+    45.906,
+    65.366,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    16.707,
+    46.491,
+    66.585,
+    8.382
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    17.317,
+    45.809,
+    65.366,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.572,
+    61.891,
+    8.977,
+    7.407
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.364,
+    84.211,
+    17.172,
+    8.577
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    48.554,
+    59.795,
+    10.779,
+    8.967
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.901,
+    11.209,
+    4.047,
+    6.238
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    42.081,
+    1.267,
+    15.922,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    39.817,
+    37.251,
+    20.415,
+    5.614
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    45.036,
+    42.675,
+    9.927,
+    14.579
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    46.659,
+    27.29,
+    6.756,
+    9.708
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    41.907,
+    1.267,
+    16.075,
+    8.187
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    72.879,
+    1.462,
+    10.745,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  },
+  {
+   "img": "img/s22.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    24.024,
+    42.727,
+    51.951,
+    9.357
+   ],
+   "caption": "",
+   "chapter": "Building your first planner"
+  }
+ ],
+ "next": {
+  "href": "../lesson-02/index.html",
+  "title": "Build a notebook"
+ }
+}
