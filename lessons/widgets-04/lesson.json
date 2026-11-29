@@ -1,0 +1,281 @@
+{
+ "id": "widgets-04",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    52.729,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    35.098,
+    43.353,
+    29.805,
+    40.546
+   ],
+   "caption": "Drag it into the space at the bottom right",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1696,
+   "h": 1060,
+   "hot": [
+    90.796,
+    57.642,
+    2.948,
+    4.717
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    32.567,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.623,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1966,
+   "h": 1228,
+   "hot": [
+    68.362,
+    10.423,
+    30.824,
+    6.352
+   ],
+   "caption": "Paper Pattern",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1776,
+   "h": 1110,
+   "hot": [
+    65.541,
+    12.072,
+    32.995,
+    7.568
+   ],
+   "caption": "College Ruled: lines to write on",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1966,
+   "h": 1228,
+   "hot": [
+    68.362,
+    10.423,
+    30.824,
+    6.352
+   ],
+   "caption": "Paper Pattern",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1776,
+   "h": 1110,
+   "hot": [
+    65.541,
+    14.775,
+    32.995,
+    7.568
+   ],
+   "caption": "Engineering Graph: a full grid",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1966,
+   "h": 1228,
+   "hot": [
+    68.362,
+    10.423,
+    30.824,
+    6.352
+   ],
+   "caption": "Paper Pattern",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 1776,
+   "h": 1110,
+   "hot": [
+    65.541,
+    17.477,
+    32.995,
+    7.568
+   ],
+   "caption": "Cornell Notes: cues and a summary",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 1966,
+   "h": 1228,
+   "hot": [
+    68.362,
+    10.423,
+    30.824,
+    6.352
+   ],
+   "caption": "Paper Pattern",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 1850,
+   "h": 1156,
+   "hot": [
+    66.919,
+    11.073,
+    31.676,
+    7.266
+   ],
+   "caption": "Dot Grid: sketches and lists",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 1782,
+   "h": 1114,
+   "hot": [
+    67.34,
+    11.49,
+    17.228,
+    6.822
+   ],
+   "caption": "Lines: how tall the notes are",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    81.915,
+    11.47,
+    17.189,
+    6.81
+   ],
+   "caption": "Grid Spacing: smaller fits more",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    81.915,
+    18.1,
+    17.189,
+    6.81
+   ],
+   "caption": "Back to 20",
+   "chapter": "Widgets: Notes"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    7.421,
+    40.088,
+    85.041
+   ],
+   "caption": "The finished daily page",
+   "chapter": "Widgets: Notes"
+  }
+ ],
+ "next": null
+}
