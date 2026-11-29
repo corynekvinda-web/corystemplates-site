@@ -1,0 +1,203 @@
+{
+ "id": "widgets-03",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    43.275,
+    33.537,
+    13.255
+   ],
+   "caption": "",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    35.098,
+    30.994,
+    29.805,
+    37.817
+   ],
+   "caption": "Drag it under The Big Three",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1696,
+   "h": 1060,
+   "hot": [
+    90.796,
+    81.415,
+    2.948,
+    4.717
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    32.567,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.623,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    68.78,
+    22.417,
+    18.72,
+    7.407
+   ],
+   "caption": "Row Count: type 12 to add lines",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1670,
+   "h": 1044,
+   "hot": [
+    68.503,
+    12.261,
+    18.383,
+    7.28
+   ],
+   "caption": "Our page fits 9",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    65.174,
+    30.108,
+    33.931,
+    6.989
+   ],
+   "caption": "Check Style: square or circle",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1776,
+   "h": 1110,
+   "hot": [
+    65.541,
+    41.982,
+    32.995,
+    7.568
+   ],
+   "caption": "Circle Bullet",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    81.915,
+    22.222,
+    17.189,
+    6.81
+   ],
+   "caption": "Row Spacing: 30",
+   "chapter": "Widgets: the To-Do list"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    7.421,
+    40.088,
+    85.041
+   ],
+   "caption": "A to-do list with round checkboxes",
+   "chapter": "Widgets: the To-Do list"
+  }
+ ],
+ "next": null
+}
