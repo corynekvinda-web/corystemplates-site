@@ -1,0 +1,190 @@
+{
+ "id": "widgets-02",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    42.203,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    35.098,
+    34.464,
+    29.805,
+    30.994
+   ],
+   "caption": "Drag it to the top of the right column",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 1948,
+   "h": 1218,
+   "hot": [
+    91.987,
+    85.304,
+    2.567,
+    4.105
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    42.788,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    23.702,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    71.758,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    68.78,
+    54.971,
+    18.72,
+    7.407
+   ],
+   "caption": "Priority Slots: type 7 to add lines",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    68.78,
+    48.148,
+    18.72,
+    7.407
+   ],
+   "caption": "Type 3 to remove lines",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    81.915,
+    52.688,
+    17.189,
+    6.81
+   ],
+   "caption": "Row Spacing: 56 gives each line room",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 1786,
+   "h": 1116,
+   "hot": [
+    65.174,
+    24.194,
+    33.931,
+    7.527
+   ],
+   "caption": "Rename it: The Big Three",
+   "chapter": "Widgets: Top Priorities"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    8.705,
+    40.088,
+    85.041
+   ],
+   "caption": "Three priorities",
+   "chapter": "Widgets: Top Priorities"
+  }
+ ],
+ "next": null
+}
