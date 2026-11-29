@@ -1,0 +1,294 @@
+{
+ "id": "widgets-05",
+ "title": "Learn BLOC Planner",
+ "subtitle": "Watch each click, or pause and follow along in the app.",
+ "steps": [
+  {
+   "img": "img/s01.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    0.732,
+    42.203,
+    33.537,
+    15.497
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s02.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    20.537,
+    30.955,
+    58.829,
+    37.817
+   ],
+   "caption": "Drag it to the bottom, full width",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s03.jpg",
+   "w": 2288,
+   "h": 1430,
+   "hot": [
+    93.178,
+    39.231,
+    2.185,
+    3.497
+   ],
+   "caption": "No fill",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s04.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s05.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    67.195,
+    44.576,
+    3.752,
+    6.005
+   ],
+   "caption": "Deep teal",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s06.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    82.489,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s07.jpg",
+   "w": 1640,
+   "h": 1026,
+   "hot": [
+    80,
+    46.004,
+    4.878,
+    7.797
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s08.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    83.04,
+    32.645,
+    3.752,
+    6.005
+   ],
+   "caption": "Sand border",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s09.jpg",
+   "w": 2058,
+   "h": 1286,
+   "hot": [
+    78.892,
+    80.701,
+    7.891,
+    7.465
+   ],
+   "caption": "",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s10.jpg",
+   "w": 2142,
+   "h": 1338,
+   "hot": [
+    76.751,
+    30.792,
+    17.29,
+    5.68
+   ],
+   "caption": "Name each column: Goal",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s11.jpg",
+   "w": 2142,
+   "h": 1338,
+   "hot": [
+    76.751,
+    40.957,
+    17.29,
+    5.68
+   ],
+   "caption": "Why it matters",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s12.jpg",
+   "w": 2142,
+   "h": 1338,
+   "hot": [
+    76.751,
+    51.121,
+    17.29,
+    5.68
+   ],
+   "caption": "By",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s13.jpg",
+   "w": 2378,
+   "h": 1486,
+   "hot": [
+    73.844,
+    25.168,
+    25.484,
+    6.999
+   ],
+   "caption": "Add Column",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s14.jpg",
+   "w": 2378,
+   "h": 1486,
+   "hot": [
+    94.954,
+    73.351,
+    4.373,
+    6.999
+   ],
+   "caption": "The X deletes a column",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s15.jpg",
+   "w": 2262,
+   "h": 1414,
+   "hot": [
+    88.344,
+    34.512,
+    6.012,
+    5.375
+   ],
+   "caption": "Column width, in percent: 36",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s16.jpg",
+   "w": 2262,
+   "h": 1414,
+   "hot": [
+    88.344,
+    44.13,
+    6.012,
+    5.375
+   ],
+   "caption": "38",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s17.jpg",
+   "w": 2078,
+   "h": 1300,
+   "hot": [
+    88.884,
+    11.692,
+    5.005,
+    8
+   ],
+   "caption": "+ adds a row",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s18.jpg",
+   "w": 2020,
+   "h": 1262,
+   "hot": [
+    84.95,
+    10.143,
+    5.149,
+    8.241
+   ],
+   "caption": "− removes one",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s19.jpg",
+   "w": 1990,
+   "h": 1244,
+   "hot": [
+    87.035,
+    12.701,
+    6.583,
+    6.109
+   ],
+   "caption": "Or type the number of rows",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s20.jpg",
+   "w": 2378,
+   "h": 1486,
+   "hot": [
+    86.417,
+    20.458,
+    12.91,
+    5.114
+   ],
+   "caption": "Row Spacing: 37 reaches the bottom",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s21.jpg",
+   "w": 2382,
+   "h": 1490,
+   "hot": [
+    73.887,
+    8.591,
+    25.441,
+    5.638
+   ],
+   "caption": "Rename it: Goals for March",
+   "chapter": "Widgets: the Table"
+  },
+  {
+   "img": "img/s22.jpg",
+   "w": 2742,
+   "h": 1714,
+   "hot": [
+    29.92,
+    7.421,
+    40.088,
+    85.041
+   ],
+   "caption": "A goals table",
+   "chapter": "Widgets: the Table"
+  }
+ ],
+ "next": null
+}
