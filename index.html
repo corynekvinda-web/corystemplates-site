@@ -235,6 +235,11 @@
   .yt .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
   .yt .name{font-weight:650;font-size:16px;line-height:1.3}
   .yt .cap{color:var(--muted);font-size:14px;line-height:1.5}
+  .yt.featured{grid-column:1/-1;flex-direction:row;border-color:var(--accent)}
+  .yt.featured .thumb{flex:1.35}
+  .yt.featured .meta{flex:1;justify-content:center;padding:20px 22px}
+  .yt.featured .name{font-size:19px}
+  @media (max-width:640px){ .yt.featured{flex-direction:column} }
   .yt-sub{text-align:center;font-size:20px;font-weight:750;letter-spacing:-.2px;margin-top:46px}
   .yt-note{color:var(--muted);text-align:center;margin-top:18px;font-size:14.5px}
   .yt-note a{color:var(--accent-bright);text-decoration:none;font-weight:600}
@@ -647,6 +652,18 @@
       <p class="kicker">Learn BLOC Planner</p>
       <h2>Video lessons, start to finish</h2>
       <p class="lede">Two free series on YouTube. The beginner series takes you from a blank page to a finished, linked planner. The notebook series does the same for a digital notebook. Watch in order, or jump straight to the one you need.</p>
+      <h3 class="yt-sub">Start here — The Complete Guide</h3>
+      <p class="yt-note">One video, the whole app: every menu, widget and setting, in 14 chapters. It also previews the 1.0.4 update on its way — a few features shown arrive with 1.0.4.</p>
+      <div class="yt-grid">
+        <div class="yt featured">
+          <button class="thumb" data-yt="M9CcOWuTPjs" data-title="The Complete Guide — every menu, widget and setting" aria-label="Play The Complete Guide — every menu, widget and setting">
+            <img loading="lazy" src="https://i.ytimg.com/vi/M9CcOWuTPjs/hqdefault.jpg" alt="The Complete Guide — every menu, widget and setting">
+            <span class="play"><span><i></i></span></span>
+          </button>
+          <div class="meta"><span class="name">The Complete Guide — every menu, widget &amp; setting</span>
+          <span class="cap">The full tour in one sitting (37:53), with chapters so you can jump straight to the part you need.</span></div>
+        </div>
+      </div>
       <h3 class="yt-sub">Click-through lessons</h3>
       <p class="yt-note">Prefer to watch it happen step by step? These lessons play on their own — the pointer shows exactly where to click. Pick a lesson from the tabs.</p>
       <iframe class="ct-frame" src="/lessons/index.html" title="BLOC Planner click-through lessons" loading="lazy"></iframe>
