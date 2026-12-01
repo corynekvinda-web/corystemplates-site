@@ -1,22 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="ct-beta">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BLOC Planner" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="color-scheme" content="dark" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link href="ios-touch.css" rel="stylesheet">
-  <link href="beta.css" rel="stylesheet">
-  <script src="beta.js"></script>
   <link rel="icon" href="logo.png" />
-  <title>BLOC Planner — Demo</title>
+  <title>BLOC Planner — Build Your Own Planner</title>
+  <script src="beta.js"></script>
   <script src="vendor/tailwind.js"></script>
   <script src="starters/catalog.js" onerror="window.STARTER_CATALOG=[]"></script>
   <link href="vendor/fonts.css" rel="stylesheet">
@@ -94,8 +87,8 @@
     <!-- Brand + Document Title -->
     <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
       <div class="flex items-center gap-2 shrink-0">
-        <img src="logo.png" alt="Cory's Templates" class="w-8 h-8 rounded-md object-cover shrink-0 shadow-sm" />
-        <span class="font-semibold text-sm tracking-tight text-white hidden sm:inline">Cory's Templates</span>
+        <img src="logo.png" alt="BLOC Planner" class="w-8 h-8 rounded-md object-cover shrink-0 shadow-sm" />
+        <span class="font-semibold text-sm tracking-tight text-white hidden sm:inline">BLOC Planner</span>
       </div>
 
       <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
@@ -116,7 +109,7 @@
             <span class="text-[11px] text-slate-400">A full year, a month or a week — every page made &amp; linked</span>
           </button>
           <button id="newMenuStartersBtn" onclick="openStartersModal()" class="w-full text-left px-2.5 py-2 rounded-md hover:bg-slate-800 text-slate-100 flex flex-col">
-            <span class="font-semibold text-emerald-300">Browse Cory's Starter Templates…</span>
+            <span class="font-semibold text-emerald-300">Browse BLOC Planner Starter Templates…</span>
             <span class="text-[11px] text-slate-400">30 ready-made linked planners, journals &amp; add-ins</span>
           </button>
           <div class="border-t border-slate-800 my-1 pt-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Starter templates</div>
@@ -284,17 +277,17 @@
       <!-- Install PWA App Button -->
       <button id="installAppBtn" onclick="triggerInstallApp()"
               class="hidden px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-sky-400 border border-sky-500/40 items-center gap-1 transition"
-              title="Install Cory's Templates as a Standalone App">
+              title="Install BLOC Planner as a Standalone App">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
         <span class="hidden 2xl:inline">Install App</span>
       </button>
 
-      <button id="saveJsonBtn" class="px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 transition" title="Save in this browser">
+      <button id="saveJsonBtn" class="px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 transition" title="Save Editable Template (.json)">
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         <span class="hidden lg:inline">Save</span>
       </button>
 
-      <button id="loadJsonBtn" type="button" onclick="openProjectFile()" class="px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 cursor-pointer transition" title="Open a planner saved in this browser">
+      <button id="loadJsonBtn" type="button" onclick="openProjectFile()" class="px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 cursor-pointer transition" title="Open a planner you saved (.json)">
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <span class="hidden lg:inline">Load</span>
       </button>
@@ -308,7 +301,7 @@
 
       <button id="openGuideBtn" type="button" onclick="openGuideModal()"
          class="px-2 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 transition"
-         title="How to use Cory's Templates — quick guide">
+         title="How to use BLOC Planner — quick guide">
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span class="hidden xl:inline">How to use this</span><span class="xl:hidden">Help</span>
       </button>
@@ -504,10 +497,6 @@
             <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Section tab colors</span>
             <button id="tabModeToggleBtn" onclick="setTabMode(appState.tabMode === 'gray' ? 'color' : 'gray')" title="Tap to switch tab colors between color and e-ink gray" class="py-1 px-2 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-teal-300 border border-slate-700">Color</button>
           </div>
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Month tabs (when no dividers)</span>
-            <button id="monthTabsToggleBtn" onclick="setMonthTabs(!(appState.monthTabs === true))" title="Show one tab per month down the side of every page" class="py-1 px-2 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-teal-300 border border-slate-700">Off</button>
-          </div>
         </div>
         <div id="pagesListContainer" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></div>
       </div>
@@ -548,8 +537,9 @@
       </div>
 
       <!-- Scrollable Canvas Stage -->
-      <div id="canvasViewport" class="flex-1 overflow-auto flex items-center justify-center p-6 sm:p-10 relative">
-        <div id="canvasScaleWrapper" class="relative shadow-2xl transition-transform duration-75 origin-center">
+      <div id="canvasViewport" class="flex-1 overflow-auto flex p-6 sm:p-10 relative">
+        <div id="canvasZoomSizer" class="relative shrink-0" style="margin:auto">
+        <div id="canvasScaleWrapper" class="relative shadow-2xl transition-transform duration-75" style="transform-origin:0 0">
           <!-- THE ACTUAL PAPER / TABLET PAGE -->
           <div id="plannerCanvas" class="relative overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.65)] ring-1 ring-slate-700"
                style="width: 768px; height: 1024px; background-color: #ffffff;">
@@ -565,12 +555,13 @@
             <svg id="snapGuidesSvg" class="absolute inset-0 w-full h-full pointer-events-none z-50"></svg>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Bottom Status Hints -->
       <div class="h-7 bg-slate-900/90 border-t border-slate-800 px-3 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
         <div class="flex items-center gap-3 truncate">
-          <span class="hint-desktop">Drag boxes to move them • <strong class="text-slate-300">Page Up/Down</strong> flips pages • <strong class="text-slate-300">Arrow keys</strong> nudge • <strong class="text-slate-300">Del</strong> removes</span><span class="hint-touch">Drag to move • dots resize • pinch zooms • swipe flips pages</span>
+          <span>Drag boxes to move them • <strong class="text-slate-300">← →</strong> flip pages • with a box selected, <strong class="text-slate-300">arrow keys</strong> nudge it (<strong class="text-slate-300">Esc</strong> lets go) • <strong class="text-slate-300">Del</strong> removes</span>
         </div>
         <div id="cursorCoordsLabel" class="font-mono-code text-slate-400 shrink-0">768 × 1024 px</div>
       </div>
@@ -667,7 +658,6 @@
             <label class="flex items-center gap-2 cursor-pointer"><input id="wizIncludeDaily" type="checkbox" checked class="w-4 h-4 accent-indigo-500" /> Daily pages</label>
           </div>
           <label class="mt-2 flex items-start gap-2 cursor-pointer text-slate-200"><input id="wizHolidays" type="checkbox" class="w-4 h-4 mt-0.5 accent-indigo-500" /> <span>US holidays <span class="text-slate-500">(federal holidays plus Valentine's Day, Easter, Mother's Day, Father's Day, Halloween, Christmas Eve and New Year's Eve; shown on month calendars and daily pages)</span></span></label>
-          <label class="mt-2 flex items-start gap-2 cursor-pointer text-slate-200"><input id="wizMonthTabs" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-indigo-500" /> <span>Month tabs down the side <span class="text-slate-500">(one tab per month on every page — JAN '26, FEB '26 …; only when the planner has no section dividers of its own)</span></span></label>
         </div>
 
         <div id="wizDailyRow">
@@ -677,8 +667,6 @@
             <option value="simple">Simple day — top 3, to-do list &amp; a big notes area</option>
             <option value="work">Work day — schedule, tracking table, checklist &amp; notes</option>
           </select>
-          <label class="mt-2 flex items-start gap-2 cursor-pointer text-slate-200"><input id="wizSpread" type="checkbox" class="w-4 h-4 mt-0.5 accent-indigo-500" /> <span>Two days side by side <span class="text-slate-500">(double A5 spread — sets the page size to A4 landscape)</span></span></label>
-          <p class="mt-1 text-[11px] leading-snug text-amber-300/90">Preview: the spread layout is being tested in this web demo — it isn't in the Store app yet.</p>
         </div>
 
         <div class="flex items-center justify-between gap-3">
@@ -727,7 +715,7 @@
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
           <img src="logo.png" alt="" class="w-6 h-6 rounded" />
-          <h2 class="text-sm font-semibold text-white">How to use Cory's Templates</h2>
+          <h2 class="text-sm font-semibold text-white">How to use BLOC Planner</h2>
         </div>
         <button onclick="closeGuideModal()" class="text-slate-400 hover:text-white text-lg leading-none" aria-label="Close">&times;</button>
       </div>
@@ -739,7 +727,7 @@
       </div>
       <div class="p-5 overflow-y-auto leading-relaxed space-y-3">
         <section data-guide-pane="start" class="guide-pane space-y-3">
-          <p>You can try the builder here. In the full app, you save pages as a <strong>PDF</strong> to use on a tablet (GoodNotes, Notability, reMarkable, Kindle Scribe…) or to print.</p>
+          <p>You build pages here, then save them as a <strong>PDF</strong> to use on a tablet (GoodNotes, Notability, reMarkable, Kindle Scribe…) or to print.</p>
           <ol class="list-decimal pl-5 space-y-2">
             <li><strong>Get a planner going.</strong> Click <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-xs">Build a Planner</span> for a full year, month or week with every page made and linked. Or click <strong>New</strong> → <em>Start from scratch</em> for an empty page.</li>
             <li><strong>Pick your page size.</strong> With nothing selected, the right-hand panel shows <em>Page Properties</em> — choose iPad, Letter, A4 or your e-ink tablet under <em>Page size</em>.</li>
@@ -747,9 +735,9 @@
             <li><strong>Change a box.</strong> Click it, then use the right-hand panel: title, colors, number of lines, and where it links to.</li>
             <li><strong>Add pages.</strong> Use <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-xs">+ Page</span>. The <em>Pages</em> tab on the left lists them all; use ↑ ↓ to reorder.</li>
             <li><strong>Check your links.</strong> Turn on <em>Test Links</em> and click buttons and dates — it jumps just like the finished PDF will.</li>
-            <li><strong>Export and print.</strong> Those are turned off in this demo. They’re available in the full app on the Microsoft Store.</li>
+            <li><strong>Export.</strong> Click <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-xs">Export</span>, then <em>Save PDF to my computer</em>.</li>
           </ol>
-          <p class="text-slate-400">Your work saves itself in this browser as you go. Use <strong>Save</strong> to write it now, and <strong>Load</strong> (or My Projects) to open it again. It stays on this website only — clearing your browser data, or opening the demo on a different website, removes it. Downloading a project file is turned off in the demo.</p>
+          <p class="text-slate-400">Your work saves itself on this computer as you go. Use <strong>Save</strong> to keep a copy as a file (to back it up or move it to another computer) and <strong>Load</strong> to open it again.</p>
         </section>
         <section data-guide-pane="boxes" class="guide-pane hidden">
           <dl class="grid grid-cols-[9.5rem_1fr] gap-x-3 gap-y-2">
@@ -772,7 +760,7 @@
         <section data-guide-pane="export" class="guide-pane hidden space-y-3">
           <h4 class="font-semibold text-white">GoodNotes, Notability, Noteshelf (iPad)</h4>
           <ol class="list-decimal pl-5 space-y-1.5">
-            <li>Choose <em>iPad / Tablet</em> as the page size, then click <strong>Export</strong> → <em>Save or share PDF</em>.</li>
+            <li>Choose <em>iPad / Tablet</em> as the page size, then click <strong>Export</strong> → <em>Save PDF to my computer</em>.</li>
             <li>Send the PDF to your iPad — AirDrop, email it to yourself, or put it in iCloud Drive / Google Drive / Dropbox.</li>
             <li>On the iPad, open the file and choose <em>Open in GoodNotes</em> (or Notability), or use <em>Import</em> inside the app.</li>
             <li>Tap the buttons and dates to jump around. If a tap draws instead of jumping, switch GoodNotes to <em>read-only</em> mode (or turn on “Apple Pencil only” drawing and tap with your finger).</li>
@@ -805,12 +793,12 @@
   <!-- FIRST-LAUNCH WELCOME -->
   <div id="welcomeModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[65]">
     <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-full max-w-md text-[13px] text-slate-200 p-6 text-center">
-      <img src="logo.png" alt="Cory's Templates" class="w-14 h-14 rounded-lg mx-auto mb-3" />
-      <h2 class="text-lg font-semibold text-white">Welcome to Cory's Templates</h2>
+      <img src="logo.png" alt="BLOC Planner" class="w-14 h-14 rounded-lg mx-auto mb-3" />
+      <h2 class="text-lg font-semibold text-white">Welcome to BLOC Planner</h2>
       <p class="text-slate-300 mt-2 leading-relaxed">Design your own planner pages, link them together, and save them as a PDF for GoodNotes, your e-ink tablet, or printing.</p>
       <div class="mt-5 space-y-2">
         <button id="welcomeBuildBtn" onclick="closeWelcome('build')" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Build my first planner</button>
-        <button id="welcomeStartersBtn" onclick="closeWelcome('starters')" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Start from one of Cory's templates</button>
+        <button id="welcomeStartersBtn" onclick="closeWelcome('starters')" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Start from a BLOC Planner template</button>
         <button id="welcomeGuideBtn" onclick="closeWelcome('guide')" class="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium">Show me how it works (2 minutes)</button>
         <button id="welcomeSkipBtn" onclick="closeWelcome('skip')" class="w-full py-2 text-slate-400 hover:text-slate-200">I'll look around first</button>
       </div>
@@ -827,7 +815,7 @@
     <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col text-[13px] text-slate-200">
       <div class="flex items-center justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-800">
         <div>
-          <h2 class="text-lg font-semibold text-white">Cory's Starter Templates</h2>
+          <h2 class="text-lg font-semibold text-white">BLOC Planner Starter Templates</h2>
           <p class="text-[11px] text-slate-400">Each opens as a new planner with every page and link ready. Add your own boxes on top, change the page size, then export your PDF.</p>
         </div>
         <button onclick="closeStartersModal()" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300" title="Close (Esc)">✕</button>
@@ -849,22 +837,22 @@
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div class="flex items-start gap-2.5">
-          <img src="logo.png" alt="Cory's Templates" class="w-7 h-7 rounded object-cover shrink-0 mt-0.5" />
+          <img src="logo.png" alt="BLOC Planner" class="w-7 h-7 rounded object-cover shrink-0 mt-0.5" />
           <p id="exportModalDesc" class="text-slate-300 leading-relaxed">
             Your file has been compiled and is ready. Click the button below to save it to your device:
           </p>
         </div>
         <div class="flex flex-col gap-2">
-          <a id="exportDirectDownloadLink" href="#"
+          <a id="exportDirectDownloadLink" href="#" download="BLOC_Planner.pdf"
              class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-center shadow-md transition">
-            Save or share PDF…
+            Save PDF to my computer…
           </a>
           <button id="exportOpenTabBtn" type="button"
              class="w-full py-2 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium border border-slate-700 transition">
-            Open in GoodNotes, Notability, Files…
+            Open it now (in your PDF viewer)
           </button>
           <p id="exportGoodnotesTip" class="text-[11px] text-slate-400 leading-snug pt-1">
-            <strong class="text-slate-300">Using GoodNotes, Notability or another note app?</strong> Exporting is turned off in this demo. In the full app you can save or share a PDF and open it in your note app. Use it as a PDF — the links work when you tap them.
+            <strong class="text-slate-300">Using GoodNotes, Notability or another note app?</strong> Save the PDF, send it to your tablet (AirDrop, email, iCloud Drive or Google Drive), then open it in the app with <em>Import</em>. Use it as a PDF — the links work when you tap them.
             <br><strong class="text-slate-300">Printing?</strong> Choose your paper size in Page Properties before exporting, then print at “Actual size”.
           </p>
           <button id="exportCopyJsonBtn" type="button" class="hidden w-full py-2 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 font-medium border border-slate-700 transition">
@@ -883,18 +871,29 @@
  */
 (function initPwaSupport() {
   try {
-    if (!document.querySelector('link[rel="manifest"]')) {
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = 'manifest.webmanifest';
-      document.head.appendChild(manifestLink);
-    }
-    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
-      const appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      appleIcon.href = 'logo.png';
-      document.head.appendChild(appleIcon);
-    }
+    const manifest = {
+      name: "BLOC Planner — Planner Builder",
+      short_name: "BLOC Planner",
+      description: "Free digital note-taking & hyperlinked planner builder by BLOC Planner.",
+      start_url: './',
+      display: 'standalone',
+      background_color: '#0f172a',
+      theme_color: '#0f172a',
+      icons: [
+        { src: 'logo.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: 'logo.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = 'logo.png';
+    document.head.appendChild(appleIcon);
   } catch (e) {}
 })();
 
@@ -914,7 +913,7 @@ async function triggerInstallApp() {
     _deferredInstallPrompt.prompt();
     const choice = await _deferredInstallPrompt.userChoice;
     if (choice.outcome === 'accepted') {
-      showToast("Cory's Templates installed to your device!");
+      showToast("BLOC Planner installed to your device!");
       document.getElementById('installAppBtn')?.classList.add('hidden');
     }
     _deferredInstallPrompt = null;
@@ -925,7 +924,7 @@ async function triggerInstallApp() {
 
 /**
  * ============================================================================
- * CORY'S TEMPLATES — CORE DATA MODEL & STATE
+ * BLOC PLANNER — CORE DATA MODEL & STATE
  * ============================================================================
  */
 /**
@@ -992,11 +991,12 @@ const PAGE_PRESETS = {
   ipad_landscape: { group: 'Apple iPad', label: 'iPad / GoodNotes — landscape (classic 4:3)', width: 1024, height: 768 },
   letter: { group: 'Paper (prints at exact size)', label: 'US Letter paper (8.5 × 11 in)', width: 765, height: 990, pdfWidth: 612, pdfHeight: 792 },
   a4: { group: 'Paper (prints at exact size)', label: 'A4 paper (210 × 297 mm)', width: 744, height: 1052, pdfWidth: 595.2756, pdfHeight: 841.8898 },
-  a4_landscape: { group: 'Paper (prints at exact size)', label: 'A4 landscape — double A5 spread (297 × 210 mm)', width: 1052, height: 744, pdfWidth: 841.8898, pdfHeight: 595.2756 },
   remarkable: { group: 'reMarkable', label: 'reMarkable Paper Pro (11.8″)', width: 760, height: 1012, note: 'Same shape as the 2160 × 1620 screen.' },
   supernote: { group: 'Supernote', label: 'Supernote Nomad (A6 X2) / Manta (A5 X2)', width: 720, height: 960, note: 'Same shape as the 1872 × 1404 / 2560 × 1920 screens.' },
-  kindle_scribe: { group: 'Amazon Kindle', label: 'Kindle Scribe — all generations (incl. Colorsoft)', width: 750, height: 1000, note: 'Same shape as the 2480 × 1860 / 2640 × 1980 screens.' },
-  boox: { group: 'BOOX', label: 'BOOX Go 10.3 / Note Air4 C / Tab Ultra C Pro', width: 702, height: 936, note: 'Same shape as the 2480 × 1860 screen.' },
+  kindle_scribe: { group: 'Amazon Kindle', label: 'Kindle Scribe — black & white (all generations, incl. Scribe 3)', width: 750, height: 1000, note: 'Same shape as the 2480 × 1860 / 2640 × 1980 screens.' },
+  kindle_scribe_colorsoft: { group: 'Amazon Kindle', label: 'Kindle Scribe Colorsoft (color)', width: 750, height: 1000, note: 'Same shape as the 2640 × 1980 screen.' },
+  boox: { group: 'BOOX', label: 'BOOX Note Air4 C / Tab Ultra C Pro (color)', width: 702, height: 936, note: 'Same shape as the 2480 × 1860 screen.' },
+  boox_go: { group: 'BOOX', label: 'BOOX Go 10.3 (black & white)', width: 702, height: 936, note: 'Same shape as the 2480 × 1860 screen.' },
   // ---- Apple ----
   ipad_mini_a17: _devicePreset('Apple iPad', 'iPad mini (A17 Pro, 8.3″)', 2266, 1488),
   ipad_11_a16: _devicePreset('Apple iPad', 'iPad 11″ (A16) / iPad 10th gen', 2360, 1640),
@@ -1133,7 +1133,6 @@ let appState = {
   snapEnabled: true,
   previewLinks: false,
   tabMode: 'color',
-  monthTabs: false,
   activePageId: '',
   selectedWidgetId: null,
   pages: []
@@ -1254,7 +1253,6 @@ function cloneAppStateSnapshot() {
     height: appState.height,
     snapEnabled: appState.snapEnabled,
     tabMode: appState.tabMode,
-    monthTabs: appState.monthTabs === true,
     activePageId: appState.activePageId,
     selectedWidgetId: appState.selectedWidgetId,
     pages: appState.pages
@@ -1282,7 +1280,6 @@ function restoreStateSnapshot(snap) {
   appState.height = snap.height || 1024;
   appState.snapEnabled = snap.snapEnabled !== false;
   appState.tabMode = snap.tabMode === 'gray' ? 'gray' : 'color';
-  appState.monthTabs = snap.monthTabs === true;
   appState.pages = Array.isArray(snap.pages) ? snap.pages : [];
   loadImageAssets(snap.assets);
   internPageImages(appState.pages);
@@ -1292,7 +1289,6 @@ function restoreStateSnapshot(snap) {
   appState.selectedWidgetId = snap.selectedWidgetId || null;
 
   syncTabModeToggle();
-  syncMonthTabsToggle();
 
   const titleInput = document.getElementById('docTitleInput');
   if (titleInput) titleInput.value = appState.title;
@@ -1323,31 +1319,136 @@ function redoAction() {
   showToast('Redid change');
 }
 
+/*
+ * Autosave goes to two places:
+ *  1. localStorage: synchronous, so it also works while the window closes,
+ *     but it only holds about 5 million characters (one big planner + a photo).
+ *  2. IndexedDB: no practical size limit; written after every autosave.
+ * When a planner is too big for localStorage, a tiny marker is left there and
+ * the full copy lives only in IndexedDB. Startup loads whichever copy is newer.
+ */
+const AUTOSAVE_IDB_NAME = 'bloc_autosave';
+const AUTOSAVE_IDB_STORE = 'kv';
+const AUTOSAVE_IDB_KEY = 'workbook';
+let _autosaveIdbP = null;
+function autosaveIdb() {
+  if (!_autosaveIdbP) {
+    _autosaveIdbP = new Promise((res, rej) => {
+      if (!window.indexedDB) { rej(new Error('no IndexedDB')); return; }
+      const r = indexedDB.open(AUTOSAVE_IDB_NAME, 1);
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(AUTOSAVE_IDB_STORE)) r.result.createObjectStore(AUTOSAVE_IDB_STORE); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    _autosaveIdbP.catch(() => { _autosaveIdbP = null; });
+  }
+  return _autosaveIdbP;
+}
+function autosaveIdbPut(record) {
+  return autosaveIdb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction(AUTOSAVE_IDB_STORE, 'readwrite');
+    tx.objectStore(AUTOSAVE_IDB_STORE).put(record, AUTOSAVE_IDB_KEY);
+    tx.oncomplete = () => res(true);
+    tx.onerror = tx.onabort = () => rej(tx.error || new Error('IndexedDB write failed'));
+  }));
+}
+function autosaveIdbGet() {
+  return autosaveIdb().then(db => new Promise((res, rej) => {
+    const q = db.transaction(AUTOSAVE_IDB_STORE, 'readonly').objectStore(AUTOSAVE_IDB_STORE).get(AUTOSAVE_IDB_KEY);
+    q.onsuccess = () => res(q.result || null);
+    q.onerror = () => rej(q.error);
+  }));
+}
+
+let _autosaveSeq = 0;
+let _restoredAutosaveAt = '';
+// No autosave writes until startup has checked IndexedDB for a newer copy;
+// otherwise the starter planner could overwrite a big planner kept there.
+let _autosaveReady = false;
 function flushAutosaveNow() {
   clearTimeout(_autosaveTimer);
   _autosaveTimer = null;
+  if (!_autosaveReady) { _isAutosaveDirty = true; return; }
+  let record;
   try {
     const serialized = cloneAppStateSnapshot();
     serialized.selectedWidgetId = null;
     const usedAssets = collectUsedAssets(serialized.pages);
     if (Object.keys(usedAssets).length) serialized.assets = usedAssets;
-    localStorage.setItem(WORKBOOK_STORAGE_KEY, JSON.stringify({
-      version: WORKBOOK_SCHEMA_VERSION,
-      savedAt: new Date().toISOString(),
-      state: serialized
-    }));
-    _isAutosaveDirty = false;
-    _autosaveFullWarned = false;
-    if (typeof shelfNoteAutosave === 'function') shelfNoteAutosave(serialized);
+    record = { version: WORKBOOK_SCHEMA_VERSION, savedAt: new Date().toISOString(), state: serialized };
   } catch (e) {
     _isAutosaveDirty = true;
-    if (!_autosaveFullWarned) {
-      _autosaveFullWarned = true;
-      try { showToast('Autosave is full (big images). Use Save to keep a copy of your planner.'); } catch (_) {}
-    }
+    reportAutosaveProblem();
+    return;
   }
+  // 1) Fast path. If it doesn't fit, drop the stale full copy and leave a marker
+  //    so a restart never brings back an older version.
+  let localOk = false;
+  try {
+    localStorage.setItem(WORKBOOK_STORAGE_KEY, JSON.stringify(record));
+    localOk = true;
+  } catch (_) {
+    try {
+      localStorage.removeItem(WORKBOOK_STORAGE_KEY);
+      localStorage.setItem(WORKBOOK_STORAGE_KEY, JSON.stringify({ version: WORKBOOK_SCHEMA_VERSION, savedAt: record.savedAt, inIdb: true }));
+    } catch (_) {}
+  }
+  // 2) Always keep the full copy in IndexedDB as well.
+  const seq = ++_autosaveSeq;
+  autosaveIdbPut(record).then(() => {
+    if (seq === _autosaveSeq) { _isAutosaveDirty = false; clearAutosaveProblem(); }
+  }).catch(() => {
+    if (seq !== _autosaveSeq) return;
+    if (localOk) { _isAutosaveDirty = false; clearAutosaveProblem(); }
+    else { _isAutosaveDirty = true; reportAutosaveProblem(); }
+  });
+  if (localOk) { _isAutosaveDirty = false; clearAutosaveProblem(); }
+  // My Projects is updated whichever store worked.
+  if (typeof shelfNoteAutosave === 'function') shelfNoteAutosave(record.state);
 }
 let _autosaveFullWarned = false;
+
+// A warning that stays on screen (not a toast) until a save works again.
+function reportAutosaveProblem() {
+  _autosaveFullWarned = true;
+  let bar = document.getElementById('autosaveProblemBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'autosaveProblemBar';
+    bar.setAttribute('role', 'alert');
+    bar.className = 'fixed left-1/2 -translate-x-1/2 bottom-12 z-[80] flex items-center gap-3 px-4 py-2.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold shadow-xl';
+    bar.innerHTML = '<span>Autosave couldn’t keep your latest changes. Save a copy so nothing is lost.</span>' +
+      '<button type="button" class="px-2.5 py-1 rounded-md bg-slate-950 text-amber-300 hover:bg-slate-800">Save now</button>';
+    bar.querySelector('button').addEventListener('click', () => { saveProjectToFile(); });
+    document.body.appendChild(bar);
+  }
+  bar.style.display = 'flex';
+}
+function clearAutosaveProblem() {
+  if (!_autosaveFullWarned) return;
+  _autosaveFullWarned = false;
+  const bar = document.getElementById('autosaveProblemBar');
+  if (bar) bar.style.display = 'none';
+}
+
+// After startup: if IndexedDB holds a newer copy than the one restored from
+// localStorage (or the planner was too big for localStorage), load it.
+async function restoreNewerAutosaveFromIdb() {
+  let rec;
+  try { rec = await autosaveIdbGet(); } catch (_) { return false; }
+  if (!rec || rec.version !== WORKBOOK_SCHEMA_VERSION || !rec.state || !Array.isArray(rec.state.pages) || !rec.state.pages.length) return false;
+  if (_restoredAutosaveAt && rec.savedAt <= _restoredAutosaveAt) return false;
+  rec.state.pages.forEach(p => { if (Array.isArray(p.widgets)) p.widgets.forEach(normalizeLineWidgetModel); });
+  migrateNeighborNavTargets(rec.state.pages);
+  restoreStateSnapshot(rec.state);
+  appState.selectedWidgetId = null;
+  _restoredAutosaveAt = rec.savedAt;
+  _isAutosaveDirty = false;
+  syncPresetSelects();
+  renderPagesList(); renderCanvas(); renderInspector();
+  if (typeof fitCanvasToScreen === 'function') fitCanvasToScreen();
+  return true;
+}
 
 function scheduleAutosave() {
   _isAutosaveDirty = true;
@@ -1365,6 +1466,8 @@ function tryRestoreAutosavedWorkbook() {
     }
     if (!raw) return false;
     const parsed = JSON.parse(raw);
+    // Too big for localStorage: the full copy is in IndexedDB (loaded right after startup).
+    if (parsed && parsed.inIdb) return false;
     if (!parsed || parsed.version !== WORKBOOK_SCHEMA_VERSION || !parsed.state || !Array.isArray(parsed.state.pages) || parsed.state.pages.length === 0) {
       localStorage.removeItem(WORKBOOK_STORAGE_KEY);
       return false;
@@ -1375,6 +1478,7 @@ function tryRestoreAutosavedWorkbook() {
     migrateNeighborNavTargets(parsed.state.pages);
     restoreStateSnapshot(parsed.state);
     appState.selectedWidgetId = null;
+    _restoredAutosaveAt = parsed.savedAt || '';
     if (fromLegacy) {
       flushAutosaveNow();
       try { localStorage.removeItem(LEGACY_WORKBOOK_STORAGE_KEY); } catch (_) {}
@@ -1502,7 +1606,7 @@ function findBestPageForDateISO(iso, excludePageId = '') {
   const ym = iso.slice(0, 7);
   for (const p of __P) {
     if (p.id === excludePageId || !p.dateISO) continue;
-    if (p.dateISO === iso || p.dateISO2 === iso) {
+    if (p.dateISO === iso) {
       if ((p.section || '') === 'Daily') return p;
       if (!exactAny) exactAny = p;
       continue;
@@ -1596,14 +1700,17 @@ function migrateNeighborNavTargets(pages) {
   });
 }
 
+// Largest text size a box can use (slider, A+, screen and PDF all share it).
+const MAX_TEXT_SIZE = 72;
+
 function renderWidgetInnerHTML(w, hostPage) {
   const accent = w.accentColor || '#0f172a';
-  const titleFont = Math.max(8, Math.min(28, Number(w.fontSize) || 12));
+  const titleFont = Math.max(8, Math.min(MAX_TEXT_SIZE, Number(w.fontSize) || 12));
   const bodyFont = Math.max(8, titleFont - 1);
 
   const headerBar = (titleText) => `
-    <div class="px-2.5 flex items-center justify-between text-white font-semibold tracking-wide shrink-0 truncate"
-         style="height:24px; background-color:${accent}; font-size:${Math.min(13, titleFont)}px;">
+    <div class="px-2.5 flex items-center justify-between font-semibold tracking-wide shrink-0 truncate"
+         style="height:24px; background-color:${accent}; color:${readableTextOn(accent)}; font-size:${Math.min(13, titleFont)}px;">
       <span class="truncate" style="${headingFontCss(w)}">${escapeHtml(titleText)}</span>
     </div>
   `;
@@ -1707,8 +1814,8 @@ function renderWidgetInnerHTML(w, hostPage) {
     for (let i = 1; i <= count; i++) {
       rowsHtml += `
         <div class="flex-1 border-b border-slate-200 last:border-b-0 px-2.5 flex items-center gap-2.5 min-h-0">
-          <span class="w-5 h-5 rounded-full text-white font-bold flex items-center justify-center shrink-0" style="background-color:${accent}; font-size:${Math.max(9, bodyFont - 1)}px">${i}</span>
-          <div class="flex-1 border-b border-dashed border-slate-300 h-3"></div>
+          <span class="w-5 h-5 rounded-full font-bold flex items-center justify-center shrink-0" style="background-color:${accent}; color:${readableTextOn(accent)}; font-size:${Math.max(9, bodyFont - 1)}px">${i}</span>
+          ${widgetListItems(w)[i - 1] ? `<div class="flex-1 min-w-0 truncate text-slate-800" style="font-size:${bodyFont}px">${escapeHtml(widgetListItems(w)[i - 1])}</div>` : '<div class="flex-1 border-b border-dashed border-slate-300 h-3"></div>'}
         </div>
       `;
     }
@@ -1727,8 +1834,8 @@ function renderWidgetInnerHTML(w, hostPage) {
     for (let i = 0; i < rows; i++) {
       rowsHtml += `
         <div class="flex-1 border-b border-slate-200 last:border-b-0 px-2.5 flex items-center gap-2.5 min-h-0">
-          <span class="w-3.5 h-3.5 border-2 ${radiusCls} shrink-0" style="border-color:${accent}"></span>
-          <div class="flex-1 h-2"></div>
+          <span class="w-3.5 h-3.5 border-2 ${radiusCls} shrink-0" style="border-color:${inkOnWhite(accent)}"></span>
+          ${widgetListItems(w)[i] ? `<div class="flex-1 min-w-0 truncate text-slate-800" style="font-size:${bodyFont}px">${escapeHtml(widgetListItems(w)[i])}</div>` : '<div class="flex-1 h-2"></div>'}
         </div>
       `;
     }
@@ -1861,6 +1968,7 @@ function renderWidgetInnerHTML(w, hostPage) {
             <div class="font-bold text-slate-800 uppercase" style="font-size:${Math.max(9, bodyFont - 1)}px">${dayName}</div>
             <div class="font-mono-code ${linkedPage ? 'text-sky-700 font-bold' : 'text-slate-500'}" style="font-size:${Math.max(8, bodyFont - 2)}px">${dateStr}</div>
           </div>
+          ${w.holidays && w.holidays[iso] ? `<div class="cal-holiday px-1 pt-0.5 text-center text-rose-600 font-semibold leading-tight truncate" style="font-size:${Math.max(7, bodyFont - 3)}px" title="${escapeHtml(w.holidays[iso])}">${escapeHtml(w.holidays[iso])}</div>` : ''}
           <div class="flex-1 p-1.5" style="background-image: linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 100% 18px;"></div>
         </div>
       `;
@@ -1930,6 +2038,13 @@ function applyCanvasZoom() {
   const wrapper = document.getElementById('canvasScaleWrapper');
   const label = document.getElementById('zoomLevelLabel');
   if (wrapper) wrapper.style.transform = `scale(${appState.zoom})`;
+  // The sizer takes the page's zoomed size, so the viewport can scroll to every edge
+  // (a centered, scaled page used to overflow past the top where it couldn't be reached).
+  const sizer = document.getElementById('canvasZoomSizer');
+  if (sizer) {
+    sizer.style.width = `${Math.round(appState.width * appState.zoom)}px`;
+    sizer.style.height = `${Math.round(appState.height * appState.zoom)}px`;
+  }
   if (label) label.textContent = `${Math.round(appState.zoom * 100)}%`;
 }
 
@@ -1941,8 +2056,8 @@ function applyCanvasZoom() {
  *   page.bgPdf = { src: 'starter:<id>', page: <0-based index>, w, h,
  *                  links: [[x, y, w, h, targetPageId], ...] }   (PDF pt, top-left origin)
  * - Editor: the page is drawn with pdf.js (vendor/pdfjs) into an <img> layer.
- * - Export (full app): the same page is embedded as a vector Form XObject,
- *   byte-for-byte content, no rasterizing or recompression.
+ * - Export: the same page is embedded as a vector Form XObject (pdf-lib
+ *   embedPages), byte-for-byte content, no rasterizing or recompression.
  * - Links: the template's own internal links are remapped to app page ids,
  *   so they follow pages when you reorder/delete/duplicate, and they are
  *   exported as normal PDF links. Widgets you add sit on top and win.
@@ -1961,8 +2076,8 @@ function bgPdfUrl(src) {
 let _pdfjsPromise = null;
 function loadPdfJs() {
   if (!_pdfjsPromise) {
-    _pdfjsPromise = import('./vendor/pdfjs/pdf.min.js').then(lib => {
-      lib.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.js', location.href).href;
+    _pdfjsPromise = import('./vendor/pdfjs/pdf.min.mjs').then(lib => {
+      lib.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
       return lib;
     }).catch(err => { _pdfjsPromise = null; throw err; });
   }
@@ -2291,7 +2406,7 @@ function removeTemplateBackground() {
 }
 
 /** PDF export: embed every template page used, once per page, as vector. */
-async function embedBgPdfPagesForExport() {
+async function embedBgPdfPagesForExport(pdfDoc, pages) {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return new Map();
 }
@@ -2603,6 +2718,8 @@ function attachWidgetInteractions(el, widget, hostPage) {
   el.addEventListener('pointerdown', (e) => {
     if (e.target.closest('[data-resize-dir]') || e.target.closest('[data-split-col]') || e.target.closest('[data-split-row]')) return;
     e.stopPropagation();
+    // Shift / Cmd / Ctrl-click adds or removes the box from a multi-selection (arrange.js)
+    if ((e.shiftKey || e.metaKey || e.ctrlKey) && window.BlocArrange && BlocArrange.toggle(widget.id)) return;
     if (appState.selectedWidgetId !== widget.id) {
       selectWidget(widget.id);
     }
@@ -2610,6 +2727,7 @@ function attachWidgetInteractions(el, widget, hostPage) {
     const startY = e.clientY;
     const origX = widget.x;
     const origY = widget.y;
+    const groupOrig = window.BlocArrange ? BlocArrange.groupOrigins(widget.id) : [];
     let dragStartPushed = false;
 
     const onMove = (mv) => {
@@ -2624,6 +2742,10 @@ function attachWidgetInteractions(el, widget, hostPage) {
       const snapped = computeMagneticSnap(widget, rawX, rawY, widget.width, widget.height, false);
       widget.x = Math.round(snapped.x);
       widget.y = Math.round(snapped.y);
+      groupOrig.forEach(g => {
+        g.w.x = Math.max(0, Math.min(appState.width - g.w.width, g.x + widget.x - origX));
+        g.w.y = Math.max(0, Math.min(appState.height - g.w.height, g.y + widget.y - origY));
+      });
       renderCanvas();
     };
 
@@ -2655,9 +2777,25 @@ function clamp01(v, dflt = 1) {
   return Math.max(0, Math.min(1, n));
 }
 function widgetOpacity(w) { return clamp01(w && w.opacity, 1); }
+// Rotation in degrees, clockwise on screen, -180..180 (0 = not rotated).
+function widgetRotation(w) {
+  let r = Number(w && w.rotation) || 0;
+  r = ((r % 360) + 540) % 360 - 180;
+  return Math.abs(r) < 0.01 ? 0 : r;
+}
+// The upright rectangle that holds a (possibly rotated) box.
+function widgetRotatedBounds(w) {
+  const rot = widgetRotation(w);
+  if (!rot) return { x: w.x, y: w.y, width: w.width, height: w.height };
+  const t = rot * Math.PI / 180, cs = Math.abs(Math.cos(t)), sn = Math.abs(Math.sin(t));
+  const bw = w.width * cs + w.height * sn, bh = w.width * sn + w.height * cs;
+  return { x: w.x + w.width / 2 - bw / 2, y: w.y + w.height / 2 - bh / 2, width: bw, height: bh };
+}
+// Text typed into the rows of a to-do or priority list (one entry per row).
+function widgetListItems(w) { return Array.isArray(w && w.items) ? w.items.map(t => String(t == null ? '' : t)) : []; }
 function widgetFillAlpha(w) { return clamp01(w && w.bgColorOpacity, 1); }
 function widgetImageAlpha(w) { return clamp01(w && w.bgImageOpacity, 1); }
-function widgetHasBorder(w) { return w.borderWidth > 0 && w.borderColor && w.borderColor !== 'transparent'; }
+function widgetHasBorder(w) { return w.borderWidth > 0 && w.borderColor && w.borderColor !== 'transparent' && w.borderStyle !== 'none'; }
 function widgetFillCss(w) {
   const base = w.bgColor || '#ffffff';
   const a = widgetFillAlpha(w);
@@ -2671,6 +2809,7 @@ function widgetInnerRadius(w) {
   return Math.max(0, (Number(w.cornerRadius) || 0) - (widgetHasBorder(w) ? Number(w.borderWidth) || 0 : 0));
 }
 function widgetBgImageHtml(w) {
+  if (w.type === 'image') return '';
   const src = resolveImage(w.bgImage);
   if (!src) return '';
   const fit = w.bgImageFit === 'fit' ? 'contain' : 'cover';
@@ -2687,6 +2826,7 @@ function renderCanvas() {
 
   canvas.style.width = `${appState.width}px`;
   canvas.style.height = `${appState.height}px`;
+  applyCanvasZoom();
   canvas.style.backgroundColor = page.bgColor || '#ffffff';
 
   if (bgLayer) {
@@ -2734,7 +2874,8 @@ function renderCanvas() {
     lookTarget.style.backgroundColor = widgetFillCss(w);
     el.style.borderRadius = `${w.cornerRadius || 0}px`;
     if (wOpacity < 1) lookTarget.style.borderRadius = `${w.cornerRadius || 0}px`;
-    if (w.borderWidth > 0 && w.borderColor && w.borderColor !== 'transparent') {
+    if (typeof applyWidgetBorderLook === 'function') applyWidgetBorderLook(lookTarget, el, w, isSelected);
+    else if (w.borderWidth > 0 && w.borderColor && w.borderColor !== 'transparent') {
       lookTarget.style.border = `${w.borderWidth}px solid ${w.borderColor}`;
     }
 
@@ -2774,7 +2915,7 @@ function renderCanvas() {
     tabEl.style.borderRadius = '8px';
     tabEl.style.overflow = 'hidden';
     tabEl.title = `Go to ${t.label}`;
-    tabEl.innerHTML = `<div class="w-full h-full flex items-center justify-center" style="writing-mode:vertical-rl; color:#ffffff; font-size:11px; font-weight:700; letter-spacing:0.5px; white-space:nowrap;">${escapeHtml(t.label)}</div>`;
+    tabEl.innerHTML = `<div class="w-full h-full flex items-center justify-center" style="writing-mode:vertical-rl; color:${readableTextOn(t.color)}; font-size:11px; font-weight:700; letter-spacing:0.5px; white-space:nowrap;">${escapeHtml(t.label)}</div>`;
     tabEl.addEventListener('click', (e) => {
       e.stopPropagation();
       selectPage(t.page.id);
@@ -2908,7 +3049,7 @@ function renderInspector() {
                    onblur="updatePageProp('section', this.value, true)"
                    onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
                    class="w-full bg-slate-800 border border-slate-700 rounded-md px-2 py-1.5 text-slate-100 focus:border-sky-500 focus:outline-none" />
-            <datalist id="sectionTagList">${SECTION_TAGS.map(t => `<option value="${escapeHtml(t)}"></option>`).join('')}</datalist>
+            <datalist id="sectionTagList">${[...new Set([...SECTION_TAGS, ...appState.pages.map(p => p.section).filter(Boolean)])].map(t => `<option value="${escapeHtml(t)}"></option>`).join('')}</datalist>
           </div>
           <div>
             <label class="block text-slate-400 font-medium mb-1">Linked Date</label>
@@ -2961,11 +3102,10 @@ function renderInspector() {
             <div class="mt-2.5 space-y-2 bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/70">
               <div class="flex items-center justify-between">
                 <span class="text-slate-300">Image Opacity</span>
-                <span id="bgOpacityReadout" class="font-mono-code text-sky-400">${Math.round((page.bgOpacity ?? 0.25) * 100)}%</span>
+                <span class="font-mono-code text-sky-400">${Math.round((page.bgOpacity ?? 0.25) * 100)}%</span>
               </div>
               <input type="range" min="0" max="1" step="0.05" value="${page.bgOpacity ?? 0.25}"
-                     onpointerdown="_focusSnapshotPushed=false" onkeydown="_focusSnapshotPushed=false"
-                     oninput="updatePageProp('bgOpacity', Number(this.value), true); document.getElementById('bgOpacityReadout').textContent=Math.round(this.value*100)+'%';"
+                     oninput="updatePageProp('bgOpacity', Number(this.value))"
                      class="w-full accent-sky-500 cursor-pointer" />
               <div class="flex gap-1.5 pt-1">
                 <button onclick="applyBgToAllPages()" class="flex-1 py-1 px-2 rounded bg-sky-600/80 hover:bg-sky-500 text-white text-[11px] font-medium">Apply to All Pages</button>
@@ -3111,6 +3251,15 @@ function renderInspector() {
                  class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100 font-mono-code" />
         </div>
       </div>
+      <div>
+        <label class="block text-slate-400 mb-1">Fill in the list <span class="text-slate-500">(one item per line, optional)</span></label>
+        <textarea id="listItemsInput" rows="5" placeholder="Call the dentist&#10;Pay rent&#10;Pick up groceries"
+                  onfocus="_focusSnapshotPushed=false"
+                  oninput="setListItems(this.value, true)"
+                  onchange="setListItems(this.value)"
+                  class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100 text-[12px] leading-snug">${escapeHtml(widgetListItems(w).join('\n'))}</textarea>
+        <p class="text-[10px] text-slate-500 mt-0.5">Shows on the page as you type, one line per row. Leave a line empty to keep that row blank for writing. More lines than rows adds rows.</p>
+      </div>
     `;
   } else if (w.type === 'checkboxes') {
     specificHtml = `
@@ -3132,6 +3281,15 @@ function renderInspector() {
           <option value="square" ${w.shape === 'square' ? 'selected' : ''}>Square Box</option>
           <option value="circle" ${w.shape === 'circle' ? 'selected' : ''}>Circle Bullet</option>
         </select>
+      </div>
+      <div>
+        <label class="block text-slate-400 mb-1">Fill in the list <span class="text-slate-500">(one item per line, optional)</span></label>
+        <textarea id="listItemsInput" rows="5" placeholder="Call the dentist&#10;Pay rent&#10;Pick up groceries"
+                  onfocus="_focusSnapshotPushed=false"
+                  oninput="setListItems(this.value, true)"
+                  onchange="setListItems(this.value)"
+                  class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100 text-[12px] leading-snug">${escapeHtml(widgetListItems(w).join('\n'))}</textarea>
+        <p class="text-[10px] text-slate-500 mt-0.5">Shows on the page as you type, one line per row. Leave a line empty to keep that row blank for writing. More lines than rows adds rows.</p>
       </div>
     `;
   } else if (w.type === 'habit') {
@@ -3308,7 +3466,7 @@ function renderInspector() {
             <button onclick="nudgeWidgetFontSize(1)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold">A+</button>
           </div>
         </div>
-        <input type="range" min="8" max="32" step="1" value="${w.fontSize || 12}"
+        <input type="range" min="8" max="${MAX_TEXT_SIZE}" step="1" value="${w.fontSize || 12}"
                oninput="updateWidgetProp('fontSize', Number(this.value), true); document.getElementById('fontSizeReadout').textContent=this.value+'px';"
                class="w-full accent-sky-500 cursor-pointer" />
       </div>
@@ -3649,6 +3807,24 @@ function contrastTextForRgb(rgb) {
   return L > 0.55 ? '#1e293b' : '#ffffff';
 }
 
+// Text that stays readable on a fill color: white on dark colors, dark slate on light ones.
+function readableTextOn(hex) {
+  const h = normalizeHexColor(hex);
+  if (!h) return '#ffffff';
+  const n = parseInt(h.slice(1), 16);
+  return contrastTextForRgb([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
+}
+// The theme color used as ink on white paper (numbers, checkbox outlines): a light color is darkened just enough to read.
+function inkOnWhite(hex) {
+  const h = normalizeHexColor(hex) || '#0F172A';
+  const n = parseInt(h.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const L = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  if (L <= 0.5) return h;
+  const k = 0.45 / L;
+  return '#' + c.map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function readableTextRgb01(hex) { return readableTextOn(hex) === '#ffffff' ? { r: 1, g: 1, b: 1 } : { r: 0.118, g: 0.161, b: 0.231 }; }
+
 function logbookHeaderLook(w) {
   const rgb = mixTowardWhite((w && w.accentColor) || '#0f172a', 0.78);
   const border = mixTowardWhite((w && w.accentColor) || '#0f172a', 0.62);
@@ -3799,7 +3975,7 @@ function nudgeWidgetFontSize(delta) {
   const w = getSelectedWidget();
   if (!w) return;
   pushUndoSnapshot();
-  w.fontSize = Math.max(8, Math.min(32, (w.fontSize || 12) + delta));
+  w.fontSize = Math.max(8, Math.min(MAX_TEXT_SIZE, (w.fontSize || 12) + delta));
   renderCanvas();
   renderInspector();
 }
@@ -4117,15 +4293,7 @@ function paletteColorForNewDivider() {
 // Tabs tile the strip region (y 96..height-96), shrink as sections are added,
 // and the whole stack is vertically centered so all tabs stay visible.
 function computeBinderTabs() {
-  let dividers = getSectionDividers();
-  let monthTabs = false;
-  if (!dividers.length && appState.monthTabs === true) {
-    // Opt-in only (wizard checkbox or the Month tabs toggle): when a planner
-    // has no section dividers of its own, its month pages can serve as the
-    // tabs — JAN '26, FEB '26 … down the side. Adding any divider takes over.
-    dividers = appState.pages.filter(p => (p.section || '') === 'Monthly' && p.dateISO);
-    monthTabs = dividers.length > 0;
-  }
+  const dividers = getSectionDividers();
   if (!dividers.length) return [];
   const W = appState.width;
   const H = appState.height;
@@ -4139,7 +4307,7 @@ function computeBinderTabs() {
   return dividers.map((page, i) => ({
     page,
     idx: i,
-    label: monthTabs ? (() => { const d = parseISODateLocal(page.dateISO); return `${MONTH_NAMES[d.getMonth()].slice(0, 3).toUpperCase()} '${String(d.getFullYear()).slice(2)}`; })() : (page.section || page.name.replace(/^Divider — /, '')),
+    label: page.section || page.name.replace(/^Divider — /, ''),
     color: getDividerTabColor(page, i),
     x: W - TAB_STRIP_WIDTH - 2,
     y: startY + i * (tabH + TAB_GAP),
@@ -4152,19 +4320,6 @@ function computeBinderTabs() {
 function syncTabModeToggle() {
   const btn = document.getElementById('tabModeToggleBtn');
   if (btn) btn.textContent = appState.tabMode === 'gray' ? 'E-ink gray' : 'Color';
-}
-
-function syncMonthTabsToggle() {
-  const btn = document.getElementById('monthTabsToggleBtn');
-  if (btn) btn.textContent = appState.monthTabs === true ? 'On' : 'Off';
-}
-
-function setMonthTabs(on) {
-  pushUndoSnapshot();
-  appState.monthTabs = on === true;
-  syncMonthTabsToggle();
-  renderCanvas();
-  scheduleAutosave();
 }
 
 // Switch Color <-> E-ink gray. Recolors every divider banner to the new
@@ -4323,6 +4478,8 @@ async function insertTypedPage(templateType) {
   }
   pushUndoSnapshot();
   const newPage = fitPageToCurrentSize(buildTypedPage(templateType, '', sectionName));
+  // Same header, buttons and colors as the planner it goes into (page-match.js)
+  if (window.BlocPageMatch) BlocPageMatch.apply(newPage, getActivePage());
   const idx = appState.pages.findIndex(p => p.id === appState.activePageId);
   const insertAt = idx >= 0 ? idx + 1 : appState.pages.length;
   appState.pages.splice(insertAt, 0, newPage);
@@ -4558,8 +4715,6 @@ function wizardOptionsFromForm() {
     weekly: document.getElementById('wizIncludeWeekly').checked,
     daily: document.getElementById('wizIncludeDaily').checked,
     dailyPreset: document.getElementById('wizDailyPreset').value || 'classic',
-    spread: Boolean(document.getElementById('wizSpread')?.checked),
-    monthTabs: Boolean(document.getElementById('wizMonthTabs')?.checked),
     holidays: Boolean(document.getElementById('wizHolidays')?.checked),
     accent: normalizeHexColor(document.getElementById('wizAccentColor').value) || '#1E3A5F'
   };
@@ -4568,14 +4723,12 @@ function wizardOptionsFromForm() {
 function countPlannerPages(o) {
   let n = (o.cover ? 1 : 0) + (o.overview ? 1 : 0);
   let curMonth = '';
-  let dayCount = 0;
   for (let iso = o.startISO; iso <= o.endISO; iso = addDaysISO(iso, 1)) {
     const dt = parseISODateLocal(iso);
     if (iso.slice(0, 7) !== curMonth) { curMonth = iso.slice(0, 7); if (o.monthly) n++; }
     if (o.weekly && (dt.getDay() === 0 || iso === o.startISO)) n++;
-    if (o.daily) dayCount++;
+    if (o.daily) n++;
   }
-  n += (o.spread && o.daily) ? Math.ceil(dayCount / 2) : dayCount;
   return n;
 }
 
@@ -4642,7 +4795,6 @@ function newPlannerPage(name, section, dateISO) {
 
 function generatePlannerPages(o) {
   const A = o.accent;
-  _spreadTabReserve = (o.spread && o.monthTabs) ? 24 : 0;
   const HOL = o.holidays ? usHolidaysForRange(o.startISO, o.endISO) : null;
   const pages = [];
   const months = [];   // { key, year, month, page }
@@ -4650,7 +4802,6 @@ function generatePlannerPages(o) {
   const days = [];     // { iso, page, weekIdx, monthIdx }
   let cover = null;
   let overview = null;
-  let openPair = null;
 
   if (o.cover) { cover = newPlannerPage('Cover', 'General', o.startISO); pages.push(cover); }
   if (o.overview) {
@@ -4682,17 +4833,9 @@ function generatePlannerPages(o) {
       weeks.push(wk);
     }
     if (o.daily) {
-      if (o.spread && openPair) {
-        openPair.page.dateISO2 = iso;
-        openPair.page.name = `Spread — ${formatReadableDate(openPair.iso)} & ${formatReadableDate(iso)}`;
-        days.push({ iso, page: openPair.page, half: 1, weekIdx: weeks.length - 1, monthIdx: months.length - 1 });
-        openPair = null;
-      } else {
-        const d = { iso, page: newPlannerPage(o.spread ? `Spread — ${formatReadableDate(iso)}` : `Daily — ${formatReadableDate(iso)}`, 'Daily', iso), half: 0, weekIdx: weeks.length - 1, monthIdx: months.length - 1 };
-        pages.push(d.page);
-        days.push(d);
-        if (o.spread) openPair = d;
-      }
+      const d = { iso, page: newPlannerPage(`Daily — ${formatReadableDate(iso)}`, 'Daily', iso), weekIdx: weeks.length - 1, monthIdx: months.length - 1 };
+      pages.push(d.page);
+      days.push(d);
     }
   }
 
@@ -4788,7 +4931,9 @@ function generatePlannerPages(o) {
       { label: '⌂ Home', target: homeId, color: '#0f172a' },
       { label: 'Next ›', target: 'NAV_NEXT', color: '#0284c7' }
     ], A);
-    wk.page.widgets.push(createWidgetObject('weekly_strip', { title: 'THIS WEEK', startDateISO: wk.startISO, x: 36, y: 102, width: 696, height: 300, accentColor: A }));
+    const weekHolidays = {};
+    if (HOL) for (let di = 0; di < 7; di++) { const iso = addDaysISO(wk.startISO, di); if (HOL[iso]) weekHolidays[iso] = HOL[iso]; }
+    wk.page.widgets.push(createWidgetObject('weekly_strip', { title: 'THIS WEEK', startDateISO: wk.startISO, x: 36, y: 102, width: 696, height: 300, accentColor: A, ...(Object.keys(weekHolidays).length ? { holidays: weekHolidays } : {}) }));
     wk.page.widgets.push(createWidgetObject('priorities', { title: 'GOALS THIS WEEK', count: 5, x: 36, y: 418, width: 338, height: 250, accentColor: A }));
     wk.page.widgets.push(createWidgetObject('habit', { title: 'HABITS', days: 7, habits: ['Drink water', 'Move / exercise', 'Read', 'Sleep by 10'], x: 394, y: 418, width: 338, height: 250, accentColor: A }));
     wk.page.widgets.push(createWidgetObject('notes', { title: 'NOTES & REFLECTIONS', pattern: 'ruled', x: 36, y: 684, width: 696, height: 292, accentColor: A }));
@@ -4801,9 +4946,6 @@ function generatePlannerPages(o) {
     const monthId = monthPageFor(d.iso);
     const weekId = weekPageFor(d.iso);
     if (HOL && HOL[d.iso]) d.page.holiday = HOL[d.iso];
-    let realWidgets = null;
-    let composed = null;
-    if (o.spread) { realWidgets = d.page.widgets; composed = []; d.page.widgets = composed; }
     plannerHeader(d.page, formatReadableDate(d.iso).toUpperCase(), (HOL && HOL[d.iso]) || '', [
       monthId ? { label: 'Month', target: monthId, color: '#475569' } : null,
       weekId ? { label: 'Week', target: weekId, color: '#475569' } : null,
@@ -4827,15 +4969,6 @@ function generatePlannerPages(o) {
       W.push(createWidgetObject('checkboxes', { title: 'TO-DO LIST', rows: 9, x: 384, y: 308, width: 348, height: 300, accentColor: A }));
       W.push(createWidgetObject('notes', { title: 'NOTES', pattern: 'dot', x: 384, y: 624, width: 348, height: 352, accentColor: A }));
     }
-    if (composed) {
-      d.page.widgets = realWidgets;
-      composed.forEach(w => squeezeWidgetIntoHalf(w, d.half || 0));
-      realWidgets.push(...composed);
-      const nxtDay = days[i + 1];
-      if ((d.half || 0) === 0 && (!nxtDay || nxtDay.page !== d.page)) {
-        realWidgets.push(createWidgetObject('notes', { title: 'NOTES', pattern: 'ruled', x: (DESIGN_W - _spreadTabReserve) / 2 + 18, y: 102, width: (DESIGN_W - _spreadTabReserve) / 2 - 36, height: 874, accentColor: A }));
-      }
-    }
   });
 
   return pages;
@@ -4852,14 +4985,8 @@ async function runPlannerWizard() {
   try {
     if (appState.pages.length > 0) pushUndoSnapshot();
     const pages = generatePlannerPages(o);
-    if (o.spread && o.daily) {
-      const sp = PAGE_PRESETS.a4_landscape;
-      if (sp) { appState.preset = 'a4_landscape'; appState.width = sp.width; appState.height = sp.height; syncPresetSelects(); }
-    }
     pages.forEach(fitPageToCurrentSize);
     appState.title = o.title;
-    appState.monthTabs = o.monthTabs === true;
-    syncMonthTabsToggle();
     appState.pages = pages;
     const titleInput = document.getElementById('docTitleInput');
     if (titleInput) titleInput.value = appState.title;
@@ -4910,7 +5037,7 @@ function openWizardModal() {
   }
   if (!modal._wired) {
     modal._wired = true;
-    ['wizKind', 'wizYear', 'wizStartMonth', 'wizEndYear', 'wizEndMonth', 'wizStartDate', 'wizIncludeCover', 'wizIncludeOverview', 'wizIncludeMonthly', 'wizIncludeWeekly', 'wizIncludeDaily', 'wizSpread']
+    ['wizKind', 'wizYear', 'wizStartMonth', 'wizEndYear', 'wizEndMonth', 'wizStartDate', 'wizIncludeCover', 'wizIncludeOverview', 'wizIncludeMonthly', 'wizIncludeWeekly', 'wizIncludeDaily']
       .forEach(id => document.getElementById(id)?.addEventListener('change', updateWizardForm));
   }
   updateWizardForm();
@@ -5021,19 +5148,15 @@ async function _confirmReplaceWorkInner(actionLabel) {
   const n = appState.pages.length;
   const choice = await appDialog({
     title: 'Replace your current planner?',
-    message: `${actionLabel} will replace “${appState.title || 'your planner'}” (${n} page${n === 1 ? '' : 's'}).\n\nThis demo keeps work in this browser (including My Projects). Opening this will replace what’s on the canvas. (Undo also works right after.)`,
+    message: `${actionLabel} will replace “${appState.title || 'your planner'}” (${n} page${n === 1 ? '' : 's'}).\n\nIt stays in My Projects (Tools → My Projects), so you can open it again. To keep a file copy too, choose Save a copy first. (Undo also works right after.)`,
     buttons: [
       { label: 'Cancel', value: 'cancel', cancel: true },
-      { label: 'Replace', value: 'replace', danger: true },
-      { label: 'Save to My Projects first', value: 'save', primary: true }
+      { label: 'Replace', value: 'replace' },
+      { label: 'Save a copy first', value: 'save', primary: true }
     ]
   });
   if (choice === 'replace') return true;
-  if (choice === 'save') {
-    if (typeof window.ctDemoSaveInBrowser === 'function') window.ctDemoSaveInBrowser();
-    else if (typeof flushAutosaveNow === 'function') flushAutosaveNow();
-    return true;
-  }
+  if (choice === 'save') return saveProjectToFile();
   return false;
 }
 
@@ -5118,7 +5241,7 @@ function scaleWidgetGeometry(w, sx, sy, W, H) {
   w.width = Math.max(16, Math.round(w.width * sx));
   w.height = Math.max(16, Math.round(w.height * sy));
   const fs = Math.sqrt(sx * sy);
-  if (w.fontSize && Math.abs(fs - 1) > 0.01) w.fontSize = Math.max(8, Math.min(28, Math.round(w.fontSize * fs)));
+  if (w.fontSize && Math.abs(fs - 1) > 0.01) w.fontSize = Math.max(8, Math.min(MAX_TEXT_SIZE, Math.round(w.fontSize * fs)));
   if (isLineBasedWidget(w)) {
     if (w.type === 'notes') {
       w.spacing = Math.max(10, Math.round((Number(w.spacing) || 20) * Math.min(1.25, Math.max(0.75, sy))));
@@ -5132,18 +5255,6 @@ function scaleWidgetGeometry(w, sx, sy, W, H) {
   w.height = Math.min(w.height, H);
   w.x = Math.max(0, Math.min(W - w.width, w.x));
   w.y = Math.max(0, Math.min(H - w.height, w.y));
-}
-
-let _spreadTabReserve = 0;
-
-function squeezeWidgetIntoHalf(w, half) {
-  const halfW = (DESIGN_W - _spreadTabReserve) / 2;
-  const k = halfW / DESIGN_W;
-  const off = half ? halfW : 0;
-  w.x = Math.round(w.x * k) + off;
-  w.width = Math.max(16, Math.round(w.width * k));
-  if (w.width < 70 && w.fontSize) w.fontSize = Math.max(8, Math.round(w.fontSize * 0.72));
-  return w;
 }
 
 function fitPageToCurrentSize(page) {
@@ -5204,9 +5315,22 @@ function safeFileName(name) {
 }
 
 async function saveProjectToFile() {
-  if (typeof window.ctDemoSaveInBrowser === 'function') return window.ctDemoSaveInBrowser();
-  if (typeof flushAutosaveNow === 'function') flushAutosaveNow();
-  if (typeof showToast === 'function') showToast('Saved in this browser');
+  const usedAssets = collectUsedAssets(appState.pages);
+  const jsonText = Object.keys(usedAssets).length
+    ? JSON.stringify({ ...appState, assets: usedAssets }, null, 2)
+    : JSON.stringify(appState, null, 2);
+  const filename = `${safeFileName(appState.title)}.json`;
+  if (window.coryDesktop && window.coryDesktop.saveFile) {
+    const res = await window.coryDesktop.saveFile(filename, new TextEncoder().encode(jsonText), 'json');
+    if (res && !res.canceled) {
+      showToast(`Saved “${String(res.path || filename).split(/[\\/]/).pop()}”`);
+      return true;
+    }
+    if (res && res.error) showToast('Could not save the file');
+    return false;
+  }
+  const blob = new Blob([jsonText], { type: 'application/json' });
+  openExportModal('Your planner file is ready', 'Save this file so you can open and edit your planner again later with Load.', URL.createObjectURL(blob), filename, jsonText);
   return true;
 }
 
@@ -5218,7 +5342,7 @@ async function saveProjectToFile() {
 let _lastExportBlobUrl = null;
 let _lastExportJsonText = '';
 
-function openExportModal() {
+function openExportModal(title, desc, blobUrl, filename, jsonText = '') {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return false;
 }
@@ -5235,13 +5359,31 @@ function saveProjectJson() {
   return saveProjectToFile();
 }
 
-function loadProjectJson() {
-  return false;
+function loadProjectJson(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    await loadProjectFromText(String(reader.result || ''), file.name);
+    event.target.value = '';
+  };
+  reader.readAsText(file);
 }
 
 async function openProjectFile() {
-  if (typeof openProjectsShelf === 'function') { openProjectsShelf(); return false; }
-  return false;
+  closeAllMenus();
+  if (window.coryDesktop && window.coryDesktop.openProjectFile) {
+    try {
+      const res = await window.coryDesktop.openProjectFile();
+      if (!res || res.canceled) return;
+      if (!res.ok) { showToast('Could not open that file'); return; }
+      await loadProjectFromText(res.text, res.name);
+    } catch (e) {
+      showToast('Could not open that file');
+    }
+    return;
+  }
+  document.getElementById('loadJsonInput')?.click();
 }
 
 async function loadProjectFromText(text, fileName) {
@@ -5263,19 +5405,927 @@ async function loadProjectFromText(text, fileName) {
     showToast(`Loaded "${appState.title}"`);
     return true;
   } catch (err) {
-    showToast('That file is not a Cory\'s Templates planner file');
+    showToast('That file is not a BLOC Planner file');
     return false;
   }
+}
+
+function hexToRgb01(hex) {
+  const norm = normalizeHexColor(hex) || '#0F172A';
+  const clean = norm.slice(1);
+  return {
+    r: parseInt(clean.slice(0, 2), 16) / 255,
+    g: parseInt(clean.slice(2, 4), 16) / 255,
+    b: parseInt(clean.slice(4, 6), 16) / 255
+  };
+}
+
+// Backup exporter only (the main export embeds real fonts). Built-in PDF
+// fonts use WinAnsi: keep Latin-1 accents, map curly quotes/dashes/bullets to
+// their CP1252 byte, give arrows an ASCII stand-in, drop the rest.
+const WINANSI_CP1252 = { '€': 0x80, '‚': 0x82, 'ƒ': 0x83, '„': 0x84, '…': 0x85, '†': 0x86, '‡': 0x87, 'ˆ': 0x88, '‰': 0x89, 'Š': 0x8A, '‹': 0x8B, 'Œ': 0x8C, 'Ž': 0x8E, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, '˜': 0x98, '™': 0x99, 'š': 0x9A, '›': 0x9B, 'œ': 0x9C, 'ž': 0x9E, 'Ÿ': 0x9F };
+function toWinAnsi(str) {
+  return Array.from(String(str ?? '')).map(ch => {
+    const c = ch.codePointAt(0);
+    if ((c >= 0x20 && c <= 0x7e) || (c >= 0xa0 && c <= 0xff)) return ch;
+    if (WINANSI_CP1252[ch]) return String.fromCharCode(WINANSI_CP1252[ch]);
+    if (ch === '→') return '->';
+    if (ch === '←') return '<-';
+    if (ch === '↔') return '<->';
+    if (ch === '↑') return '^';
+    if (ch === '↓') return 'v';
+    if (ch === '⌂') return '';
+    return ' ';
+  }).join('').replace(/\s{2,}/g, ' ');
+}
+
+function sanitizePdfAscii(str) {
+  return toWinAnsi(str)
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function collectPageLinkRects(page, pageIndexById = null, binderTabs = null) {
+  const links = [];
+  const idxOf = (id) => (pageIndexById ? (pageIndexById.has(id) ? pageIndexById.get(id) : -1) : appState.pages.findIndex(p => p.id === id));
+  const hostIdx = idxOf(page.id);
+
+  if (page.bgPdf) {
+    bgPdfLinkRects(page).forEach(r => {
+      const destIdx = idxOf(r.to);
+      if (destIdx >= 0) links.push({ x: r.x, y: r.y, width: r.width, height: r.height, destPageIdx: destIdx });
+    });
+  }
+
+  page.widgets.forEach(w => {
+    if (w.type === 'index') {
+      const entries = resolveIndexEntries(w, page);
+      entries.forEach((entry, i) => {
+        const rowY = w.y + 24 + i * 28;
+        if (rowY + 24 <= w.y + w.height) {
+          const destIdx = idxOf(entry.page.id);
+          if (destIdx >= 0) {
+            links.push({ x: w.x, y: rowY, width: w.width, height: 26, destPageIdx: destIdx });
+          }
+        }
+      });
+      return;
+    }
+
+    if (w.type === 'calendar') {
+      if (w.headerTargetPageId) {
+        const hIdx = idxOf(w.headerTargetPageId);
+        if (hIdx >= 0) links.push({ x: w.x, y: w.y, width: w.width, height: 24, destPageIdx: hIdx });
+      }
+      const year = Number(w.year);
+      const month = Number(w.month);
+      const firstDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+      const rowsCount = totalCells / 7;
+      const topOffset = 46;
+      const cellW = w.width / 7;
+      const cellH = Math.max(12, (w.height - topOffset) / rowsCount);
+
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - firstDow + 1;
+        if (dayNum >= 1 && dayNum <= daysInMonth) {
+          const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+          const targetPage = findBestPageForDateISO(iso, page.id);
+          const destIdx = targetPage ? idxOf(targetPage.id) : -1;
+          if (destIdx >= 0) {
+            const col = i % 7;
+            const row = Math.floor(i / 7);
+            links.push({
+              x: w.x + col * cellW,
+              y: w.y + topOffset + row * cellH,
+              width: cellW,
+              height: cellH,
+              destPageIdx: destIdx
+            });
+          }
+        }
+      }
+      return;
+    }
+
+    if (w.type === 'weekly_strip') {
+      const startIso = w.startDateISO || getPlannerBaseDateISO();
+      const topOffset = 26;
+      const colW = w.width / 7;
+      const colH = Math.max(12, w.height - topOffset);
+      for (let i = 0; i < 7; i++) {
+        const iso = addDaysISO(startIso, i);
+        const targetPage = findBestPageForDateISO(iso, page.id);
+        const destIdx = targetPage ? idxOf(targetPage.id) : -1;
+        if (destIdx >= 0) {
+          links.push({
+            x: w.x + i * colW,
+            y: w.y + topOffset,
+            width: colW,
+            height: colH,
+            destPageIdx: destIdx
+          });
+        }
+      }
+      return;
+    }
+
+    const resolvedId = resolveDynamicTargetPageId(w.targetPageId, page);
+    if (resolvedId && hostIdx >= 0) {
+      const destIdx = idxOf(resolvedId);
+      if (destIdx >= 0) {
+        links.push({ ...widgetRotatedBounds(w), destPageIdx: destIdx });
+      }
+    }
+  });
+
+  // Binder tabs (DIV-02): one link per section tab, to its divider page.
+  (binderTabs || computeBinderTabs()).forEach(t => {
+    if (t.destPageIdx >= 0) {
+      links.push({ x: t.x, y: t.y, width: t.width, height: t.height, destPageIdx: t.destPageIdx });
+    }
+  });
+
+  return links;
 }
 
 function buildNativeFallbackPdfBytes() {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return false;
 }
-async function buildHyperlinkedPdfBytes() {
+
+// Widget background image for the PDF: rendered exactly like the editor
+// (fill = cover, fit = contain, centered, rounded inner corners, own opacity).
+async function rasterizeWidgetBgImage(w, innerW, innerH, pxScale) {
+  const src = resolveImage(w.bgImage);
+  if (!src || innerW <= 0 || innerH <= 0) return null;
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const s = Math.max(1, Math.min(pxScale, 3000 / Math.max(innerW, innerH)));
+        const cw = Math.max(1, Math.round(innerW * s));
+        const ch = Math.max(1, Math.round(innerH * s));
+        const c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        const ctx = c.getContext('2d');
+        const r = Math.min(widgetInnerRadius(w) * s, cw / 2, ch / 2);
+        if (r > 0) {
+          ctx.beginPath();
+          ctx.moveTo(r, 0); ctx.arcTo(cw, 0, cw, ch, r); ctx.arcTo(cw, ch, 0, ch, r);
+          ctx.arcTo(0, ch, 0, 0, r); ctx.arcTo(0, 0, cw, 0, r); ctx.closePath(); ctx.clip();
+        }
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const k = w.bgImageFit === 'fit' ? Math.min(cw / iw, ch / ih) : Math.max(cw / iw, ch / ih);
+        const dw = iw * k, dh = ih * k;
+        ctx.globalAlpha = widgetImageAlpha(w);
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        resolve(c.toDataURL('image/png'));
+      } catch (e) { resolve(null); }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function compositeImageWithOpacity(dataUrl, opacity) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = appState.width;
+      c.height = appState.height;
+      const ctx = c.getContext('2d');
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/png'));
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+}
+
+function countPdfExport() {}
+
+/**
+ * PDF TEXT: embedded Inter (same font as the editor) + DejaVu Sans fallback
+ * for symbols Inter lacks (⌂ ✔ ☐ …). Characters neither font has (emoji)
+ * are dropped instead of breaking the export.
+ */
+let _pdfFontBytesCache = null;
+async function loadPdfFontBytes() {
+  if (_pdfFontBytesCache) return _pdfFontBytesCache;
+  const get = (f) => fetch('vendor/pdf-fonts/' + f).then(r => {
+    if (!r.ok) throw new Error('font missing: ' + f);
+    return r.arrayBuffer();
+  });
+  const [reg, bold, sym] = await Promise.all([get('Inter-Regular.ttf'), get('Inter-Bold.ttf'), get('DejaVuSans.ttf')]);
+  const fk = window.fontkit;
+  _pdfFontBytesCache = {
+    reg, bold, sym,
+    fkReg: fk.create(new Uint8Array(reg)),
+    fkBold: fk.create(new Uint8Array(bold)),
+    fkSym: fk.create(new Uint8Array(sym))
+  };
+  return _pdfFontBytesCache;
+}
+
+function makePdfTextKit(fonts) {
+  const runCache = new Map();
+  function cleanText(str) {
+    return String(str ?? '').normalize('NFC').replace(/[\r\n\t]+/g, ' ');
+  }
+  function runs(str, bold) {
+    const key = (bold ? 'b|' : 'r|') + str;
+    const hit = runCache.get(key);
+    if (hit) return hit;
+    const main = bold ? fonts.bold : fonts.reg;
+    const fkMain = bold ? fonts.fkBold : fonts.fkReg;
+    const kept = [];
+    for (const ch of cleanText(str)) {
+      const cp = ch.codePointAt(0);
+      if (cp < 32) continue;
+      if (fkMain.hasGlyphForCodePoint(cp)) kept.push([ch, main]);
+      else if (fonts.fkSym.hasGlyphForCodePoint(cp)) kept.push([ch, fonts.sym]);
+      // else: no glyph in either font (e.g. emoji) — drop it
+    }
+    // collapse double spaces left behind by dropped characters
+    const out = [];
+    let prevSpace = false;
+    for (const [ch, f] of kept) {
+      const isSpace = ch === ' ';
+      if (isSpace && (prevSpace || out.length === 0)) continue;
+      prevSpace = isSpace;
+      const last = out[out.length - 1];
+      if (last && last.font === f) last.text += ch; else out.push({ font: f, text: ch });
+    }
+    const lastRun = out[out.length - 1];
+    if (lastRun) { lastRun.text = lastRun.text.replace(/ +$/, ''); if (!lastRun.text) out.pop(); }
+    runCache.set(key, out);
+    return out;
+  }
+  function width(str, size, bold) {
+    return runs(str, bold).reduce((sum, r) => sum + r.font.widthOfTextAtSize(r.text, size), 0);
+  }
+  function fit(str, size, bold, maxW) {
+    if (!maxW || width(str, size, bold) <= maxW) return str;
+    const chars = [...cleanText(str)];
+    while (chars.length && width(chars.join('') + '…', size, bold) > maxW) chars.pop();
+    return chars.length ? chars.join('').replace(/ +$/, '') + '…' : '';
+  }
+  function faceRuns(str, face) {
+    const key = 'f|' + face.key + '|' + str;
+    const hit = runCache.get(key);
+    if (hit) return hit;
+    const out = [];
+    for (const r of runs(str, true)) {
+      for (const ch of r.text) {
+        const f = face.fk.hasGlyphForCodePoint(ch.codePointAt(0)) ? face.font : r.font;
+        const last = out[out.length - 1];
+        if (last && last.font === f) last.text += ch; else out.push({ font: f, text: ch });
+      }
+    }
+    runCache.set(key, out);
+    return out;
+  }
+  function draw(page, str, { x, y, size, bold = false, color, maxWidth = 0, vertical = false, opacity, face = null }) {
+    if (face) {
+      const fw = (s) => faceRuns(s, face).reduce((sum, r) => sum + r.font.widthOfTextAtSize(r.text, size), 0);
+      let text = String(str ?? '');
+      if (maxWidth && fw(text) > maxWidth) {
+        const chars = [...text];
+        while (chars.length && fw(chars.join('') + '…') > maxWidth) chars.pop();
+        text = chars.length ? chars.join('').replace(/ +$/, '') + '…' : '';
+      }
+      let fx = x;
+      for (const r of faceRuns(text, face)) {
+        const opts = { x: fx, y, size, font: r.font, color };
+        if (opacity !== undefined) opts.opacity = opacity;
+        page.drawText(r.text, opts);
+        fx += r.font.widthOfTextAtSize(r.text, size);
+      }
+      return;
+    }
+    const text = fit(str, size, bold, maxWidth);
+    let cx = x;
+    let cy = y;
+    for (const r of runs(text, bold)) {
+      const opts = { x: cx, y: cy, size, font: r.font, color };
+      if (opacity !== undefined) opts.opacity = opacity;
+      if (vertical) opts.rotate = window.PDFLib.degrees(-90);
+      page.drawText(r.text, opts);
+      const adv = r.font.widthOfTextAtSize(r.text, size);
+      if (vertical) cy -= adv; else cx += adv;
+    }
+  }
+  function faceWidth(str, face, size) {
+    return faceRuns(String(str ?? ''), face).reduce((sum, r) => sum + r.font.widthOfTextAtSize(r.text, size), 0);
+  }
+  return { runs, width, fit, draw, faceWidth };
+}
+
+function memoizePdfFont(f) {
+  // pdf-lib lays text out with fontkit on every call; planners repeat the
+  // same labels hundreds of times, so remember the results.
+  if (!f || f._ctMemo) return;
+  f._ctMemo = true;
+  const emb = f.embedder;
+  const enc = emb.encodeText.bind(emb);
+  const encCache = new Map();
+  emb.encodeText = (t) => { let v = encCache.get(t); if (!v) { v = enc(t); encCache.set(t, v); } return v; };
+  const wid = f.widthOfTextAtSize.bind(f);
+  const widCache = new Map();
+  f.widthOfTextAtSize = (t, size) => { const k = size + '|' + t; let v = widCache.get(k); if (v === undefined) { v = wid(t, size); widCache.set(k, v); } return v; };
+}
+
+function widgetFallbackTitle(w) {
+  if (w.type === 'calendar') {
+    return new Date(Number(w.year), Number(w.month), 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  }
+  const map = { index: 'CONTENTS', hours: 'SCHEDULE', logbook: 'TABLE', priorities: 'TOP PRIORITIES', checkboxes: 'TO-DO LIST', habit: 'HABIT TRACKER', notes: 'NOTES', weekly_strip: 'THIS WEEK' };
+  return map[w.type] || '';
+}
+
+async function buildHyperlinkedPdfBytes(exportOpts = {}) {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return false;
 }
+async function _buildHyperlinkedPdfBytes(exportOpts = {}) {
+  if (!window.PDFLib) throw new Error('PDFLib unavailable');
+  if (!window.fontkit) throw new Error('fontkit unavailable');
+  const { PDFDocument, PDFPage, rgb, PDFName } = window.PDFLib;
+  const pdfDoc = await PDFDocument.create();
+  pdfDoc.registerFontkit(window.fontkit);
+  const pageBgImageCache = new Map();
+  const widgetImageCache = new Map();
+  const groupLayers = [];
+  pdfDoc.setTitle(appState.title || "BLOC Planner");
+  pdfDoc.setCreator("BLOC Planner");
+  pdfDoc.setProducer("BLOC Planner");
+  const fb = await loadPdfFontBytes();
+  const fonts = {
+    reg: await pdfDoc.embedFont(fb.reg, { subset: true }),
+    bold: await pdfDoc.embedFont(fb.bold, { subset: true }),
+    sym: await pdfDoc.embedFont(fb.sym, { subset: true }),
+    fkReg: fb.fkReg, fkBold: fb.fkBold, fkSym: fb.fkSym
+  };
+  [fonts.reg, fonts.bold, fonts.sym].forEach(memoizePdfFont);
+  const T = makePdfTextKit(fonts);
+  const allPages = appState.pages;
+  const exportPages = Array.isArray(exportOpts.pages) && exportOpts.pages.length ? exportOpts.pages : allPages;
+  const headingFaces = await embedHeadingFontsForPdf(pdfDoc, exportPages);
+  const faceFor = (w) => (w && w.headingFont && headingFaces[w.headingFont]) || null;
+  const dotTemplates = new Map();
+  const dotDoc = await PDFDocument.create();
+  // Dotted note areas repeat on hundreds of pages: draw each distinct one
+  // once as a reusable PDF object instead of thousands of separate dots.
+  const getDotTemplate = async (wd, ht, sp) => {
+    const key = `${Math.round(wd)}x${Math.round(ht)}@${sp}`;
+    if (dotTemplates.has(key)) return dotTemplates.get(key);
+    if (wd < sp + 8 || ht < sp + 8) { dotTemplates.set(key, null); return null; }
+    const tp = dotDoc.addPage([wd, ht]);
+    for (let y = ht - sp; y > 6; y -= sp) {
+      for (let x = sp; x < wd - 6; x += sp) {
+        tp.drawCircle({ x, y, size: 0.8, color: rgb(0.55, 0.62, 0.7) });
+      }
+    }
+    const embedded = await pdfDoc.embedPage(tp);
+    dotTemplates.set(key, embedded);
+    return embedded;
+  };
+
+  const W = appState.width;
+  const H = appState.height;
+  const preset = PAGE_PRESETS[appState.preset] || null;
+  const pdfPages = exportPages.map(() => pdfDoc.addPage([W, H]));
+  const pageIndexById = new Map(exportPages.map((p, i) => [p.id, i]));
+  const binderTabs = computeBinderTabs()
+    .filter(t => exportPages === allPages || pageIndexById.has(t.page.id))
+    .map(t => ({ ...t, destPageIdx: pageIndexById.has(t.page.id) ? pageIndexById.get(t.page.id) : -1 }));
+  const bgPdfEmbeds = exportPages.some(p => p.bgPdf) ? await embedBgPdfPagesForExport(pdfDoc, exportPages) : new Map();
+
+  for (let pIdx = 0; pIdx < exportPages.length; pIdx++) {
+    const page = exportPages[pIdx];
+    const pdfPage = pdfPages[pIdx];
+
+    const bg = hexToRgb01(page.bgColor || '#ffffff');
+    pdfPage.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(bg.r, bg.g, bg.b) });
+
+    if (page.bgPdf) {
+      const emb = bgPdfEmbeds.get(`${page.bgPdf.src}#${page.bgPdf.page | 0}`);
+      const fit = bgPdfFit(page);
+      if (emb && fit) pdfPage.drawPage(emb, { x: fit.x, y: H - fit.y - fit.height, width: fit.width, height: fit.height });
+    }
+
+    const pageBgSrc = resolveImage(page.bgImage);
+    if (pageBgSrc) {
+      // One embedded image per distinct background, shared by every page
+      // that uses it (a year planner no longer embeds the same image 400×).
+      const bgKey = (page.bgImage || '') + '|' + (page.bgOpacity ?? 0.25);
+      let pngImg = pageBgImageCache.get(bgKey);
+      if (pngImg === undefined) {
+        pngImg = null;
+        const composited = await compositeImageWithOpacity(pageBgSrc, page.bgOpacity ?? 0.25);
+        if (composited) {
+          const pngBytes = await fetch(composited).then(r => r.arrayBuffer());
+          pngImg = await pdfDoc.embedPng(pngBytes);
+        }
+        pageBgImageCache.set(bgKey, pngImg);
+      }
+      if (pngImg) pdfPage.drawImage(pngImg, { x: 0, y: 0, width: W, height: H });
+    }
+
+    const drawWidgetToPdf = async (pdfPage, w) => {
+      const pdfY = H - w.y - w.height;
+      // Only widgets with a see-through or image background draw the editor's
+      // light cell tints; default widgets export exactly as before.
+      const customBg = widgetFillAlpha(w) < 1 || w.bgColor === 'transparent' || Boolean(resolveImage(w.bgImage));
+      const fSize = Math.max(8, Math.min(MAX_TEXT_SIZE, Number(w.fontSize) || 12));
+      const acc = hexToRgb01(w.accentColor || '#0f172a');
+      const accInk = hexToRgb01(inkOnWhite(w.accentColor || '#0f172a'));
+      const ideaCtx = { pdfDoc, pdfPage, H, rgb, preset };
+      if (typeof ideasPdfShadow === 'function') ideasPdfShadow(ideaCtx, w);
+
+      if (w.bgColor && w.bgColor !== 'transparent') {
+        const wBg = hexToRgb01(w.bgColor);
+        const fillA = widgetFillAlpha(w);
+        const fillOpts = { x: w.x, y: pdfY, width: w.width, height: w.height, color: rgb(wBg.r, wBg.g, wBg.b) };
+        if (fillA < 1) fillOpts.opacity = fillA;
+        if (fillA > 0) pdfPage.drawRectangle(fillOpts);
+      }
+      if (w.type !== 'image' && w.bgImage && resolveImage(w.bgImage)) {
+        const bw = widgetHasBorder(w) ? Number(w.borderWidth) || 0 : 0;
+        const iw = w.width - bw * 2;
+        const ih = w.height - bw * 2;
+        const pxScale = preset && preset.pdfWidth ? 4 : 2.5;
+        const key = [w.bgImage, w.bgImageFit === 'fit' ? 'fit' : 'fill', Math.round(iw), Math.round(ih), widgetInnerRadius(w), widgetImageAlpha(w)].join('|');
+        let wImg = widgetImageCache.get(key);
+        if (wImg === undefined) {
+          wImg = null;
+          const png = await rasterizeWidgetBgImage(w, iw, ih, pxScale);
+          if (png) wImg = await pdfDoc.embedPng(await fetch(png).then(r => r.arrayBuffer()));
+          widgetImageCache.set(key, wImg);
+        }
+        if (wImg) pdfPage.drawImage(wImg, { x: w.x + bw, y: pdfY + bw, width: iw, height: ih });
+      }
+      if (typeof ideasPdfBorder === 'function') ideasPdfBorder(ideaCtx, w);
+      else if (w.borderWidth > 0 && w.borderColor && w.borderColor !== 'transparent') {
+        const br = hexToRgb01(w.borderColor);
+        pdfPage.drawRectangle({
+          x: w.x, y: pdfY, width: w.width, height: w.height,
+          borderColor: rgb(br.r, br.g, br.b), borderWidth: w.borderWidth
+        });
+      }
+      if (typeof ideasPdfWidget === 'function' && await ideasPdfWidget(ideaCtx, w)) return;
+
+      if (w.type === 'navtab') {
+        const tc = hexToRgb01(w.textColor || '#ffffff');
+        const pad = w.width < 120 ? 4 : 12;
+        const maxW = Math.max(10, w.width - pad * 2);
+        const face = faceFor(w);
+        const title = face ? String(w.title || '') : T.fit(w.title || '', fSize, true, maxW);
+        const subSize = Math.max(8, Math.round(fSize * 0.78));
+        const sub = w.subtitle ? T.fit(w.subtitle, subSize, false, maxW) : '';
+        const alignX = (txt, size, bold) => {
+          const tw = (face && bold) ? Math.min(maxW, T.faceWidth(txt, face, size)) : T.width(txt, size, bold);
+          if (w.align === 'center') return w.x + Math.max(pad, (w.width - tw) / 2);
+          if (w.align === 'right') return w.x + Math.max(pad, w.width - tw - pad);
+          return w.x + pad;
+        };
+        const midY = pdfY + w.height / 2;
+        if (sub && w.height >= fSize + subSize + 6) {
+          T.draw(pdfPage, title, { x: alignX(title, fSize, true), y: midY + 1, size: fSize, bold: true, color: rgb(tc.r, tc.g, tc.b), face, maxWidth: face ? maxW : 0 });
+          T.draw(pdfPage, sub, { x: alignX(sub, subSize, false), y: midY - subSize - 1, size: subSize, color: rgb(tc.r, tc.g, tc.b), opacity: 0.82 });
+        } else {
+          T.draw(pdfPage, title, { x: alignX(title, fSize, true), y: midY - fSize * 0.36, size: fSize, bold: true, color: rgb(tc.r, tc.g, tc.b), face, maxWidth: face ? maxW : 0 });
+        }
+        return;
+      }
+
+      if (w.type === 'sticker') {
+        const sym = BUSINESS_SYMBOLS.find(sy => sy.id === w.symbolId) || BUSINESS_SYMBOLS[0];
+        const scale = Math.min(w.width, w.height) / 24;
+        const ox = w.x + (w.width - 24 * scale) / 2;
+        const oyTop = H - (w.y + (w.height - 24 * scale) / 2);
+        sym.paths.forEach(d => {
+          try {
+            pdfPage.drawSvgPath(d, { x: ox, y: oyTop, scale, borderColor: rgb(acc.r, acc.g, acc.b), borderWidth: 2, borderLineCap: window.PDFLib.LineCapStyle.Round });
+          } catch (e) { /* skip a path pdf-lib can't parse */ }
+        });
+        return;
+      }
+
+      const headerH = 24;
+      pdfPage.drawRectangle({
+        x: w.x, y: pdfY + w.height - headerH, width: w.width, height: headerH,
+        color: rgb(acc.r, acc.g, acc.b)
+      });
+      const headSize = Math.min(13, fSize);
+      T.draw(pdfPage, w.title || widgetFallbackTitle(w), {
+        x: w.x + 10, y: pdfY + w.height - 16, size: headSize, bold: true, color: (c => rgb(c.r, c.g, c.b))(readableTextRgb01(w.accentColor || '#0f172a')), maxWidth: w.width - 20, face: faceFor(w)
+      });
+
+      const bodyTop = pdfY + w.height - headerH;
+      const bodyH = Math.max(12, w.height - headerH);
+
+      if (w.type === 'index') {
+        const entries = resolveIndexEntries(w, page);
+        entries.forEach((entry, i) => {
+          const rowY = bodyTop - (i + 1) * 28 + 9;
+          if (rowY > pdfY + 8) {
+            const pLabel = `p.${entry.pageNum}`;
+            const pW = T.width(pLabel, fSize, true);
+            T.draw(pdfPage, entry.page.name, { x: w.x + 12, y: rowY, size: fSize, bold: true, color: rgb(0.1, 0.14, 0.2), maxWidth: w.width - pW - 36 });
+            T.draw(pdfPage, pLabel, { x: w.x + w.width - pW - 12, y: rowY, size: fSize, bold: true, color: rgb(0.01, 0.52, 0.78) });
+            pdfPage.drawLine({
+              start: { x: w.x, y: rowY - 8 }, end: { x: w.x + w.width, y: rowY - 8 },
+              thickness: 0.5, color: rgb(0.88, 0.9, 0.93)
+            });
+          }
+        });
+      } else if (w.type === 'hours') {
+        const startH = Number(w.startHour ?? 6);
+        const endH = Math.max(startH + 1, Number(w.endHour ?? 20));
+        const stepM = Number(w.intervalMinutes || 30);
+        const totalSlots = Math.floor(((endH - startH) * 60) / stepM);
+        const slotH = bodyH / Math.max(1, totalSlots);
+        const labelSize = Math.max(7, fSize - 2);
+        for (let i = 0; i < totalSlots; i++) {
+          const mins = startH * 60 + i * stepM;
+          const hh = Math.floor(mins / 60) % 24;
+          const mm = String(mins % 60).padStart(2, '0');
+          const label = w.format24 ? `${String(hh).padStart(2, '0')}:${mm}` : `${((hh + 11) % 12) + 1}:${mm} ${hh >= 12 ? 'PM' : 'AM'}`;
+          const rowBottom = bodyTop - (i + 1) * slotH;
+          T.draw(pdfPage, label, { x: w.x + 8, y: rowBottom + slotH / 2 - labelSize * 0.36, size: labelSize, color: rgb(0.38, 0.44, 0.52) });
+          pdfPage.drawLine({
+            start: { x: w.x + 64, y: rowBottom }, end: { x: w.x + 64, y: rowBottom + slotH },
+            thickness: 0.4, color: rgb(0.86, 0.89, 0.92)
+          });
+          pdfPage.drawLine({
+            start: { x: w.x, y: rowBottom }, end: { x: w.x + w.width, y: rowBottom },
+            thickness: 0.5, color: rgb(0.86, 0.89, 0.92)
+          });
+        }
+      } else if (w.type === 'logbook') {
+        normalizeLogbookModel(w);
+        const cols = getLogbookColumnLayout(w);
+        const headers = w.headers;
+        const rows = w.rows;
+        const rowH = bodyH / rows;
+        const hSize = Math.max(8, fSize - 1);
+        const headLook = logbookHeaderLook(w);
+        pdfPage.drawRectangle({
+          x: w.x, y: bodyTop - rowH, width: w.width, height: rowH,
+          color: rgb(headLook.fillRgb[0], headLook.fillRgb[1], headLook.fillRgb[2])
+        });
+        cols.forEach((col, cIdx) => {
+          const cx = col.absX;
+          const cw = col.width;
+          T.draw(pdfPage, headers[cIdx], { x: cx + 6, y: bodyTop - rowH / 2 - hSize * 0.36, size: hSize, bold: true, color: rgb(headLook.textRgb[0], headLook.textRgb[1], headLook.textRgb[2]), maxWidth: Math.max(4, cw - 10) });
+          if (cIdx > 0) {
+            pdfPage.drawLine({
+              start: { x: cx, y: pdfY }, end: { x: cx, y: bodyTop },
+              thickness: 0.5, color: rgb(0.82, 0.85, 0.89)
+            });
+          }
+        });
+        for (let r = 1; r < rows; r++) {
+          const ry = bodyTop - r * rowH;
+          pdfPage.drawLine({
+            start: { x: w.x, y: ry }, end: { x: w.x + w.width, y: ry },
+            thickness: 0.5, color: rgb(0.82, 0.85, 0.89)
+          });
+        }
+      } else if (w.type === 'priorities' || w.type === 'checkboxes') {
+        const count = w.type === 'priorities' ? Math.max(1, Number(w.count) || 5) : Math.max(1, Number(w.rows) || 8);
+        const rowH = bodyH / count;
+        const nSize = Math.max(8, fSize - 1);
+        for (let i = 0; i < count; i++) {
+          const ry = bodyTop - i * rowH;
+          if (i > 0) {
+            pdfPage.drawLine({
+              start: { x: w.x + 8, y: ry }, end: { x: w.x + w.width - 8, y: ry },
+              thickness: 0.5, color: rgb(0.86, 0.89, 0.92)
+            });
+          }
+          const itemText = widgetListItems(w)[i];
+          if (itemText) {
+            T.draw(pdfPage, itemText, { x: w.x + 30, y: ry - rowH / 2 - nSize * 0.36, size: nSize, color: rgb(0.12, 0.16, 0.22), maxWidth: Math.max(10, w.width - 40) });
+          }
+          if (w.type === 'priorities') {
+            T.draw(pdfPage, `${i + 1}.`, { x: w.x + 12, y: ry - rowH / 2 - nSize * 0.36, size: nSize, bold: true, color: rgb(accInk.r, accInk.g, accInk.b) });
+          } else if (w.shape === 'circle') {
+            pdfPage.drawCircle({ x: w.x + 16.5, y: ry - rowH / 2, size: 4.5, borderColor: rgb(accInk.r, accInk.g, accInk.b), borderWidth: 1.2 });
+          } else {
+            pdfPage.drawRectangle({
+              x: w.x + 12, y: ry - rowH / 2 - 4.5, width: 9, height: 9,
+              borderColor: rgb(accInk.r, accInk.g, accInk.b), borderWidth: 1.2
+            });
+          }
+        }
+      } else if (w.type === 'notes') {
+        const sp = Math.max(10, Number(w.spacing) || 20);
+        if (w.pattern === 'cornell') {
+          const cueW = w.width * 0.3;
+          const sumH = 96;
+          pdfPage.drawLine({ start: { x: w.x + cueW, y: pdfY + sumH }, end: { x: w.x + cueW, y: bodyTop }, thickness: 1.5, color: rgb(0.99, 0.65, 0.7) });
+          pdfPage.drawLine({ start: { x: w.x, y: pdfY + sumH }, end: { x: w.x + w.width, y: pdfY + sumH }, thickness: 1.5, color: rgb(0.8, 0.84, 0.88) });
+          for (let y = bodyTop - sp; y > pdfY + sumH + 4; y -= sp) {
+            pdfPage.drawLine({ start: { x: w.x + cueW + 6, y }, end: { x: w.x + w.width - 6, y }, thickness: 0.45, color: rgb(0.86, 0.89, 0.92) });
+          }
+          T.draw(pdfPage, 'CUES / QUESTIONS', { x: w.x + 8, y: bodyTop - 16, size: 9, bold: true, color: rgb(0.6, 0.65, 0.72) });
+          T.draw(pdfPage, 'SUMMARY', { x: w.x + 8, y: pdfY + sumH - 16, size: 9, bold: true, color: rgb(0.6, 0.65, 0.72) });
+        } else if (w.pattern === 'dot') {
+          const tpl = await getDotTemplate(w.width, bodyH, sp);
+          if (tpl) pdfPage.drawPage(tpl, { x: w.x, y: pdfY });
+        } else {
+          for (let y = bodyTop - sp; y > pdfY + 6; y -= sp) {
+            pdfPage.drawLine({
+              start: { x: w.x + 6, y }, end: { x: w.x + w.width - 6, y },
+              thickness: 0.45, color: rgb(0.82, 0.86, 0.9)
+            });
+          }
+          if (w.pattern === 'grid') {
+            for (let x = w.x + sp; x < w.x + w.width - 6; x += sp) {
+              pdfPage.drawLine({
+                start: { x, y: pdfY + 6 }, end: { x, y: bodyTop },
+                thickness: 0.45, color: rgb(0.82, 0.86, 0.9)
+              });
+            }
+          }
+        }
+      } else if (w.type === 'habit') {
+        const days = Number(w.days) || 7;
+        const habits = w.habits || [];
+        const labelColW = Math.min(130, w.width * 0.3);
+        const gridTop = bodyTop - 22;
+        const gridH = Math.max(12, bodyH - 22);
+        const colW = (w.width - labelColW) / days;
+        const rowH = gridH / Math.max(1, habits.length);
+        const dSize = Math.max(6, Math.min(9, colW * 0.55));
+        pdfPage.drawRectangle({ x: w.x, y: gridTop, width: w.width, height: 22, color: rgb(0.945, 0.96, 0.976) });
+        T.draw(pdfPage, 'HABIT', { x: w.x + 8, y: gridTop + 7, size: 8, bold: true, color: rgb(0.3, 0.36, 0.44) });
+        const weekLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        for (let d = 0; d < days; d++) {
+          const lbl = days === 7 ? weekLabels[d] : String(d + 1);
+          const lw = T.width(lbl, dSize, true);
+          T.draw(pdfPage, lbl, { x: w.x + labelColW + d * colW + (colW - lw) / 2, y: gridTop + 7, size: dSize, bold: true, color: rgb(0.3, 0.36, 0.44) });
+        }
+        habits.forEach((hb, rIdx) => {
+          const ry = gridTop - rIdx * rowH;
+          const hSize = Math.max(8, fSize - 2);
+          T.draw(pdfPage, hb, { x: w.x + 8, y: ry - rowH / 2 - hSize * 0.36, size: hSize, color: rgb(0.2, 0.25, 0.32), maxWidth: labelColW - 12 });
+          if (rIdx > 0) {
+            pdfPage.drawLine({ start: { x: w.x, y: ry }, end: { x: w.x + w.width, y: ry }, thickness: 0.4, color: rgb(0.88, 0.9, 0.93) });
+          }
+          for (let d = 0; d < days; d++) {
+            const box = Math.min(7, colW * 0.6);
+            pdfPage.drawRectangle({
+              x: w.x + labelColW + d * colW + colW / 2 - box / 2,
+              y: ry - rowH / 2 - box / 2,
+              width: box, height: box,
+              borderColor: rgb(0.55, 0.6, 0.68), borderWidth: 0.8
+            });
+          }
+        });
+      } else if (w.type === 'calendar') {
+        const year = Number(w.year);
+        const month = Number(w.month);
+        const firstDow = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+        const rowsCount = totalCells / 7;
+        const dowH = 22;
+        const calTop = bodyTop - dowH;
+        const calH = Math.max(12, bodyH - dowH);
+        const cellW = w.width / 7;
+        const cellH = calH / rowsCount;
+        // Weekday names row (Sun … Sat)
+        pdfPage.drawRectangle({ x: w.x, y: calTop, width: w.width, height: dowH, color: rgb(0.945, 0.96, 0.976) });
+        const dowSize = Math.max(7, Math.min(10, fSize - 2, cellW / 3.6));
+        ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d, col) => {
+          const dw = T.width(d, dowSize, true);
+          T.draw(pdfPage, d, { x: w.x + col * cellW + (cellW - dw) / 2, y: calTop + (dowH - dowSize) / 2 + 1, size: dowSize, bold: true, color: rgb(0.28, 0.33, 0.41) });
+        });
+        const numSize = Math.max(7, Math.min(fSize - 1, cellH * 0.45));
+        for (let i = 0; i < totalCells; i++) {
+          const col = i % 7;
+          const row = Math.floor(i / 7);
+          const cx = w.x + col * cellW;
+          const cy = calTop - (row + 1) * cellH;
+          const dayNum = i - firstDow + 1;
+          const inMonth = dayNum >= 1 && dayNum <= daysInMonth;
+          const cellOpts = {
+            x: cx, y: cy, width: cellW, height: cellH,
+            borderColor: rgb(0.84, 0.87, 0.9), borderWidth: 0.5,
+            color: inMonth ? undefined : rgb(0.973, 0.98, 0.988)
+          };
+          if (customBg) {
+            if (!inMonth) cellOpts.opacity = 0.6;
+            else {
+              const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+              if (findBestPageForDateISO(iso, page.id)) { cellOpts.color = rgb(0.941, 0.976, 1); cellOpts.opacity = 0.7; }
+            }
+          }
+          pdfPage.drawRectangle(cellOpts);
+          if (inMonth) {
+            T.draw(pdfPage, String(dayNum), {
+              x: cx + Math.min(6, cellW * 0.12), y: cy + cellH - numSize - Math.min(5, cellH * 0.15),
+              size: numSize, bold: true, color: rgb(0.15, 0.2, 0.28)
+            });
+            const hIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+            const hName = w.holidays && w.holidays[hIso];
+            if (hName) {
+              const hSize = Math.max(4, Math.min(8, cellH * 0.2, cellW / 9));
+              T.draw(pdfPage, hName, { x: cx + Math.min(4, cellW * 0.08), y: cy + Math.min(4, cellH * 0.12), size: hSize, bold: true, color: rgb(0.88, 0.11, 0.28), maxWidth: cellW - Math.min(8, cellW * 0.16) });
+            }
+          }
+        }
+      } else if (w.type === 'weekly_strip') {
+        const startIso = w.startDateISO || getPlannerBaseDateISO();
+        const colW = w.width / 7;
+        const lblSize = Math.max(7, Math.min(fSize - 2, colW / 6.5));
+        for (let i = 0; i < 7; i++) {
+          const iso = addDaysISO(startIso, i);
+          const dt = parseISODateLocal(iso);
+          const cx = w.x + i * colW;
+          pdfPage.drawRectangle({
+            x: cx, y: pdfY, width: colW, height: bodyH,
+            borderColor: rgb(0.84, 0.87, 0.9), borderWidth: 0.5
+          });
+          pdfPage.drawRectangle({ x: cx, y: bodyTop - 32, width: colW, height: 32, color: rgb(0.945, 0.96, 0.976) });
+          const dayName = dt.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+          const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          const dnW = T.width(dayName, lblSize, true);
+          const dsW = T.width(dateStr, lblSize, false);
+          T.draw(pdfPage, dayName, { x: cx + (colW - dnW) / 2, y: bodyTop - 14, size: lblSize, bold: true, color: rgb(0.15, 0.2, 0.28) });
+          T.draw(pdfPage, dateStr, { x: cx + (colW - dsW) / 2, y: bodyTop - 27, size: lblSize, color: rgb(0.35, 0.4, 0.48) });
+          const hName = w.holidays && w.holidays[iso];
+          if (hName) {
+            const hSize = Math.max(5, lblSize - 2);
+            const hW = Math.min(T.width(hName, hSize, true), colW - 6);
+            T.draw(pdfPage, hName, { x: cx + (colW - hW) / 2, y: bodyTop - 32 - hSize - 3, size: hSize, bold: true, color: rgb(0.88, 0.11, 0.28), maxWidth: colW - 6 });
+          }
+        }
+      }
+    };
+
+    for (const w of page.widgets) {
+      const wOpacity = widgetOpacity(w);
+      if (wOpacity <= 0) continue; // invisible; its tap link (if any) is still added below
+      // Rotated box: draw it normally inside a rotation about its own center.
+      const rot = widgetRotation(w);
+      if (rot) {
+        const { pushGraphicsState, concatTransformationMatrix } = window.PDFLib;
+        const phi = -rot * Math.PI / 180;
+        const a = Math.cos(phi), b = Math.sin(phi), c = -Math.sin(phi), d = Math.cos(phi);
+        const cx = w.x + w.width / 2, cy = H - w.y - w.height / 2;
+        pdfPage.pushOperators(pushGraphicsState(), concatTransformationMatrix(a, b, c, d, cx - a * cx - c * cy, cy - b * cx - d * cy));
+      }
+      try {
+      if (wOpacity >= 1) {
+        await drawWidgetToPdf(pdfPage, w);
+        if (typeof ideasPdfBorderAfter === 'function') ideasPdfBorderAfter({ pdfDoc, pdfPage, H, rgb, preset }, w);
+        continue;
+      }
+      // See-through widget: draw it on a scratch page, then place that page
+      // as ONE transparency group with the widget's opacity, so overlapping
+      // parts fade together exactly like CSS opacity in the editor.
+      const layer = PDFPage.create(pdfDoc);
+      layer.setSize(W, H);
+      await drawWidgetToPdf(layer, w);
+      if (typeof ideasPdfBorderAfter === 'function') ideasPdfBorderAfter({ pdfDoc, pdfPage: layer, H, rgb, preset }, w);
+      const embedded = await pdfDoc.embedPage(layer);
+      groupLayers.push({ embedded, layer });
+      pdfPage.drawPage(embedded, { x: 0, y: 0, opacity: wOpacity });
+      } finally {
+        if (rot) pdfPage.pushOperators(window.PDFLib.popGraphicsState());
+      }
+    }
+
+    // Binder tabs (DIV-02): skinny tab per section down the right edge.
+    binderTabs.forEach(t => {
+      const tc = hexToRgb01(t.color);
+      const tabBottom = H - t.y - t.height;
+      pdfPage.drawRectangle({ x: t.x, y: tabBottom, width: t.width, height: t.height, color: rgb(tc.r, tc.g, tc.b) });
+      const fSize = 11;
+      T.draw(pdfPage, t.label, {
+        x: t.x + t.width / 2 - fSize * 0.35, y: H - t.y - 8,
+        size: fSize, bold: true, color: (c => rgb(c.r, c.g, c.b))(readableTextRgb01(t.color)), vertical: true, maxWidth: t.height - 16
+      });
+    });
+
+    const linkRects = collectPageLinkRects(page, pageIndexById, binderTabs);
+    linkRects.forEach(lnk => {
+      const destPage = pdfPages[lnk.destPageIdx];
+      if (!destPage || lnk.destPageIdx === pIdx) return;
+      const annot = pdfDoc.context.obj({
+        Type: 'Annot',
+        Subtype: 'Link',
+        Rect: [lnk.x, H - lnk.y - lnk.height, lnk.x + lnk.width, H - lnk.y],
+        Border: [0, 0, 0],
+        Dest: [destPage.ref, PDFName.of('Fit')]
+      });
+      pdfPage.node.addAnnot(pdfDoc.context.register(annot));
+    });
+  }
+
+  // Paper sizes: design in screen units, then scale each page (content AND
+  // link areas) to the exact printed size, e.g. Letter 612×792 pt, A4 595.28×841.89 pt.
+  if (preset && preset.pdfWidth && preset.pdfHeight) {
+    const sx = preset.pdfWidth / W;
+    const sy = preset.pdfHeight / H;
+    pdfPages.forEach(pg => pg.scale(sx, sy));
+  }
+
+  if (groupLayers.length) {
+    // Embed the see-through widget layers now, mark each as an isolated
+    // transparency group, and drop the scratch pages (never part of the PDF).
+    await pdfDoc.flush();
+    for (const { embedded, layer } of groupLayers) {
+      const xo = pdfDoc.context.lookup(embedded.ref);
+      if (xo && xo.dict) xo.dict.set(PDFName.of('Group'), pdfDoc.context.obj({ S: 'Transparency', I: true, CS: 'DeviceRGB' }));
+      try {
+        const contents = layer.node.get(PDFName.of('Contents'));
+        if (contents && contents.asArray) contents.asArray().forEach(r => pdfDoc.context.delete(r));
+        else if (contents) pdfDoc.context.delete(contents);
+        pdfDoc.context.delete(layer.ref);
+      } catch (_) { /* leftover scratch objects are harmless */ }
+    }
+  }
+
+  try { addPdfBookmarks(pdfDoc, exportPages, pdfPages); } catch (e) { console.warn('PDF bookmarks skipped', e); }
+
+  return pdfDoc.save();
+}
+
+/**
+ * PDF bookmarks (the outline/sidebar in GoodNotes, Preview, Acrobat).
+ * Every page except daily and weekly pages gets a top-level bookmark (cover,
+ * year, each month, dividers, custom pages). Weekly pages are listed under the
+ * month before them. Daily pages are left out (365 would bury the list) — the
+ * month calendars already link to every day.
+ */
+function addPdfBookmarks(pdfDoc, exportPages, pdfPages) {
+  if (!exportPages || exportPages.length < 2) return;
+  const { PDFName, PDFString, PDFHexString } = window.PDFLib;
+  const ctx = pdfDoc.context;
+  const sectionOf = p => String(p.section || 'General');
+  const titleOf = (p, i) => {
+    const t = String(p.name || p.title || '').trim();
+    return t || `Page ${i + 1}`;
+  };
+  const top = [];
+  let waitingWeeks = []; // weeks before the first month (e.g. a July-only export starting Jun 27)
+  exportPages.forEach((p, i) => {
+    const sec = sectionOf(p);
+    if (/^daily$/i.test(sec)) return;
+    const item = { title: titleOf(p, i), page: pdfPages[i], kids: [] };
+    const parent = [...top].reverse().find(t => /^monthly$/i.test(t.sec));
+    if (/^weekly$/i.test(sec)) {
+      if (parent) parent.kids.push(item); else waitingWeeks.push(item);
+      return;
+    }
+    item.sec = sec;
+    if (/^monthly$/i.test(sec) && waitingWeeks.length) { item.kids.push(...waitingWeeks); waitingWeeks = []; }
+    top.push(item);
+  });
+  top.push(...waitingWeeks); // no month pages at all: list the weeks on their own
+  if (!top.length) return;
+  const outlinesRef = ctx.nextRef();
+  const build = (items, parentRef) => {
+    const refs = items.map(() => ctx.nextRef());
+    let total = 0;
+    items.forEach((it, k) => {
+      const dict = ctx.obj({});
+      dict.set(PDFName.of('Title'), PDFHexString.fromText(it.title));
+      dict.set(PDFName.of('Parent'), parentRef);
+      dict.set(PDFName.of('Dest'), ctx.obj([it.page.ref, PDFName.of('Fit')]));
+      if (k > 0) dict.set(PDFName.of('Prev'), refs[k - 1]);
+      if (k < items.length - 1) dict.set(PDFName.of('Next'), refs[k + 1]);
+      total += 1;
+      if (it.kids.length) {
+        const sub = build(it.kids, refs[k]);
+        dict.set(PDFName.of('First'), sub.refs[0]);
+        dict.set(PDFName.of('Last'), sub.refs[sub.refs.length - 1]);
+        dict.set(PDFName.of('Count'), ctx.obj(-sub.total)); // closed by default
+      }
+      ctx.assign(refs[k], dict);
+    });
+    return { refs, total };
+  };
+  const res = build(top, outlinesRef);
+  ctx.assign(outlinesRef, ctx.obj({
+    Type: 'Outlines',
+    First: res.refs[0],
+    Last: res.refs[res.refs.length - 1],
+    Count: top.length
+  }));
+  pdfDoc.catalog.set(PDFName.of('Outlines'), outlinesRef);
+}
+
 async function exportHyperlinkedPdf() {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return false;
@@ -5405,7 +6455,7 @@ window.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('bg-slate-800', !appState.previewLinks);
       btn.classList.toggle('text-slate-300', !appState.previewLinks);
     }
-    if (appState.previewLinks) { window.__allowDeselect = true; appState.selectedWidgetId = null; window.__allowDeselect = false; }
+    if (appState.previewLinks) appState.selectedWidgetId = null;
     renderCanvas();
     renderInspector();
   });
@@ -5420,7 +6470,7 @@ window.addEventListener('DOMContentLoaded', () => {
   let touchStartY = null;
 
   viewport?.addEventListener('pointerdown', (e) => {
-    if (!window.__iosTouchUI && !e.target.closest('[data-widget-id]')) {
+    if (!e.target.closest('[data-widget-id]')) {
       if (appState.selectedWidgetId) {
         appState.selectedWidgetId = null;
         renderCanvas();
@@ -5432,7 +6482,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   viewport?.addEventListener('pointerup', (e) => {
-    if (window.__iosTouchUI || touchStartX === null) return;
+    if (touchStartX === null) return;
     const dx = e.clientX - touchStartX;
     const dy = e.clientY - touchStartY;
     touchStartX = null;
@@ -5476,7 +6526,22 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const w = getSelectedWidget();
-    if (!w) return;
+    // Nothing selected: left / right arrows flip pages. With a box, image or symbol selected they move it (below).
+    if (!w) {
+      const onSlider = document.activeElement && document.activeElement.type === 'range';
+      if (!onSlider && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        stepPage(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+      return;
+    }
+    // Escape lets go of the selected box, so the arrows flip pages again.
+    if (e.key === 'Escape') {
+      appState.selectedWidgetId = null;
+      renderCanvas();
+      renderInspector();
+      return;
+    }
 
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
@@ -5494,7 +6559,13 @@ window.addEventListener('DOMContentLoaded', () => {
   renderStickersGrid();
   if (!tryRestoreAutosavedWorkbook()) {
     loadMyPlannerStarter(false);
+    _isAutosaveDirty = false;
   }
+  // Big planners live only in IndexedDB; load that copy if it is newer.
+  restoreNewerAutosaveFromIdb().catch(() => false).then(() => {
+    _autosaveReady = true;
+    if (_isAutosaveDirty) scheduleAutosave();
+  });
   syncPresetSelects();
   setTimeout(maybeShowWelcome, 300);
   if (window.coryDesktop && window.coryDesktop.onAppCommand) {
@@ -5513,6 +6584,16 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="features.js"></script>
+<script src="ideas.js"></script>
+<script src="color-picker.js"></script>
+<script src="page-match.js"></script>
+<script src="arrange.js"></script>
+<script src="page-reorder.js"></script>
+<script src="tablet-colors.js"></script>
+<script src="eink-ink.js"></script>
+<script src="section-rename.js"></script>
+<script src="template-setup.js"></script>
+<script src="editor-1.0.5.js"></script>
 <script>
   // Small-screen notice: dismiss + remember the choice
   (function () {

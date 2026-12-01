@@ -1,4 +1,4 @@
-/* BLOC Planner public website demo (1.0.2). No analytics.
+/* BLOC Planner public website demo (1.0.4). No analytics.
    In-browser save is on. File download, PDF export, and printing are off. */
 (function () {
   var STORE_URL = 'https://apps.microsoft.com/detail/9PJZWFSBTDR9';
@@ -124,7 +124,7 @@
     var banner = document.createElement('div');
     banner.id = 'ctBetaBanner';
     banner.innerHTML =
-      '<div class="ct-beta-banner-text"><strong>Demo:</strong> this is the new BLOC Planner builder (1.0.2). Your work saves in this browser. Exporting, file download, and printing are turned off. Made by a one-person shop.</div>' +
+      '<div class="ct-beta-banner-text"><strong>Demo:</strong> this is the new BLOC Planner builder (1.0.4). Your work saves in this browser. Exporting, file download, and printing are turned off. Made by a one-person shop.</div>' +
       '<div class="ct-beta-banner-actions">' +
         '<a class="ct-beta-store-btn" id="ctBetaBannerStore" target="_blank" rel="noopener noreferrer">Get BLOC Planner</a>' +
         '<button type="button" id="ctBetaSuggestBtn">Suggest an improvement</button>' +

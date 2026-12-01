@@ -27,8 +27,24 @@ function headingFontCss(w) {
   return f ? `font-family:'${f.family}', Inter, sans-serif;` : '';
 }
 const _headingFontBytes = {};
-async function embedHeadingFontsForPdf() {
-  return {};
+async function embedHeadingFontsForPdf(pdfDoc, pages) {
+  const used = new Set();
+  pages.forEach(p => (p.widgets || []).forEach(w => { if (w.headingFont && HEADING_FONTS[w.headingFont]) used.add(w.headingFont); }));
+  const faces = {};
+  for (const key of used) {
+    try {
+      if (!_headingFontBytes[key]) {
+        const r = await fetch('vendor/heading-fonts/' + HEADING_FONTS[key].file);
+        if (!r.ok) throw new Error('font missing');
+        const buf = await r.arrayBuffer();
+        _headingFontBytes[key] = { buf, fk: window.fontkit.create(new Uint8Array(buf)) };
+      }
+      const font = await pdfDoc.embedFont(_headingFontBytes[key].buf, { subset: true });
+      memoizePdfFont(font);
+      faces[key] = { key, font, fk: _headingFontBytes[key].fk };
+    } catch (e) { console.warn('heading font not embedded', key, e); }
+  }
+  return faces;
 }
 
 /* ------------------------------------------------------------- holidays */
@@ -209,6 +225,7 @@ function renderFeatureControls(w) {
       <label class="block text-[11px] text-slate-400">Which pages</label>
       <select id="repeatScope" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100 text-[11px]">
         ${sec ? `<option value="section">Pages tagged “${escapeHtml(sec)}” (${nSec})</option>` : ''}
+        <option value="notes">Every page except the first, dividers &amp; contents (${_repeatPages('notes', page).length})</option>
         <option value="all">Whole planner (${appState.pages.length} pages)</option>
       </select>
       <label class="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
@@ -216,9 +233,11 @@ function renderFeatureControls(w) {
       </label>
       <button id="applyFormatAllBtn" onclick="applyFormatToMatching(document.getElementById('repeatScope').value, document.getElementById('repeatSameTitle').checked)"
               class="w-full py-1.5 rounded-md bg-sky-700 hover:bg-sky-600 text-white text-[11px] font-semibold">Apply format to all matching</button>
+      <button id="copyToPagesBtn" onclick="copyWidgetToPages(document.getElementById('repeatScope').value)"
+              class="w-full py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-100 text-[11px] font-semibold">Copy this box to those pages</button>
       <button id="copyToDailyBtn" onclick="copyWidgetToEveryDailyPage()" ${nDaily ? '' : 'disabled'}
               class="w-full py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-slate-100 text-[11px] font-semibold">Copy this box to every daily page (${nDaily})</button>
-      <p class="text-[10px] text-slate-500 leading-snug">Format copies fill, accent, border, opacity, fill opacity, text size, font and size. Copying again replaces the earlier copies instead of stacking them.</p>
+      <p class="text-[10px] text-slate-500 leading-snug">Format copies fill, accent, border, opacity, fill opacity, text size, font and size. Copying a box puts it in the same spot on each page (Shift-click to copy several boxes at once). Copying again replaces the earlier copies instead of stacking them.</p>
     </div>
     <button id="saveWidgetTemplateBtn" onclick="saveSelectedWidgetAsTemplate()" class="w-full py-1.5 rounded-md bg-emerald-800/70 hover:bg-emerald-700 text-emerald-50 text-[11px] font-semibold border border-emerald-700/60">Save this box to My Templates</button>`;
 }
@@ -248,7 +267,7 @@ function applyFormatToMatching(scope, sameTitle = true) {
   const page = getActivePage();
   const src = getSelectedWidget();
   if (!page || !src) return 0;
-  const pages = scope === 'section' && page.section ? appState.pages.filter(p => (p.section || '') === page.section) : appState.pages;
+  const pages = _repeatPages(scope, page);
   const targets = [];
   pages.forEach(p => (p.widgets || []).forEach(w => { if (_matches(src, w, sameTitle)) targets.push(w); }));
   if (!targets.length) { showToast('No other matching boxes found'); return 0; }
@@ -261,6 +280,37 @@ function applyFormatToMatching(scope, sameTitle = true) {
   showToast(`Formatted ${targets.length} matching box${targets.length === 1 ? '' : 'es'}`);
   return targets.length;
 }
+// The pages a "Repeat across pages" scope covers. 'notes' = every page except the first (the cover),
+// section dividers and contents pages: the pages you write on, in a notebook or a planner.
+function _isContentsPage(p) { return p.templateType === 'index' || /^index$/i.test(p.section || ''); }
+function _repeatPages(scope, page) {
+  const P = appState.pages;
+  if (scope === 'section' && page && page.section) return P.filter(p => (p.section || '') === page.section);
+  if (scope === 'notes') return P.filter((p, i) => i > 0 && p.templateType !== 'divider' && !_isContentsPage(p));
+  return P;
+}
+
+// Copy the selected box (or every box in a Shift-click group) to the same spot on each page in the scope.
+// Copying again replaces the earlier copies (stampGroup), so a fixed button can be re-copied.
+function copyWidgetToPages(scope) {
+  const page = getActivePage();
+  const src = getSelectedWidget();
+  if (!page || !src) return 0;
+  const group = (window.BlocArrange && BlocArrange.members && BlocArrange.members().length > 1) ? BlocArrange.members() : [src];
+  const pages = _repeatPages(scope, page).filter(p => p.id !== page.id);
+  if (!pages.length) { showToast('There are no other pages to copy to'); return 0; }
+  pushUndoSnapshot();
+  group.forEach(w => { if (!w.stampGroup) w.stampGroup = uid('stamp'); });
+  const stamps = new Set(group.map(w => w.stampGroup));
+  pages.forEach(p => {
+    p.widgets = p.widgets.filter(w => !stamps.has(w.stampGroup));
+    group.forEach(w => { const c = deepClone(w); c.id = uid('w'); delete c.role; p.widgets.push(c); });
+  });
+  renderCanvas(); renderInspector(); renderPagesList(); scheduleAutosave();
+  showToast(`Copied ${group.length === 1 ? 'this box' : group.length + ' boxes'} to ${pages.length} page${pages.length === 1 ? '' : 's'}`);
+  return pages.length;
+}
+
 function copyWidgetToEveryDailyPage() {
   const page = getActivePage();
   const src = getSelectedWidget();
@@ -321,8 +371,24 @@ async function dbDel(store, id) {
 }
 
 /* ------------------------------------------------------------ thumbnails */
-async function renderPageThumb() {
-  return '';
+async function renderPageThumb(page, maxW = 220) {
+  try {
+    const bytes = await buildHyperlinkedPdfBytes({ pages: [page] });
+    const lib = await loadPdfJs();
+    const base = new URL('vendor/pdfjs/', location.href).href;
+    const task = lib.getDocument({ data: bytes, standardFontDataUrl: base + 'standard_fonts/', isEvalSupported: false, useSystemFonts: false });
+    const doc = await task.promise;
+    const pg = await doc.getPage(1);
+    const vp1 = pg.getViewport({ scale: 1 });
+    const vp = pg.getViewport({ scale: maxW / vp1.width });
+    const c = document.createElement('canvas');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: ctx, viewport: vp, annotationMode: 0 }).promise;
+    try { pg.cleanup(); task.destroy(); } catch (_) {}
+    return c.toDataURL('image/jpeg', 0.85);
+  } catch (e) { console.warn('thumbnail failed', e); return ''; }
 }
 
 /* ---------------------------------------------------------- My Templates */
@@ -509,6 +575,7 @@ async function renderMyTemplates() {
 /* --------------------------------------------- editable templates (Muse) */
 const EDITABLE_BASE = 'starters/editable/';
 const EDITABLE_TEMPLATES = [
+  { id: 'eight-subject-notebook', title: '8-Subject Notebook', pages: 50, blurb: 'Grayscale, e-ink ready. Cover, Subjects page and 8 tabbed sections: a contents divider and 5 linked pages (notes, Cornell, graph, assignments, review) each.' },
   { id: 'area-todo-boards', title: 'Area To-Do Boards', pages: 4, blurb: 'Index plus Work, Home and Personal to-do boards, linked.' },
   { id: 'daily-journal', title: 'Daily Journal', pages: 1, blurb: 'Today in three lines, a ruled journal, wins and gratitude.' },
   { id: 'weekly-review', title: 'Weekly Review', pages: 1, blurb: 'Week strip, wins, loose ends, lessons and next week.' },
@@ -583,21 +650,78 @@ function plannerMainAccent() {
   counts.forEach((v, k) => { if (v > n) { n = v; best = k; } });
   return best;
 }
+// Theme shades: header bars, buttons, side tabs, accents and dark page colors that are grays (or were themed by an
+// earlier Restyle) become shades of the new color with the same lightness, so a planner built from several grays
+// (like the 8-Subject Notebook) restyles all at once and keeps its light/dark contrast. Vivid custom colors,
+// borders, white and very light fills are left alone.
+function _hsl(hex) { const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s = 0; if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+function _fromHsl(h, s, l) { const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''); }
+function _restyleShades(newAccent) {
+  const [h, sAcc] = _hsl(newAccent); let n = 0;
+  const shade = (o, key) => {
+    const v = normalizeHexColor(o[key]); if (!v) return false;
+    const tones = o.themeTone || {}; let l = tones[key];
+    if (l === undefined) { const [, sat, lit] = _hsl(v); if (sat > 0.12 || lit < 0.03 || lit > 0.8) return false; l = lit; }
+    o[key] = _fromHsl(h, sAcc < 0.05 ? 0 : Math.max(0.3, sAcc), l); o.themeTone = { ...tones, [key]: l }; n++; return true;
+  };
+  appState.pages.forEach(p => {
+    shade(p, 'bgColor'); if (p.tabColor) shade(p, 'tabColor');
+    (p.widgets || []).forEach(w => {
+      const autoText = !w.textColor || ['#FFFFFF', '#1E293B'].includes(normalizeHexColor(w.textColor));
+      shade(w, 'accentColor'); if (w.shapeFill) shade(w, 'shapeFill');
+      if (w.type === 'navtab' && shade(w, 'bgColor') && autoText) w.textColor = readableTextOn(w.bgColor);
+    });
+  });
+  return n;
+}
 function restylePlanner(newAccent, allColors = false) {
   newAccent = normalizeHexColor(newAccent);
   if (!newAccent) return 0;
   const old = plannerMainAccent();
   let changed = 0;
   pushUndoSnapshot();
+  changed += _restyleShades(newAccent);
   appState.pages.forEach(p => (p.widgets || []).forEach(w => {
     let hit = false;
     if (w.accentColor && (allColors ? w.type !== 'navtab' : sameHex(w.accentColor, old))) { w.accentColor = newAccent; hit = true; }
-    if (w.type === 'navtab' && w.bgColor && sameHex(w.bgColor, old)) { w.bgColor = newAccent; hit = true; }
+    if (w.type === 'navtab' && w.bgColor && sameHex(w.bgColor, old)) { w.bgColor = newAccent; w.textColor = readableTextOn(newAccent); hit = true; }
     if (hit) changed++;
   }));
   renderCanvas(); renderInspector(); renderPagesList(); scheduleAutosave();
   showToast(`Restyled ${changed} box${changed === 1 ? '' : 'es'} on ${appState.pages.length} page${appState.pages.length === 1 ? '' : 's'}`);
   return changed;
+}
+// Changing a header bar's or button's fill with its color box keeps its text readable, unless someone picked their own
+// text color (text that was already the automatic white/dark follows the new fill; any other color is left alone).
+const _updateWidgetPropForText = updateWidgetProp;
+updateWidgetProp = function (key, val, skipInspector) { // eslint-disable-line no-global-assign
+  const w = getSelectedWidget();
+  if (w && w.type === 'navtab' && key === 'bgColor' && normalizeHexColor(val)) {
+    const was = normalizeHexColor(w.textColor || '#ffffff'), autoOld = normalizeHexColor(readableTextOn(w.bgColor || '#0f172a'));
+    const r = _updateWidgetPropForText.apply(this, arguments);
+    if (was === autoOld || was === '#FFFFFF' || was === '#1E293B') {
+      const t = readableTextOn(val);
+      if (normalizeHexColor(t) !== was) {
+        w.textColor = t;
+        const sw = document.getElementById('swatch_textColor'), hx = document.getElementById('hex_textColor');
+        if (sw) sw.value = t; if (hx) hx.value = t.toUpperCase();
+        renderCanvas();
+      }
+    }
+    return r;
+  }
+  return _updateWidgetPropForText.apply(this, arguments);
+};
+function applyRestyleFromModal() {
+  const raw = (document.getElementById('restyleHex').value || '').trim();
+  const hex = normalizeHexColor(raw.startsWith('#') ? raw : '#' + raw);
+  const err = document.getElementById('restyleError');
+  if (!hex) { if (err) err.classList.remove('hidden'); const f = document.getElementById('restyleHex'); f.focus(); f.select(); return false; }
+  if (err) err.classList.add('hidden');
+  restylePlanner(hex, document.getElementById('restyleAll').checked);
+  closeBlocModal('restyleModal');
+  return true;
 }
 function openRestyleModal() {
   const m = blocModal('restyleModal', 'Restyle the whole planner', 'Changes the theme color on every page at once. Boxes keep their place and size. Undo works if you change your mind.');
@@ -605,14 +729,16 @@ function openRestyleModal() {
   m.querySelector('[data-m-body]').innerHTML = `
     <div class="space-y-4 max-w-xl">
       <div class="text-xs text-slate-300">Current theme color: <span class="inline-block w-4 h-4 rounded align-middle border border-slate-600" style="background:${old}"></span> <span class="font-mono-code">${old.toUpperCase()}</span></div>
-      <div class="grid grid-cols-3 gap-2">${RESTYLE_THEMES.map(t => `
+      ${window.BlocTabletColors && BlocTabletColors.kind() !== 'color' ? `<div class="text-xs text-amber-200/90">Colors for ${BlocTabletColors.deviceName()} (${BlocTabletColors.kindLabel(BlocTabletColors.kind())}). Pick another page size in the top bar to see other colors.</div>` : ''}
+      <div class="grid grid-cols-3 gap-2">${(window.BlocTabletColors ? BlocTabletColors.restyleThemes(RESTYLE_THEMES) : RESTYLE_THEMES).map(t => `
         <button onclick="document.getElementById('restyleColor').value='${t.accent.toLowerCase()}';document.getElementById('restyleHex').value='${t.accent}'" class="restyle-swatch flex items-center gap-2 px-2.5 py-2 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs"><span class="w-5 h-5 rounded" style="background:${t.accent}"></span>${t.name}</button>`).join('')}</div>
       <div class="flex items-center gap-2 text-xs"><span class="text-slate-400">Or any color</span>
         <input id="restyleColor" type="color" value="${old}" oninput="document.getElementById('restyleHex').value=this.value.toUpperCase()" class="w-8 h-8 rounded bg-slate-800 border border-slate-700" />
-        <input id="restyleHex" type="text" maxlength="7" value="${old.toUpperCase()}" class="w-24 bg-slate-800 border border-slate-700 rounded px-2 py-1 font-mono-code" /></div>
+        <input id="restyleHex" type="text" maxlength="7" value="${old.toUpperCase()}" onfocus="this.select()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyRestyleFromModal()}" class="w-24 bg-slate-800 border border-slate-700 rounded px-2 py-1 font-mono-code" /></div>
+      <p id="restyleError" class="hidden text-xs text-rose-300">That isn't a color. Pick a swatch, use the color picker, or type a hex code like #8B5CF6.</p>
       <label class="flex items-start gap-2 text-xs text-slate-300 cursor-pointer"><input id="restyleAll" type="checkbox" class="mt-0.5 accent-sky-500" /> <span>Also change boxes that use a different accent color <span class="text-slate-500">(otherwise only boxes in the current theme color change; Home, Prev and Next buttons keep their own colors)</span></span></label>
       <div class="flex justify-end gap-2"><button onclick="closeBlocModal('restyleModal')" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-xs">Cancel</button>
-        <button id="restyleApplyBtn" onclick="restylePlanner(document.getElementById('restyleHex').value, document.getElementById('restyleAll').checked); closeBlocModal('restyleModal')" class="px-3 py-1.5 rounded-md bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold">Restyle every page</button></div>
+        <button id="restyleApplyBtn" onclick="applyRestyleFromModal()" class="px-3 py-1.5 rounded-md bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold">Restyle every page</button></div>
     </div>`;
   showBlocModal(m);
 }
@@ -621,8 +747,9 @@ function openRestyleModal() {
 function pagesForPartialExport(opts) {
   const P = appState.pages;
   if (opts.mode === 'range') {
-    const a = Math.max(1, Math.min(P.length, Number(opts.from) || 1));
-    const b = Math.max(a, Math.min(P.length, Number(opts.to) || P.length));
+    const num = (v, dflt) => { const n = Math.round(Number(v)); return Number.isFinite(n) && String(v).trim() !== '' ? n : dflt; };
+    const a = Math.max(1, Math.min(P.length, num(opts.from, 1)));
+    const b = Math.max(a, Math.min(P.length, num(opts.to, P.length)));
     return P.slice(a - 1, b);
   }
   if (opts.mode === 'month') {
@@ -632,7 +759,7 @@ function pagesForPartialExport(opts) {
   if (opts.mode === 'section') return P.filter(p => (p.section || 'General') === opts.section);
   return P.slice();
 }
-async function exportPartialPdf() {
+async function exportPartialPdf(opts) {
   if (typeof window.ctBetaBlockExport === 'function') return window.ctBetaBlockExport();
   return false;
 }
@@ -711,7 +838,7 @@ async function shelfSaveCurrent(withThumb) {
   _shelfPending = null;
   if (!_shelfId) _setShelfId(uid('proj'));
   const prev = await dbGet('projects', _shelfId);
-  const rec = { id: _shelfId, title: appState.title || 'My Planner', pageCount: appState.pages.length, updatedAt: new Date().toISOString(), data, thumb: prev ? prev.thumb : '', thumbAt: prev ? prev.thumbAt : '' };
+  const rec = { id: _shelfId, title: appState.title || 'My Planner', pageCount: appState.pages.length, updatedAt: new Date().toISOString(), data, thumb: prev ? prev.thumb : '', thumbAt: prev ? prev.thumbAt : '', folderId: prev ? (prev.folderId || '') : (window._shelfNewFolderId || '') };
   if (withThumb || !rec.thumb) {
     const t = await renderPageThumb(appState.pages[0]);
     if (t) { rec.thumb = t; rec.thumbAt = rec.updatedAt; }
@@ -774,6 +901,9 @@ async function renderProjectsShelf() {
   let list = [];
   try { list = await dbAll('projects'); } catch (e) { body.innerHTML = '<p class="text-rose-300">My Projects could not open the app storage on this device.</p>'; return; }
   list.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  // Same name twice? Number the older ones: "My Planner", "My Planner (2)", ...
+  const seen = new Map();
+  list.forEach(p => { const k = String(p.title || 'My Planner').trim().toLowerCase(); const n = (seen.get(k) || 0) + 1; seen.set(k, n); p._shown = n > 1 ? `${p.title || 'My Planner'} (${n})` : (p.title || 'My Planner'); });
   body.innerHTML = `
     <div class="mb-3"><button id="shelfNewBtn" onclick="newShelfPlanner()" class="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">+ New planner</button></div>
     ${list.length ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-3">${list.map(p => `
@@ -781,7 +911,7 @@ async function renderProjectsShelf() {
         <button onclick="openShelfProject('${p.id}')" class="h-44 bg-slate-950/40 rounded flex items-center justify-center overflow-hidden" title="Open">
           ${p.thumb ? `<img src="${p.thumb}" alt="" class="h-full w-auto bg-white rounded-sm shadow" />` : '<span class="text-slate-500 text-[11px]">No cover yet</span>'}
         </button>
-        <div class="mt-1.5 text-[13px] font-semibold text-white leading-tight truncate">${escapeHtml(p.title)}</div>
+        <div class="mt-1.5 text-[13px] font-semibold text-white leading-tight truncate" title="${escapeHtml(p._shown)}">${escapeHtml(p._shown)}</div>
         <div class="text-[10px] text-slate-400">${p.pageCount} page${p.pageCount === 1 ? '' : 's'} · ${new Date(p.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}${p.id === _shelfId ? ' · <span class="text-sky-400">open now</span>' : ''}</div>
         <div class="mt-auto pt-2 flex gap-1">
           <button onclick="openShelfProject('${p.id}')" class="shelf-open flex-1 py-1.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-semibold">${p.id === _shelfId ? 'Keep working' : 'Open'}</button>
@@ -816,4 +946,20 @@ async function renderProjectsShelf() {
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+// A color you pick by hand on a box (or a page / tab) is yours: Restyle's shade link for that color is dropped.
+(() => {
+  const uw = updateWidgetProp;
+  updateWidgetProp = function (key, val) { // eslint-disable-line no-global-assign
+    const w = typeof getSelectedWidget === 'function' && getSelectedWidget();
+    if (w && w.themeTone && key in w.themeTone) { const t = { ...w.themeTone }; delete t[key]; w.themeTone = Object.keys(t).length ? t : undefined; }
+    return uw.apply(this, arguments);
+  };
+  const up = updatePageProp;
+  updatePageProp = function (key) { // eslint-disable-line no-global-assign
+    const p = typeof getActivePage === 'function' && getActivePage();
+    if (p && p.themeTone && key in p.themeTone) { const t = { ...p.themeTone }; delete t[key]; p.themeTone = Object.keys(t).length ? t : undefined; }
+    return up.apply(this, arguments);
+  };
 })();
