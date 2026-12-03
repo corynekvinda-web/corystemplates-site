@@ -1227,6 +1227,11 @@
     else if (h.indexOf('/beta') !== -1) siteEvent('site-beta-click', 'Site: Beta Demo Click');
     else if (h.indexOf('/demo') !== -1) siteEvent('site-ipad-demo-click', 'Site: iPad Demo Click');
     else if (h.indexOf('/app-demo') !== -1) siteEvent('site-demo-click', 'Site: Demo Click');
+    else if (h.indexOf('The-Everyday-Notebook.pdf') !== -1) siteEvent('download-everyday-notebook', 'Download: Everyday Notebook');
+    else if (h.indexOf('Field-Notebook.pdf') !== -1) siteEvent('download-field-notebook', 'Download: Field Notebook');
+    else if (h.indexOf('Family-Notebook.pdf') !== -1) siteEvent('download-family-notebook', 'Download: Family Notebook');
+    else if (h.indexOf('Baby-Book.pdf') !== -1) siteEvent('download-baby-book', 'Download: Baby Book');
+    else if (h.indexOf('Weekly-Planner.pdf') !== -1) siteEvent('download-weekly-planner', 'Download: Weekly Planner');
   });
 
   // Poll: "What do you plan on?" Tallies live on a tiny counter service;
