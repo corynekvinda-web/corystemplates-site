@@ -578,6 +578,13 @@
         <p class="tot" id="macPollTot"></p>
         <p class="fine2">One tap. No sign-up, no account &mdash; just curious.</p>
       </div>
+      <div class="poll" id="ipadPollCard">
+        <p class="pk">Quick question</p>
+        <h3>Waiting on the iPad version?</h3>
+        <div class="opts" id="ipadPollOpts"></div>
+        <p class="tot" id="ipadPollTot"></p>
+        <p class="fine2">One tap. No sign-up, no account &mdash; just curious.</p>
+      </div>
       <div class="poll" id="printPollCard">
         <p class="pk">Quick question</p>
         <h3>Would you want your planner as a printed book?</h3>
@@ -1559,6 +1566,109 @@
     load();
     try {
       var pending = localStorage.getItem('ct_poll_mac_pending');
+      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
+    } catch (e) {}
+  })();
+
+
+  // Poll 4: "Waiting on the iPad version?" Same counter service, its own
+  // namespace; votes also land on the site tracker as backup.
+  // ?ipaddemo=buttons / ?ipaddemo=results render sample numbers for previews.
+  (function () {
+    var NS = 'https://abacus.jasoncameron.dev';
+    var OPTIONS = [
+      ['yes', 'Yes \u2014 I want it'],
+      ['pdfs', 'PDFs on my tablet are fine'],
+      ['noipad', 'I don\u2019t use an iPad']
+    ];
+    var DEMO = { yes: 10, pdfs: 6, noipad: 4 };
+    var box = document.getElementById('ipadPollOpts');
+    var tot = document.getElementById('ipadPollTot');
+    if (!box) return;
+    var dm = /[?&]ipaddemo=(\w+)/.exec(location.search);
+    var demoMode = dm ? dm[1] : null;
+    var voted = null;
+    try { voted = localStorage.getItem('ct_poll_ipad_version'); } catch (e) {}
+    var counts = null;
+    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'yes'; }
+
+    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
+
+    function render() {
+      box.innerHTML = '';
+      if (!voted || !counts) {
+        OPTIONS.forEach(function (o) {
+          var b = document.createElement('button');
+          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
+          b.addEventListener('click', function () { vote(o[0]); });
+          box.appendChild(b);
+        });
+        tot.textContent = counts ? (total() + ' votes so far \u2014 tap yours') : '';
+        return;
+      }
+      var t = total();
+      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
+        var n = counts[o[0]] || 0;
+        var pct = t ? Math.round(n * 100 / t) : 0;
+        var row = document.createElement('div');
+        row.className = 'row' + (o[0] === voted ? ' mine' : '');
+        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
+        row.querySelector('.fill').style.width = pct + '%';
+        row.querySelector('b').textContent = o[1];
+        if (o[0] === voted) {
+          var pick = document.createElement('div');
+          pick.className = 'pick'; pick.textContent = 'Your pick';
+          row.querySelector('.nm').appendChild(pick);
+        }
+        row.querySelector('span').textContent = pct + '% \u00b7 ' + n;
+        box.appendChild(row);
+      });
+      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
+    }
+
+    function load() {
+      if (demoMode) { render(); return; }
+      var done = 0; var acc = {};
+      OPTIONS.forEach(function (o) {
+        fetch(NS + '/get/corystemplates-ipad-poll/' + o[0]).then(function (r) { return r.json(); })
+          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
+          .catch(function () { acc[o[0]] = 0; })
+          .then(function () {
+            if (++done === OPTIONS.length) {
+              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
+              counts = acc; render();
+            }
+          });
+      });
+    }
+
+    function sendHit(key, tries) {
+      fetch(NS + '/hit/corystemplates-ipad-poll/' + key).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && typeof j.value === 'number') {
+            try { localStorage.removeItem('ct_poll_ipad_pending'); } catch (e) {}
+            if (counts) { counts[key] = j.value; render(); }
+          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
+        })
+        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
+    }
+
+    function vote(key) {
+      voted = key;
+      try { localStorage.setItem('ct_poll_ipad_version', key); } catch (e) {}
+      siteEvent('ipad-poll-vote-' + key, 'iPad Poll Vote: ' + key);
+      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
+      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
+      counts[key] = (counts[key] || 0) + 1;
+      render();
+      try { localStorage.setItem('ct_poll_ipad_pending', key); } catch (e) {}
+      sendHit(key, 3);
+    }
+
+    render();
+    load();
+    try {
+      var pending = localStorage.getItem('ct_poll_ipad_pending');
       if (pending && pending === voted && !demoMode) sendHit(pending, 2);
     } catch (e) {}
   })();
