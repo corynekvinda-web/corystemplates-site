@@ -592,6 +592,15 @@
         <p class="tot" id="printPollTot"></p>
         <p class="fine2">One tap. No sign-up, no account — just curious.</p>
       </div>
+      <div class="poll" id="groupCard">
+        <p class="pk">Stay in the loop</p>
+        <h3>Get the updates where they land first</h3>
+        <p style="margin-top:10px;font-size:15px;line-height:1.55">New features, free notebooks, and what&rsquo;s coming next get posted in the Cory&rsquo;s Templates Facebook group first &mdash; and it&rsquo;s where your questions and suggestions help decide what gets built.</p>
+        <div class="opts">
+          <a class="btn primary" href="https://www.facebook.com/groups/1691340434378099" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Join Cory&rsquo;s Templates on Facebook &rarr;</a>
+        </div>
+        <p class="fine2">It&rsquo;s a private group &mdash; just request to join.</p>
+      </div>
     </div>
   </section>
 
@@ -1249,6 +1258,7 @@
     else if (h.indexOf('/beta') !== -1) siteEvent('site-beta-click', 'Site: Beta Demo Click');
     else if (h.indexOf('/demo') !== -1) siteEvent('site-ipad-demo-click', 'Site: iPad Demo Click');
     else if (h.indexOf('/app-demo') !== -1) siteEvent('site-demo-click', 'Site: Demo Click');
+    else if (h.indexOf('facebook.com/groups/1691340434378099') !== -1) siteEvent('site-fb-group-click', 'Site: FB Group Click');
     else if (h.indexOf('The-Everyday-Notebook.pdf') !== -1) siteEvent('download-everyday-notebook', 'Download: Everyday Notebook');
     else if (h.indexOf('Field-Notebook.pdf') !== -1) siteEvent('download-field-notebook', 'Download: Field Notebook');
     else if (h.indexOf('Family-Notebook.pdf') !== -1) siteEvent('download-family-notebook', 'Download: Family Notebook');
