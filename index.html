@@ -338,6 +338,7 @@
       <div class="btns">
         <a class="btn primary" href="https://gridcraft-studio-gules.vercel.app">Open the free builder</a>
         <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get BLOC Planner for Mac</a>
       </div>
       <p class="fine">Works with reMarkable, Kindle Scribe, BOOX, Supernote and iPad.</p>
     </div>
@@ -480,7 +481,7 @@
     <div class="wrap">
       <p class="kicker">New in BLOC Planner 1.0.4</p>
       <h2>The biggest update yet</h2>
-      <p class="lede">Everything below shipped in the 1.0.4 update &mdash; free for everyone who owns the app. It&rsquo;s live now in the Microsoft Store. The Mac version is still with Apple &mdash; submitted November 22 and still in their review queue. I&rsquo;ve asked Apple to speed it up; it&rsquo;s out the moment they approve it. The free web builder stays exactly as it is.</p>
+      <p class="lede">Everything below shipped in the 1.0.4 update &mdash; free for everyone who owns the app. It&rsquo;s live now in the Microsoft Store, and the Mac version went live in the App Store today. One honest note on the Mac version: it&rsquo;s the earlier release for now &mdash; the newest version is being uploaded today and should land in a few days, and it&rsquo;s a free update if you get the Mac version now. The free web builder stays exactly as it is.</p>
       <div class="soon">
 
         <div class="item"><b>PDF Dashboard</b><span>Combine several planners into one linked PDF, with a cover page that jumps to each one.</span></div>
@@ -564,10 +565,11 @@
         <span class="note">Demo rules: building is fully on and Save keeps your work in your browser; exporting and printing stay in the full app.</span>
         <span style="flex:1"></span>
         <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get BLOC Planner for Mac &mdash; $15.99 once</a>
       </div>
       <p class="kicker" style="margin-top:46px">What&rsquo;s coming next</p>
       <div class="soon">
-        <div class="item"><b>BLOC Planner for Mac</b><span>Submitted to Apple on November 22 and still in review &mdash; I&rsquo;ve requested an expedited review. Out as soon as they approve it. The same planner builder, on macOS.</span></div>
+        <div class="item"><b>BLOC Planner for Mac</b><span>Live in the Mac App Store now. It&rsquo;s the earlier release today &mdash; the newest version is being uploaded today and lands in a few days, free update if you get it now. The same planner builder, on macOS.</span></div>
         <div class="item"><b>BLOC Planner for iPad</b><span>Also in the works &mdash; build planners right on the tablet you write on. The iPad demo below is an early taste.</span></div>
         <div class="item"><b>Your planner, as a real book</b><span>Design it in the builder, then get it printed and bound &mdash; a proper hardcover or coil book of the exact planner you made. In the works now &mdash; samples first, then we&rsquo;ll see.</span></div>
       </div>
@@ -1212,6 +1214,7 @@
       <a href="https://gridcraft-studio-gules.vercel.app">Free Builder</a>
       <a href="app-demo/">BLOC Demo</a>
       <a href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Microsoft Store</a>
+      <a href="https://apps.apple.com/app/bloc-planner/id6837909761">Mac App Store</a>
       <a href="https://www.etsy.com/shop/CorysTemplates">Etsy</a>
       <a href="https://www.pinterest.com/cnekvinda/">Pinterest</a>
       <a href="https://ko-fi.com/cnek8165">Ko-fi</a>
@@ -1255,6 +1258,7 @@
     var h = a.href || '';
     if (h.indexOf('gridcraft-studio-gules.vercel.app') !== -1) siteEvent('site-builder-click', 'Site: Free Builder Click');
     else if (h.indexOf('apps.microsoft.com') !== -1) siteEvent('site-app-click', 'Site: BLOC App Click');
+    else if (h.indexOf('apps.apple.com') !== -1) siteEvent('site-mac-app-click', 'Site: Mac App Click');
     else if (h.indexOf('/beta') !== -1) siteEvent('site-beta-click', 'Site: Beta Demo Click');
     else if (h.indexOf('/demo') !== -1) siteEvent('site-ipad-demo-click', 'Site: iPad Demo Click');
     else if (h.indexOf('/app-demo') !== -1) siteEvent('site-demo-click', 'Site: Demo Click');
