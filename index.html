@@ -408,7 +408,10 @@
           <span class="badge">The app</span>
           <h3>BLOC Planner</h3>
           <p>The full desktop app: 43 device sizes, full-year planners, and 30 starter templates. <span class="price">$15.99 once</span> — no subscription, ever. Free builder included forever as your trial.</p>
-          <a class="go" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get it on the Microsoft Store &rarr;</a>
+          <span class="btns" style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" style="padding:10px 20px;font-size:15px" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Microsoft Store</a>
+            <a class="btn ghost" style="padding:10px 20px;font-size:15px" href="https://apps.apple.com/app/bloc-planner/id6837909761">Mac App Store</a>
+          </span>
         </div>
 
         <div class="card">
@@ -663,6 +666,26 @@
         <a class="btn primary" href="Weekly-Planner.pdf" download>Download the Weekly Planner (PDF)</a>
         <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Weekly%20Planner%20feedback">Send feedback</a>
         <span class="note">88 linked pages &middot; PDF &middot; landscape, sized for iPad / reMarkable Paper Pro &middot; year-at-a-glance dashboard &mdash; tap any day to open its week.</span>
+      </div>
+
+      <h3 style="margin-top:44px">Make It Yours &mdash; BLOC Planner Field Guide</h3>
+      <p>The BLOC Planner handbook, built in BLOC Planner itself. Twenty short chapters &mdash; how a feature works on the left page, the page those steps built on the right. Every tab and number in it is a working link, all 1,733 of them.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="field-guide-cover.jpg" alt="Make It Yours — BLOC Planner Field Guide cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+        <img src="field-guide-inside.jpg" alt="Inside the field guide: a chapter's steps beside the app" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Add boxes</b><span>The Widgets tab, and the boxes in it.</span></div>
+        <div class="item"><b>Photos, opacity &amp; layers</b><span>A faded photo behind the page, see-through boxes on top.</span></div>
+        <div class="item"><b>Restyle &amp; fonts</b><span>A new color for every page at once, and a heading font.</span></div>
+        <div class="item"><b>Build a Planner</b><span>A whole linked planner from a few choices.</span></div>
+        <div class="item"><b>Links, buttons &amp; contents</b><span>Tap a box in the PDF and jump to another page.</span></div>
+        <div class="item"><b>Export &amp; bookmarks</b><span>One linked PDF, ready for your note app.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="BLOC-Planner-Field-Guide.pdf" download>Download the field guide (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Field%20Guide%20feedback">Send feedback</a>
+        <span class="note">52 linked pages &middot; PDF &middot; the app&rsquo;s manual and a showpiece in one</span>
       </div>
     </div>
   </section>
@@ -1028,6 +1051,7 @@
       <p class="kicker">New in BLOC Planner 1.0.4</p>
       <h2>The biggest update yet</h2>
       <p class="lede">Everything below shipped in the 1.0.4 update &mdash; free for everyone who owns the app. It&rsquo;s live now in the Microsoft Store and the Mac App Store &mdash; the same 1.0.4 on both. The free web builder stays exactly as it is.</p>
+      <p style="margin-top:16px">Prefer a manual? Make It Yours, the 52-page field guide, is a free PDF &mdash; and it was built in BLOC itself. <a href="BLOC-Planner-Field-Guide.pdf" download>Download the field guide (PDF)</a></p>
       <div class="soon">
 
         <div class="item"><b>PDF Dashboard</b><span>Combine several planners into one linked PDF, with a cover page that jumps to each one.</span></div>
@@ -1297,6 +1321,7 @@
     else if (h.indexOf('Family-Notebook.pdf') !== -1) siteEvent('download-family-notebook', 'Download: Family Notebook');
     else if (h.indexOf('Baby-Book.pdf') !== -1) siteEvent('download-baby-book', 'Download: Baby Book');
     else if (h.indexOf('Weekly-Planner.pdf') !== -1) siteEvent('download-weekly-planner', 'Download: Weekly Planner');
+    else if (h.indexOf('BLOC-Planner-Field-Guide.pdf') !== -1) siteEvent('download-field-guide', 'Download: Field Guide');
   });
 
   // Poll: "What do you plan on?" Tallies live on a tiny counter service;
