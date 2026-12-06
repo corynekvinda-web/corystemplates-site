@@ -306,6 +306,26 @@
   .foot a{color:var(--muted);text-decoration:none;font-size:14.5px}
   .foot a:hover{color:var(--ink)}
   .foot .small{color:var(--muted);font-size:13.5px}
+
+  /* ---------- floating get-the-app bar ---------- */
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .appbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(13,27,42,.95);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+    box-shadow:0 -12px 32px rgba(0,0,0,.4);
+  }
+  .appbar .lbl{font-weight:700;font-size:15.5px;color:var(--ink);white-space:nowrap}
+  .appbar .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .appbar .btn{padding:10px 20px;font-size:15px}
+  @media (max-width:640px){
+    body{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+    .appbar{gap:8px;padding-top:10px}
+    .appbar .lbl{width:100%;text-align:center;font-size:14px}
+    .appbar .btns{justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -362,249 +382,6 @@
       <p class="fine2">One tap. No sign-up, no account — just curious.</p>
     </div>
   </div>
-
-  <!-- FREE NOTEBOOK -->
-  <section id="free">
-    <div class="wrap">
-      <p class="kicker">Free downloads</p>
-      <h2>Free PDFs, built with BLOC</h2>
-      <p class="lede">These are showpieces. I build notebooks like these in BLOC Planner to show what the builder can do &mdash; every tab, tile and link in them is made with the app&rsquo;s own tools. They&rsquo;re free: you don&rsquo;t have to buy anything or sign up for anything. Take one, tap around, and tell me what you think. One thing they&rsquo;re not: a custom service. I&rsquo;m not building notebooks to order &mdash; the whole point of BLOC is you can build your own, exactly the way you want it.</p>
-
-      <h3>The Everyday Notebook</h3>
-      <p>A 40-page linked notebook for planning, notes and journaling, built start to finish in BLOC Planner.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
-        <img src="notebook-cover.jpg" alt="The Everyday Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-        <img src="notebook-dashboard.jpg" alt="The Everyday Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-      </div>
-      <div class="soon">
-        <div class="item"><b>Plan</b><span>Week and month at a glance, daily pages and a brain dump page.</span></div>
-        <div class="item"><b>Notes</b><span>Lined, Cornell and grid pages.</span></div>
-        <div class="item"><b>Projects</b><span>Task tracker and milestones.</span></div>
-        <div class="item"><b>Ideas</b><span>A capture page for sketches and sparks.</span></div>
-        <div class="item"><b>Goals</b><span>Habit tracker and goal pages.</span></div>
-        <div class="item"><b>Journal</b><span>Daily reflection and a reading log.</span></div>
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="The-Everyday-Notebook.pdf" download>Download the notebook (PDF)</a>
-        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Everyday%20Notebook%20feedback">Send feedback</a>
-        <span class="note">40 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; works in GoodNotes, Notability and e-ink PDF apps. Every tab and tile in it is a working link.</span>
-      </div>
-
-      <h3 style="margin-top:44px">Field Notebook</h3>
-      <p>For the job site, the shop and the truck &mdash; a trades notebook with a dashboard home page and edge tabs for every section.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
-        <img src="field-cover.jpg" alt="Field Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-        <img src="field-dashboard.jpg" alt="Field Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-      </div>
-      <div class="soon">
-        <div class="item"><b>Job Log</b><span>Daily logs and change orders.</span></div>
-        <div class="item"><b>Time</b><span>Time sheets and overtime.</span></div>
-        <div class="item"><b>Materials</b><span>Parts, estimates and invoices.</span></div>
-        <div class="item"><b>Tools &amp; Truck</b><span>Tool checkout and mileage.</span></div>
-        <div class="item"><b>Safety</b><span>Talks, checks and punch list.</span></div>
-        <div class="item"><b>Layout</b><span>Cut lists and sketches.</span></div>
-        <div class="item"><b>Contacts</b><span>Customers and suppliers.</span></div>
-        <div class="item"><b>Dashboard</b><span>One home page that jumps to everything.</span></div>
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="Field-Notebook.pdf" download>Download the Field Notebook (PDF)</a>
-        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Field%20Notebook%20feedback">Send feedback</a>
-        <span class="note">38 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page and edge tabs &mdash; every tile is a working link.</span>
-      </div>
-
-      <h3 style="margin-top:44px">Family Notebook</h3>
-      <p>Our people, our plans, our year &mdash; a 2027 family organizer with a dashboard, photo profiles and a birthday row where you tap a face to plan the party.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
-        <img src="family-cover.jpg" alt="Family Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-        <img src="family-dashboard.jpg" alt="Family Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-      </div>
-      <div class="soon">
-        <div class="item"><b>Family</b><span>A profile page for everyone &mdash; even the dog.</span></div>
-        <div class="item"><b>Calendar</b><span>Month by month through 2027.</span></div>
-        <div class="item"><b>Birthdays</b><span>Every date, with party plans.</span></div>
-        <div class="item"><b>Home</b><span>Meals and chores.</span></div>
-        <div class="item"><b>School</b><span>Schedules for the kids.</span></div>
-        <div class="item"><b>Health</b><span>Medical notes and sitter info.</span></div>
-        <div class="item"><b>Trips</b><span>Trips and holidays.</span></div>
-        <div class="item"><b>Memories</b><span>A photo journal.</span></div>
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="Family-Notebook.pdf" download>Download the Family Notebook (PDF)</a>
-        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Family%20Notebook%20feedback">Send feedback</a>
-        <span class="note">57 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page, photo profiles and edge tabs &mdash; every tile is a working link.</span>
-      </div>
-
-      <h3 style="margin-top:44px">Baby Book</h3>
-      <p>Hello, little one &mdash; a first-year baby book with a photo for every month, growth trackers, and letters to read when they&rsquo;re older.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
-        <img src="baby-cover.jpg" alt="Baby Book cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-        <img src="baby-dashboard.jpg" alt="Baby Book dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
-      </div>
-      <div class="soon">
-        <div class="item"><b>Before</b><span>Bump and nursery.</span></div>
-        <div class="item"><b>Hello</b><span>Birth story and family tree.</span></div>
-        <div class="item"><b>Memory</b><span>The first year, month by month.</span></div>
-        <div class="item"><b>Trackers</b><span>Growth, sleep and health.</span></div>
-        <div class="item"><b>Celebrate</b><span>Holidays and the first birthday.</span></div>
-        <div class="item"><b>Letters</b><span>Letters and handprints.</span></div>
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="Baby-Book.pdf" download>Download the Baby Book (PDF)</a>
-        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Baby%20Book%20feedback">Send feedback</a>
-        <span class="note">42 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page and a photo for every month &mdash; every tile is a working link.</span>
-      </div>
-
-      <h3 style="margin-top:44px">Weekly Planner</h3>
-      <p>A full year of weeks, built for a small studio &mdash; every day on the dashboard opens its week, and the quarters, projects and clients are all one tap away.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
-        <img src="weekly-cover.jpg" alt="Weekly Planner cover" style="flex:1 1 260px;max-width:400px;width:100%;border-radius:14px;display:block">
-        <img src="weekly-dashboard.jpg" alt="Weekly Planner dashboard page" style="flex:1 1 260px;max-width:400px;width:100%;border-radius:14px;display:block">
-      </div>
-      <div class="soon">
-        <div class="item"><b>Weeks</b><span>All 52 weeks of 2027.</span></div>
-        <div class="item"><b>Months</b><span>Twelve month calendars.</span></div>
-        <div class="item"><b>Quarters</b><span>Q1 to Q4 planning pages.</span></div>
-        <div class="item"><b>Projects</b><span>Key projects, one tap away.</span></div>
-        <div class="item"><b>Clients</b><span>Client pages and contacts.</span></div>
-        <div class="item"><b>Meetings</b><span>Meeting log and notes.</span></div>
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="Weekly-Planner.pdf" download>Download the Weekly Planner (PDF)</a>
-        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Weekly%20Planner%20feedback">Send feedback</a>
-        <span class="note">88 linked pages &middot; PDF &middot; landscape, sized for iPad / reMarkable Paper Pro &middot; year-at-a-glance dashboard &mdash; tap any day to open its week.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEW IN 1.0.4 -->
-  <section id="new">
-    <div class="wrap">
-      <p class="kicker">New in BLOC Planner 1.0.4</p>
-      <h2>The biggest update yet</h2>
-      <p class="lede">Everything below shipped in the 1.0.4 update &mdash; free for everyone who owns the app. It&rsquo;s live now in the Microsoft Store, and the Mac version went live in the App Store today. One honest note on the Mac version: it&rsquo;s the earlier release for now &mdash; the newest version is being uploaded today and should land in a few days, and it&rsquo;s a free update if you get the Mac version now. The free web builder stays exactly as it is.</p>
-      <div class="soon">
-
-        <div class="item"><b>PDF Dashboard</b><span>Combine several planners into one linked PDF, with a cover page that jumps to each one.</span></div>
-
-
-        <div class="item"><b>Tablet-aware colors</b><span>Color and B&amp;W tablets get their own presets; the picker only offers colors your tablet can show, and switching offers to convert your planner to match.</span></div>
-
-
-        <div class="item"><b>Your photos in shapes &amp; stickers</b><span>12 shape frames, fill or show the whole image, grayscale that carries into the PDF.</span></div>
-
-
-        <div class="item"><b>Borders on every box</b><span>Thickness, solid, dashed, dotted or double styles, raised or recessed depth, drop shadows.</span></div>
-
-
-        <div class="item"><b>Change a planner&rsquo;s dates</b><span>Reuse a design for a new year, month or week &mdash; pages, headings, calendars and links all follow.</span></div>
-
-
-        <div class="item"><b>Type into to-do &amp; priority lists</b><span>Fill them in right on the page, one item per line, and they print in the PDF.</span></div>
-
-
-        <div class="item"><b>Repeat anything</b><span>Copy a box, shape or picture onto every daily page; copy it again and it replaces the old one.</span></div>
-
-
-        <div class="item"><b>Apply format</b><span>Style one box and carry the whole look &mdash; border, depth and shadow included &mdash; to the others.</span></div>
-
-
-        <div class="item"><b>The same box on other pages</b><span>Drop an exact copy onto the pages you pick, or resize every matching box at once.</span></div>
-
-
-        <div class="item"><b>Rotate boxes</b><span>A round handle, 15&deg; steps with Shift, plus a slider and quick-turn buttons.</span></div>
-
-
-        <div class="item"><b>Page margins</b><span>Set them for the whole planner at once, with optional guides.</span></div>
-
-
-        <div class="item"><b>Rename a section everywhere</b><span>One change and every page follows. One Undo puts it back.</span></div>
-
-
-        <div class="item"><b>Restyle the whole planner</b><span>Theme colors become shades of the new color; colors you picked by hand stay put, and text stays readable.</span></div>
-
-
-        <div class="item"><b>Organize your way</b><span>Section tags from the Contents box, folders in My Projects, and hide the built-in templates you don&rsquo;t use.</span></div>
-
-
-        <div class="item"><b>Arrange tools</b><span>Line boxes up, make them the same size, space them evenly.</span></div>
-
-
-        <div class="item"><b>New pages match your planner</b><span>Header, buttons, colors and links come with them &mdash; and new boxes take the theme.</span></div>
-
-
-        <div class="item"><b>A setup step for templates</b><span>Pick your tablet and theme when you start from a template.</span></div>
-
-
-        <div class="item"><b>Simple color picker</b><span>Everyday colors up front, the full picker when you want it.</span></div>
-
-
-        <div class="item"><b>Bigger box text</b><span>Up to 72px.</span></div>
-
-
-        <div class="item"><b>Move around faster</b><span>Arrow keys flip pages or nudge a selected box; drag pages to reorder them.</span></div>
-
-
-        <div class="item"><b>E-ink PDF export</b><span>Lines, grids, dots, checkboxes and borders draw dark on e-ink screens.</span></div>
-
-
-        <div class="item"><b>In the finished PDF</b><span>US holidays on weekly pages, and bookmarks for every month and week, in full and partial exports.</span></div>
-
-
-        <div class="item"><b>A new template: 8-Subject Notebook</b><span>50 pages, grayscale, fully editable like every starter.</span></div>
-
-
-        <div class="item"><b>8 builder themes</b><span>For the app itself. They never change your exported PDF.</span></div>
-
-
-        <div class="item"><b>Fixes underneath</b><span>Duplicate names numbered automatically, the real file size in the Export dialog, and zoom scrolling fixed.</span></div>
-
-      </div>
-      <div class="sell-row">
-        <a class="btn primary" href="demo/">Try the demo &rarr;</a>
-        <a class="btn ghost" href="#app-clips">Watch the feature clips &darr;</a>
-        <span class="note">Demo rules: building is fully on and Save keeps your work in your browser; exporting and printing stay in the full app.</span>
-        <span style="flex:1"></span>
-        <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
-        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get BLOC Planner for Mac &mdash; $15.99 once</a>
-      </div>
-      <p class="kicker" style="margin-top:46px">What&rsquo;s coming next</p>
-      <div class="soon">
-        <div class="item"><b>BLOC Planner for Mac</b><span>Live in the Mac App Store now. It&rsquo;s the earlier release today &mdash; the newest version is being uploaded today and lands in a few days, free update if you get it now. The same planner builder, on macOS.</span></div>
-        <div class="item"><b>BLOC Planner for iPad</b><span>Also in the works &mdash; build planners right on the tablet you write on. The iPad demo below is an early taste.</span></div>
-        <div class="item"><b>Your planner, as a real book</b><span>Design it in the builder, then get it printed and bound &mdash; a proper hardcover or coil book of the exact planner you made. In the works now &mdash; samples first, then we&rsquo;ll see.</span></div>
-      </div>
-      <div class="poll" id="macPollCard">
-        <p class="pk">Quick question</p>
-        <h3>Waiting on the Mac version?</h3>
-        <div class="opts" id="macPollOpts"></div>
-        <p class="tot" id="macPollTot"></p>
-        <p class="fine2">One tap. No sign-up, no account &mdash; just curious.</p>
-      </div>
-      <div class="poll" id="ipadPollCard">
-        <p class="pk">Quick question</p>
-        <h3>Waiting on the iPad version?</h3>
-        <div class="opts" id="ipadPollOpts"></div>
-        <p class="tot" id="ipadPollTot"></p>
-        <p class="fine2">One tap. No sign-up, no account &mdash; just curious.</p>
-      </div>
-      <div class="poll" id="printPollCard">
-        <p class="pk">Quick question</p>
-        <h3>Would you want your planner as a printed book?</h3>
-        <div class="opts" id="printPollOpts"></div>
-        <p class="tot" id="printPollTot"></p>
-        <p class="fine2">One tap. No sign-up, no account — just curious.</p>
-      </div>
-      <div class="poll" id="groupCard">
-        <p class="pk">Stay in the loop</p>
-        <h3>Get the updates where they land first</h3>
-        <p style="margin-top:10px;font-size:15px;line-height:1.55">New features, free notebooks, and what&rsquo;s coming next get posted in the Cory&rsquo;s Templates Facebook group first &mdash; and it&rsquo;s where your questions and suggestions help decide what gets built.</p>
-        <div class="opts">
-          <a class="btn primary" href="https://www.facebook.com/groups/1691340434378099" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Join Cory&rsquo;s Templates on Facebook &rarr;</a>
-        </div>
-        <p class="fine2">It&rsquo;s a private group &mdash; just request to join.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- THE TOOLS -->
   <section>
@@ -723,117 +500,256 @@
     </div>
   </section>
 
-  <!-- PAID APP FEATURES -->
-  <section id="app-clips">
+  <!-- EXAMPLES -->
+  <section id="examples">
     <div class="wrap">
-      <p class="kicker">BLOC Planner — the full app</p>
-      <h2>What the paid app adds</h2>
-      <p class="lede">Everything the free builder does, plus the big stuff. These clips are recorded in the app itself.</p>
-      <div class="feat-grid">
+      <p class="kicker">Made with the builder</p>
+      <h2>Clean pages, one job each</h2>
+      <p class="lede">Real pages built with the free builder, each with Cory&rsquo;s Templates mark faded behind the widgets. Simple layouts you&rsquo;ll actually fill in — no hundred-page chaos.</p>
+      <div class="ex-grid">
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-year.jpg" src="features/app-year.mp4"></video>
-          <div class="meta"><span class="name">A full year — 432 pages</span>
-          <span class="cap">The app builds an entire year at once: cover, year-at-a-glance, months, weeks and days, all linked.</span></div>
+        <div class="ex">
+          <img src="examples/ex-cover.jpg" alt="Cover page with the Cory's Templates logo" loading="lazy">
+          <div class="meta"><span class="name">Cover page</span>
+          <span class="cap">Your logo as the page background — every planner starts with a cover that looks like yours.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-sizes43.jpg" src="features/app-sizes43.mp4"></video>
-          <div class="meta"><span class="name">All 43 page sizes</span>
-          <span class="cap">Every device and paper size — including the reMarkable Move — and each one resizes the whole planner to fit.</span></div>
+        <div class="ex">
+          <img src="examples/ex-daily.jpg" alt="Daily page with timeblock, priorities, to-do list and notes" loading="lazy">
+          <div class="meta"><span class="name">Daily page</span>
+          <span class="cap">Timeblock down the left, top priorities, to-dos and notes on the right. One day, one sheet.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-templates.jpg" src="features/app-templates.mp4"></video>
-          <div class="meta"><span class="name">30 starter templates built in</span>
-          <span class="cap">Planners, work, school, family and journals — open one and start, or add its pages to your own build.</span></div>
+        <div class="ex">
+          <img src="examples/ex-journal.jpg" alt="Journal page with a ruled entry area and a mood tracker" loading="lazy">
+          <div class="meta"><span class="name">Journal page</span>
+          <span class="cap">A full ruled page for the day&rsquo;s entry, with a mood, energy, sleep and water tracker underneath.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-widgetfx.jpg" src="features/app-widgetfx.mp4"></video>
-          <div class="meta"><span class="name">Fade any widget</span>
-          <span class="cap">Every widget has its own transparency. Fade the whole widget, or just its fill, to layer it over a photo or the page beneath.</span></div>
+        <div class="ex">
+          <img src="examples/ex-study.jpg" alt="Study guide page with Cornell notes, key terms and a review checklist" loading="lazy">
+          <div class="meta"><span class="name">Study guide</span>
+          <span class="cap">Cornell notes with a cues column and summary box, a key-terms table and a review checklist beside it.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-widgetimg.jpg" src="features/app-widgetimg.mp4"></video>
-          <div class="meta"><span class="name">Put a picture inside a widget</span>
-          <span class="cap">Upload an image into any widget — your logo in a notes box, a photo in a header — and resize it to fit.</span></div>
+        <div class="ex">
+          <img src="examples/ex-food.jpg" alt="Food diary page with meals table, daily habits and a notes strip" loading="lazy">
+          <div class="meta"><span class="name">Food diary</span>
+          <span class="cap">Meals, daily habits and how you felt — the whole day of eating on one sheet.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-wizardopts.jpg" src="features/app-wizardopts.mp4"></video>
-          <div class="meta"><span class="name">Build it your way</span>
-          <span class="cap">Your name on the cover, start in any month, and pick exactly which pages go in — cover, year view, months, weeks, dailies — plus the style for each day.</span></div>
+        <div class="ex">
+          <img src="examples/ex-weekly.jpg" alt="Weekly spread with week overview, priorities, to-dos and notes" loading="lazy">
+          <div class="meta"><span class="name">Weekly spread</span>
+          <span class="cap">The week at a glance up top, priorities and to-dos below, and a notes column down the side.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-spans.jpg" src="features/app-spans.mp4"></video>
-          <div class="meta"><span class="name">School years &amp; holidays built in</span>
-          <span class="cap">August–May school years, 18-month planners, fiscal years or any span you pick — with US holidays printed on the month calendars and the daily pages.</span></div>
+        <div class="ex">
+          <img src="examples/ex-monthly.jpg" alt="Monthly overview with a December 2026 calendar, goals and bills due" loading="lazy">
+          <div class="meta"><span class="name">Monthly overview</span>
+          <span class="cap">A full month calendar with room underneath for the month&rsquo;s goals and bills.</span></div>
         </div>
 
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-symbols.jpg" src="features/app-symbols.mp4"></video>
-          <div class="meta"><span class="name">77 symbols that jump</span>
-          <span class="cap">Work, school, family, health, money, travel, home and seasons. Drop one in, point it at any page, and tapping it jumps you straight there.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-formatall.jpg" src="features/app-formatall.mp4"></video>
-          <div class="meta"><span class="name">Format once, apply everywhere</span>
-          <span class="cap">Style one box, then apply that look to every matching box in the planner — or copy a box onto every daily page at once.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-restyle.jpg" src="features/app-restyle.mp4"></video>
-          <div class="meta"><span class="name">Restyle the whole planner</span>
-          <span class="cap">One pick recolors every page — nine themes or any color you choose. Layouts stay put; only the colors change.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-mytemplates.jpg" src="features/app-mytemplates.mp4"></video>
-          <div class="meta"><span class="name">Save your own templates — in folders</span>
-          <span class="cap">Keep your best pages, whole planners and single boxes in a personal library, organized your way and ready to reuse.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-editable.jpg" src="features/app-editable.mp4"></video>
-          <div class="meta"><span class="name">10 templates you can actually edit</span>
-          <span class="cap">Meeting notes, brain dump, habit tracker, budget and more — made of normal boxes, so every piece can be moved, changed or deleted.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-packs.jpg" src="features/app-packs.mp4"></video>
-          <div class="meta"><span class="name">Widget packs</span>
-          <span class="cap">Ready-made boxes in Work, School and Family packs — project trackers, meal plans, class schedules and more.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-fonts.jpg" src="features/app-fonts.mp4"></video>
-          <div class="meta"><span class="name">Fonts for headings</span>
-          <span class="cap">Five typefaces for titles and headers — serif, book, tall and handwritten — embedded in your PDF.</span></div>
-        </div>
-
-        <div class="feat">
-          <video preload="none" playsinline controls poster="features/app-projects.jpg" src="features/app-projects.mp4"></video>
-          <div class="meta"><span class="name">A home shelf for your planners</span>
-          <span class="cap">Every planner you're working on, kept in the app with its page count. Open one and pick up right where you left off.</span></div>
-        </div>
-
-      </div>
-      <div class="sell-row">
-        <span class="price">$15.99 once</span>
-        <span class="note">No subscription, no account. Yours to keep — and the free builder stays free.</span>
-        <span style="flex:1"></span>
-        <a class="btn primary" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner</a>
-        <a class="btn ghost" href="app-demo/">Try the web demo</a>
       </div>
     </div>
   </section>
 
+  <!-- FREE NOTEBOOK -->
+  <section id="free">
+    <div class="wrap">
+      <p class="kicker">Free downloads</p>
+      <h2>Free PDFs, built with BLOC</h2>
+      <p class="lede">These are showpieces. I build notebooks like these in BLOC Planner to show what the builder can do &mdash; every tab, tile and link in them is made with the app&rsquo;s own tools. They&rsquo;re free: you don&rsquo;t have to buy anything or sign up for anything. Take one, tap around, and tell me what you think. One thing they&rsquo;re not: a custom service. I&rsquo;m not building notebooks to order &mdash; the whole point of BLOC is you can build your own, exactly the way you want it.</p>
 
+      <h3>The Everyday Notebook</h3>
+      <p>A 40-page linked notebook for planning, notes and journaling, built start to finish in BLOC Planner.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="notebook-cover.jpg" alt="The Everyday Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+        <img src="notebook-dashboard.jpg" alt="The Everyday Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Plan</b><span>Week and month at a glance, daily pages and a brain dump page.</span></div>
+        <div class="item"><b>Notes</b><span>Lined, Cornell and grid pages.</span></div>
+        <div class="item"><b>Projects</b><span>Task tracker and milestones.</span></div>
+        <div class="item"><b>Ideas</b><span>A capture page for sketches and sparks.</span></div>
+        <div class="item"><b>Goals</b><span>Habit tracker and goal pages.</span></div>
+        <div class="item"><b>Journal</b><span>Daily reflection and a reading log.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="The-Everyday-Notebook.pdf" download>Download the notebook (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Everyday%20Notebook%20feedback">Send feedback</a>
+        <span class="note">40 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; works in GoodNotes, Notability and e-ink PDF apps. Every tab and tile in it is a working link.</span>
+      </div>
 
+      <h3 style="margin-top:44px">Field Notebook</h3>
+      <p>For the job site, the shop and the truck &mdash; a trades notebook with a dashboard home page and edge tabs for every section.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="field-cover.jpg" alt="Field Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+        <img src="field-dashboard.jpg" alt="Field Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Job Log</b><span>Daily logs and change orders.</span></div>
+        <div class="item"><b>Time</b><span>Time sheets and overtime.</span></div>
+        <div class="item"><b>Materials</b><span>Parts, estimates and invoices.</span></div>
+        <div class="item"><b>Tools &amp; Truck</b><span>Tool checkout and mileage.</span></div>
+        <div class="item"><b>Safety</b><span>Talks, checks and punch list.</span></div>
+        <div class="item"><b>Layout</b><span>Cut lists and sketches.</span></div>
+        <div class="item"><b>Contacts</b><span>Customers and suppliers.</span></div>
+        <div class="item"><b>Dashboard</b><span>One home page that jumps to everything.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="Field-Notebook.pdf" download>Download the Field Notebook (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Field%20Notebook%20feedback">Send feedback</a>
+        <span class="note">38 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page and edge tabs &mdash; every tile is a working link.</span>
+      </div>
+
+      <h3 style="margin-top:44px">Family Notebook</h3>
+      <p>Our people, our plans, our year &mdash; a 2027 family organizer with a dashboard, photo profiles and a birthday row where you tap a face to plan the party.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="family-cover.jpg" alt="Family Notebook cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+        <img src="family-dashboard.jpg" alt="Family Notebook dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Family</b><span>A profile page for everyone &mdash; even the dog.</span></div>
+        <div class="item"><b>Calendar</b><span>Month by month through 2027.</span></div>
+        <div class="item"><b>Birthdays</b><span>Every date, with party plans.</span></div>
+        <div class="item"><b>Home</b><span>Meals and chores.</span></div>
+        <div class="item"><b>School</b><span>Schedules for the kids.</span></div>
+        <div class="item"><b>Health</b><span>Medical notes and sitter info.</span></div>
+        <div class="item"><b>Trips</b><span>Trips and holidays.</span></div>
+        <div class="item"><b>Memories</b><span>A photo journal.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="Family-Notebook.pdf" download>Download the Family Notebook (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Family%20Notebook%20feedback">Send feedback</a>
+        <span class="note">57 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page, photo profiles and edge tabs &mdash; every tile is a working link.</span>
+      </div>
+
+      <h3 style="margin-top:44px">Baby Book</h3>
+      <p>Hello, little one &mdash; a first-year baby book with a photo for every month, growth trackers, and letters to read when they&rsquo;re older.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="baby-cover.jpg" alt="Baby Book cover" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+        <img src="baby-dashboard.jpg" alt="Baby Book dashboard page" style="flex:1 1 200px;max-width:300px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Before</b><span>Bump and nursery.</span></div>
+        <div class="item"><b>Hello</b><span>Birth story and family tree.</span></div>
+        <div class="item"><b>Memory</b><span>The first year, month by month.</span></div>
+        <div class="item"><b>Trackers</b><span>Growth, sleep and health.</span></div>
+        <div class="item"><b>Celebrate</b><span>Holidays and the first birthday.</span></div>
+        <div class="item"><b>Letters</b><span>Letters and handprints.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="Baby-Book.pdf" download>Download the Baby Book (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Baby%20Book%20feedback">Send feedback</a>
+        <span class="note">42 linked pages &middot; PDF &middot; sized for iPad / reMarkable Paper Pro &middot; dashboard home page and a photo for every month &mdash; every tile is a working link.</span>
+      </div>
+
+      <h3 style="margin-top:44px">Weekly Planner</h3>
+      <p>A full year of weeks, built for a small studio &mdash; every day on the dashboard opens its week, and the quarters, projects and clients are all one tap away.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
+        <img src="weekly-cover.jpg" alt="Weekly Planner cover" style="flex:1 1 260px;max-width:400px;width:100%;border-radius:14px;display:block">
+        <img src="weekly-dashboard.jpg" alt="Weekly Planner dashboard page" style="flex:1 1 260px;max-width:400px;width:100%;border-radius:14px;display:block">
+      </div>
+      <div class="soon">
+        <div class="item"><b>Weeks</b><span>All 52 weeks of 2027.</span></div>
+        <div class="item"><b>Months</b><span>Twelve month calendars.</span></div>
+        <div class="item"><b>Quarters</b><span>Q1 to Q4 planning pages.</span></div>
+        <div class="item"><b>Projects</b><span>Key projects, one tap away.</span></div>
+        <div class="item"><b>Clients</b><span>Client pages and contacts.</span></div>
+        <div class="item"><b>Meetings</b><span>Meeting log and notes.</span></div>
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="Weekly-Planner.pdf" download>Download the Weekly Planner (PDF)</a>
+        <a class="btn ghost" href="mailto:Support@corystemplates.com?subject=Weekly%20Planner%20feedback">Send feedback</a>
+        <span class="note">88 linked pages &middot; PDF &middot; landscape, sized for iPad / reMarkable Paper Pro &middot; year-at-a-glance dashboard &mdash; tap any day to open its week.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIPS -->
+  <section id="clips">
+    <div class="wrap">
+      <p class="kicker">Short clips</p>
+      <h2>See the planners — 15 seconds each</h2>
+      <p class="lede">Tap any clip for a quick flip-through. Like what you see, the link under it takes you straight to that planner.</p>
+      <div class="clips">
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/flagship-bundle-15s.jpg" src="clips/flagship-bundle-15s.mp4"></video>
+          <div class="meta"><span class="name">2027 Planner Bundle — the flagship</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4611463068">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/undated-planner-15s.jpg" src="clips/undated-planner-15s.mp4"></video>
+          <div class="meta"><span class="name">Undated Planner — start any day</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4609365429">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/planner-bundle-15s.jpg" src="clips/planner-bundle-15s.mp4"></video>
+          <div class="meta"><span class="name">Planner Bundle</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4609406063">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/bundle-7am7pm-15s.jpg" src="clips/bundle-7am7pm-15s.mp4"></video>
+          <div class="meta"><span class="name">Hourly Planner — 7 AM to 7 PM</span>
+          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/bundle-5am5pm-15s.jpg" src="clips/bundle-5am5pm-15s.mp4"></video>
+          <div class="meta"><span class="name">Hourly Planner — 5 AM to 5 PM</span>
+          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/bundle-7pm7am-15s.jpg" src="clips/bundle-7pm7am-15s.mp4"></video>
+          <div class="meta"><span class="name">Night Shift — 7 PM to 7 AM</span>
+          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/project-planner-15s.jpg" src="clips/project-planner-15s.mp4"></video>
+          <div class="meta"><span class="name">Project Planner</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4609178864">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/meetings-planner-15s.jpg" src="clips/meetings-planner-15s.mp4"></video>
+          <div class="meta"><span class="name">Meetings Planner</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4609385429">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/habit-tracker-15s.jpg" src="clips/habit-tracker-15s.mp4"></video>
+          <div class="meta"><span class="name">Habit Tracker</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4609403877">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/one-week-journal-15s.jpg" src="clips/one-week-journal-15s.mp4"></video>
+          <div class="meta"><span class="name">One-Week Journal</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4611011507">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/adhd-weekly-15s.jpg" src="clips/adhd-weekly-15s.mp4"></video>
+          <div class="meta"><span class="name">Focus-Friendly Weekly Planner</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4610218206">See it on Etsy &rarr;</a></div>
+        </div>
+
+        <div class="clip">
+          <video preload="none" playsinline controls poster="clips/memory-palace-15s.jpg" src="clips/memory-palace-15s.mp4"></video>
+          <div class="meta"><span class="name">Memory Palace Workbook</span>
+          <a class="etsy" href="https://www.etsy.com/listing/4610243803">See it on Etsy &rarr;</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- LESSONS -->
   <section id="lessons">
@@ -997,58 +913,231 @@
     </div>
   </section>
 
-
-
-  <!-- EXAMPLES -->
-  <section id="examples">
+  <!-- PAID APP FEATURES -->
+  <section id="app-clips">
     <div class="wrap">
-      <p class="kicker">Made with the builder</p>
-      <h2>Clean pages, one job each</h2>
-      <p class="lede">Real pages built with the free builder, each with Cory&rsquo;s Templates mark faded behind the widgets. Simple layouts you&rsquo;ll actually fill in — no hundred-page chaos.</p>
-      <div class="ex-grid">
+      <p class="kicker">BLOC Planner — the full app</p>
+      <h2>What the paid app adds</h2>
+      <p class="lede">Everything the free builder does, plus the big stuff. These clips are recorded in the app itself.</p>
+      <div class="feat-grid">
 
-        <div class="ex">
-          <img src="examples/ex-cover.jpg" alt="Cover page with the Cory's Templates logo" loading="lazy">
-          <div class="meta"><span class="name">Cover page</span>
-          <span class="cap">Your logo as the page background — every planner starts with a cover that looks like yours.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-year.jpg" src="features/app-year.mp4"></video>
+          <div class="meta"><span class="name">A full year — 432 pages</span>
+          <span class="cap">The app builds an entire year at once: cover, year-at-a-glance, months, weeks and days, all linked.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-daily.jpg" alt="Daily page with timeblock, priorities, to-do list and notes" loading="lazy">
-          <div class="meta"><span class="name">Daily page</span>
-          <span class="cap">Timeblock down the left, top priorities, to-dos and notes on the right. One day, one sheet.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-sizes43.jpg" src="features/app-sizes43.mp4"></video>
+          <div class="meta"><span class="name">All 43 page sizes</span>
+          <span class="cap">Every device and paper size — including the reMarkable Move — and each one resizes the whole planner to fit.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-journal.jpg" alt="Journal page with a ruled entry area and a mood tracker" loading="lazy">
-          <div class="meta"><span class="name">Journal page</span>
-          <span class="cap">A full ruled page for the day&rsquo;s entry, with a mood, energy, sleep and water tracker underneath.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-templates.jpg" src="features/app-templates.mp4"></video>
+          <div class="meta"><span class="name">30 starter templates built in</span>
+          <span class="cap">Planners, work, school, family and journals — open one and start, or add its pages to your own build.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-study.jpg" alt="Study guide page with Cornell notes, key terms and a review checklist" loading="lazy">
-          <div class="meta"><span class="name">Study guide</span>
-          <span class="cap">Cornell notes with a cues column and summary box, a key-terms table and a review checklist beside it.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-widgetfx.jpg" src="features/app-widgetfx.mp4"></video>
+          <div class="meta"><span class="name">Fade any widget</span>
+          <span class="cap">Every widget has its own transparency. Fade the whole widget, or just its fill, to layer it over a photo or the page beneath.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-food.jpg" alt="Food diary page with meals table, daily habits and a notes strip" loading="lazy">
-          <div class="meta"><span class="name">Food diary</span>
-          <span class="cap">Meals, daily habits and how you felt — the whole day of eating on one sheet.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-widgetimg.jpg" src="features/app-widgetimg.mp4"></video>
+          <div class="meta"><span class="name">Put a picture inside a widget</span>
+          <span class="cap">Upload an image into any widget — your logo in a notes box, a photo in a header — and resize it to fit.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-weekly.jpg" alt="Weekly spread with week overview, priorities, to-dos and notes" loading="lazy">
-          <div class="meta"><span class="name">Weekly spread</span>
-          <span class="cap">The week at a glance up top, priorities and to-dos below, and a notes column down the side.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-wizardopts.jpg" src="features/app-wizardopts.mp4"></video>
+          <div class="meta"><span class="name">Build it your way</span>
+          <span class="cap">Your name on the cover, start in any month, and pick exactly which pages go in — cover, year view, months, weeks, dailies — plus the style for each day.</span></div>
         </div>
 
-        <div class="ex">
-          <img src="examples/ex-monthly.jpg" alt="Monthly overview with a December 2026 calendar, goals and bills due" loading="lazy">
-          <div class="meta"><span class="name">Monthly overview</span>
-          <span class="cap">A full month calendar with room underneath for the month&rsquo;s goals and bills.</span></div>
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-spans.jpg" src="features/app-spans.mp4"></video>
+          <div class="meta"><span class="name">School years &amp; holidays built in</span>
+          <span class="cap">August–May school years, 18-month planners, fiscal years or any span you pick — with US holidays printed on the month calendars and the daily pages.</span></div>
         </div>
 
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-symbols.jpg" src="features/app-symbols.mp4"></video>
+          <div class="meta"><span class="name">77 symbols that jump</span>
+          <span class="cap">Work, school, family, health, money, travel, home and seasons. Drop one in, point it at any page, and tapping it jumps you straight there.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-formatall.jpg" src="features/app-formatall.mp4"></video>
+          <div class="meta"><span class="name">Format once, apply everywhere</span>
+          <span class="cap">Style one box, then apply that look to every matching box in the planner — or copy a box onto every daily page at once.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-restyle.jpg" src="features/app-restyle.mp4"></video>
+          <div class="meta"><span class="name">Restyle the whole planner</span>
+          <span class="cap">One pick recolors every page — nine themes or any color you choose. Layouts stay put; only the colors change.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-mytemplates.jpg" src="features/app-mytemplates.mp4"></video>
+          <div class="meta"><span class="name">Save your own templates — in folders</span>
+          <span class="cap">Keep your best pages, whole planners and single boxes in a personal library, organized your way and ready to reuse.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-editable.jpg" src="features/app-editable.mp4"></video>
+          <div class="meta"><span class="name">10 templates you can actually edit</span>
+          <span class="cap">Meeting notes, brain dump, habit tracker, budget and more — made of normal boxes, so every piece can be moved, changed or deleted.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-packs.jpg" src="features/app-packs.mp4"></video>
+          <div class="meta"><span class="name">Widget packs</span>
+          <span class="cap">Ready-made boxes in Work, School and Family packs — project trackers, meal plans, class schedules and more.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-fonts.jpg" src="features/app-fonts.mp4"></video>
+          <div class="meta"><span class="name">Fonts for headings</span>
+          <span class="cap">Five typefaces for titles and headers — serif, book, tall and handwritten — embedded in your PDF.</span></div>
+        </div>
+
+        <div class="feat">
+          <video preload="none" playsinline controls poster="features/app-projects.jpg" src="features/app-projects.mp4"></video>
+          <div class="meta"><span class="name">A home shelf for your planners</span>
+          <span class="cap">Every planner you're working on, kept in the app with its page count. Open one and pick up right where you left off.</span></div>
+        </div>
+
+      </div>
+      <div class="sell-row">
+        <span class="price">$15.99 once</span>
+        <span class="note">No subscription, no account. Yours to keep — and the free builder stays free.</span>
+        <span style="flex:1"></span>
+        <a class="btn primary" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner</a>
+        <a class="btn ghost" href="app-demo/">Try the web demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW IN 1.0.4 -->
+  <section id="new">
+    <div class="wrap">
+      <p class="kicker">New in BLOC Planner 1.0.4</p>
+      <h2>The biggest update yet</h2>
+      <p class="lede">Everything below shipped in the 1.0.4 update &mdash; free for everyone who owns the app. It&rsquo;s live now in the Microsoft Store and the Mac App Store &mdash; the same 1.0.4 on both. The free web builder stays exactly as it is.</p>
+      <div class="soon">
+
+        <div class="item"><b>PDF Dashboard</b><span>Combine several planners into one linked PDF, with a cover page that jumps to each one.</span></div>
+
+
+        <div class="item"><b>Tablet-aware colors</b><span>Color and B&amp;W tablets get their own presets; the picker only offers colors your tablet can show, and switching offers to convert your planner to match.</span></div>
+
+
+        <div class="item"><b>Your photos in shapes &amp; stickers</b><span>12 shape frames, fill or show the whole image, grayscale that carries into the PDF.</span></div>
+
+
+        <div class="item"><b>Borders on every box</b><span>Thickness, solid, dashed, dotted or double styles, raised or recessed depth, drop shadows.</span></div>
+
+
+        <div class="item"><b>Change a planner&rsquo;s dates</b><span>Reuse a design for a new year, month or week &mdash; pages, headings, calendars and links all follow.</span></div>
+
+
+        <div class="item"><b>Type into to-do &amp; priority lists</b><span>Fill them in right on the page, one item per line, and they print in the PDF.</span></div>
+
+
+        <div class="item"><b>Repeat anything</b><span>Copy a box, shape or picture onto every daily page; copy it again and it replaces the old one.</span></div>
+
+
+        <div class="item"><b>Apply format</b><span>Style one box and carry the whole look &mdash; border, depth and shadow included &mdash; to the others.</span></div>
+
+
+        <div class="item"><b>The same box on other pages</b><span>Drop an exact copy onto the pages you pick, or resize every matching box at once.</span></div>
+
+
+        <div class="item"><b>Rotate boxes</b><span>A round handle, 15&deg; steps with Shift, plus a slider and quick-turn buttons.</span></div>
+
+
+        <div class="item"><b>Page margins</b><span>Set them for the whole planner at once, with optional guides.</span></div>
+
+
+        <div class="item"><b>Rename a section everywhere</b><span>One change and every page follows. One Undo puts it back.</span></div>
+
+
+        <div class="item"><b>Restyle the whole planner</b><span>Theme colors become shades of the new color; colors you picked by hand stay put, and text stays readable.</span></div>
+
+
+        <div class="item"><b>Organize your way</b><span>Section tags from the Contents box, folders in My Projects, and hide the built-in templates you don&rsquo;t use.</span></div>
+
+
+        <div class="item"><b>Arrange tools</b><span>Line boxes up, make them the same size, space them evenly.</span></div>
+
+
+        <div class="item"><b>New pages match your planner</b><span>Header, buttons, colors and links come with them &mdash; and new boxes take the theme.</span></div>
+
+
+        <div class="item"><b>A setup step for templates</b><span>Pick your tablet and theme when you start from a template.</span></div>
+
+
+        <div class="item"><b>Simple color picker</b><span>Everyday colors up front, the full picker when you want it.</span></div>
+
+
+        <div class="item"><b>Bigger box text</b><span>Up to 72px.</span></div>
+
+
+        <div class="item"><b>Move around faster</b><span>Arrow keys flip pages or nudge a selected box; drag pages to reorder them.</span></div>
+
+
+        <div class="item"><b>E-ink PDF export</b><span>Lines, grids, dots, checkboxes and borders draw dark on e-ink screens.</span></div>
+
+
+        <div class="item"><b>In the finished PDF</b><span>US holidays on weekly pages, and bookmarks for every month and week, in full and partial exports.</span></div>
+
+
+        <div class="item"><b>A new template: 8-Subject Notebook</b><span>50 pages, grayscale, fully editable like every starter.</span></div>
+
+
+        <div class="item"><b>8 builder themes</b><span>For the app itself. They never change your exported PDF.</span></div>
+
+
+        <div class="item"><b>Fixes underneath</b><span>Duplicate names numbered automatically, the real file size in the Export dialog, and zoom scrolling fixed.</span></div>
+
+      </div>
+      <div class="sell-row">
+        <a class="btn primary" href="demo/">Try the demo &rarr;</a>
+        <a class="btn ghost" href="#app-clips">Watch the feature clips &darr;</a>
+        <span class="note">Demo rules: building is fully on and Save keeps your work in your browser; exporting and printing stay in the full app.</span>
+        <span style="flex:1"></span>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get BLOC Planner for Mac &mdash; $15.99 once</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S COMING NEXT -->
+  <section>
+    <div class="wrap">
+      <p class="kicker" style="margin-top:46px">What&rsquo;s coming next</p>
+      <div class="soon">
+        <div class="item"><b>BLOC Planner for Mac</b><span>Live in the Mac App Store now &mdash; version 1.0.4, the newest one. The same planner builder, on macOS.</span></div>
+        <div class="item"><b>BLOC Planner for iPad</b><span>Also in the works &mdash; build planners right on the tablet you write on. The iPad demo below is an early taste.</span></div>
+        <div class="item"><b>Your planner, as a real book</b><span>Design it in the builder, then get it printed and bound &mdash; a proper hardcover or coil book of the exact planner you made. In the works now &mdash; samples first, then we&rsquo;ll see.</span></div>
+      </div>
+      <div class="poll" id="ipadPollCard">
+        <p class="pk">Quick question</p>
+        <h3>Waiting on the iPad version?</h3>
+        <div class="opts" id="ipadPollOpts"></div>
+        <p class="tot" id="ipadPollTot"></p>
+        <p class="fine2">One tap. No sign-up, no account &mdash; just curious.</p>
+      </div>
+      <div class="poll" id="printPollCard">
+        <p class="pk">Quick question</p>
+        <h3>Would you want your planner as a printed book?</h3>
+        <div class="opts" id="printPollOpts"></div>
+        <p class="tot" id="printPollTot"></p>
+        <p class="fine2">One tap. No sign-up, no account — just curious.</p>
       </div>
     </div>
   </section>
@@ -1080,90 +1169,6 @@
           <h3>Pinterest</h3>
           <p>Planner layouts, short feature clips and the full tour, pinned as they&rsquo;re made. A good place to steal layout ideas for your own pages.</p>
           <a class="go" href="https://www.pinterest.com/cnekvinda/">Follow on Pinterest &rarr;</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CLIPS -->
-  <section id="clips">
-    <div class="wrap">
-      <p class="kicker">Short clips</p>
-      <h2>See the planners — 15 seconds each</h2>
-      <p class="lede">Tap any clip for a quick flip-through. Like what you see, the link under it takes you straight to that planner.</p>
-      <div class="clips">
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/flagship-bundle-15s.jpg" src="clips/flagship-bundle-15s.mp4"></video>
-          <div class="meta"><span class="name">2027 Planner Bundle — the flagship</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4611463068">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/undated-planner-15s.jpg" src="clips/undated-planner-15s.mp4"></video>
-          <div class="meta"><span class="name">Undated Planner — start any day</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4609365429">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/planner-bundle-15s.jpg" src="clips/planner-bundle-15s.mp4"></video>
-          <div class="meta"><span class="name">Planner Bundle</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4609406063">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/bundle-7am7pm-15s.jpg" src="clips/bundle-7am7pm-15s.mp4"></video>
-          <div class="meta"><span class="name">Hourly Planner — 7 AM to 7 PM</span>
-          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/bundle-5am5pm-15s.jpg" src="clips/bundle-5am5pm-15s.mp4"></video>
-          <div class="meta"><span class="name">Hourly Planner — 5 AM to 5 PM</span>
-          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/bundle-7pm7am-15s.jpg" src="clips/bundle-7pm7am-15s.mp4"></video>
-          <div class="meta"><span class="name">Night Shift — 7 PM to 7 AM</span>
-          <a class="etsy" href="https://www.etsy.com/shop/CorysTemplates">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/project-planner-15s.jpg" src="clips/project-planner-15s.mp4"></video>
-          <div class="meta"><span class="name">Project Planner</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4609178864">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/meetings-planner-15s.jpg" src="clips/meetings-planner-15s.mp4"></video>
-          <div class="meta"><span class="name">Meetings Planner</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4609385429">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/habit-tracker-15s.jpg" src="clips/habit-tracker-15s.mp4"></video>
-          <div class="meta"><span class="name">Habit Tracker</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4609403877">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/one-week-journal-15s.jpg" src="clips/one-week-journal-15s.mp4"></video>
-          <div class="meta"><span class="name">One-Week Journal</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4611011507">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/adhd-weekly-15s.jpg" src="clips/adhd-weekly-15s.mp4"></video>
-          <div class="meta"><span class="name">Focus-Friendly Weekly Planner</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4610218206">See it on Etsy &rarr;</a></div>
-        </div>
-
-        <div class="clip">
-          <video preload="none" playsinline controls poster="clips/memory-palace-15s.jpg" src="clips/memory-palace-15s.mp4"></video>
-          <div class="meta"><span class="name">Memory Palace Workbook</span>
-          <a class="etsy" href="https://www.etsy.com/listing/4610243803">See it on Etsy &rarr;</a></div>
         </div>
 
       </div>
@@ -1206,6 +1211,21 @@
     </div>
   </section>
 
+  <!-- COMMUNITY -->
+  <section>
+    <div class="wrap">
+      <div class="poll" id="groupCard">
+        <p class="pk">Stay in the loop</p>
+        <h3>Get the updates where they land first</h3>
+        <p style="margin-top:10px;font-size:15px;line-height:1.55">New features, free notebooks, and what&rsquo;s coming next get posted in the Cory&rsquo;s Templates Facebook group first &mdash; and it&rsquo;s where your questions and suggestions help decide what gets built.</p>
+        <div class="opts">
+          <a class="btn primary" href="https://www.facebook.com/groups/1691340434378099" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Join Cory&rsquo;s Templates on Facebook &rarr;</a>
+        </div>
+        <p class="fine2">It&rsquo;s a private group &mdash; just request to join.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1223,6 +1243,15 @@
     <p class="small">&copy; 2026 CorysTemplates. Planners for reMarkable, Kindle Scribe, BOOX, Supernote and iPad.</p>
   </div>
 </footer>
+  <!-- GET THE APP — FLOATING BAR -->
+  <div class="appbar">
+    <span class="lbl">BLOC Planner &mdash; $15.99 once, yours forever</span>
+    <span class="btns">
+      <a class="btn primary" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Microsoft Store</a>
+      <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Mac App Store</a>
+    </span>
+  </div>
+
 
 <script>
   // Tour video: load the Drive player only when clicked.
