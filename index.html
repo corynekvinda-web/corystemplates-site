@@ -502,6 +502,45 @@
     </div>
   </section>
 
+  <section id="next">
+    <div class="wrap">
+      <p class="kicker">What we&rsquo;re building next</p>
+      <h2>Tell it what you need. It builds the book.</h2>
+      <p class="lede">Two things are in the works. No dates promised &mdash; when they land, they&rsquo;re free updates for everyone who owns the app, same as always.</p>
+      <div class="soon">
+
+        <div class="item"><b>BLOC Assist</b><span>Pick a kind of book, answer a few questions, and the bot builds the whole planner for you &mdash; pages, tabs and links, all wired up. It runs on your own device. No account, nothing uploaded.</span></div>
+
+        <div class="item"><b>You see the plan first</b><span>The bot shows you what it&rsquo;s going to build before it builds anything. Change the weeks, the pages or the colors, then let it go. Every page it makes is a normal BLOC page you can edit yourself.</span></div>
+
+        <div class="item"><b>BLOC Book</b><span>The other half: planners that come alive on a tablet &mdash; checkboxes you can tap and handwriting that turns into text, right inside the book you built.</span></div>
+
+        <div class="item"><b>Being trained now</b><span>The bot is learning on real builds &mdash; workout trackers, reading logs and budgets it already puts together start to finish. It ships when it&rsquo;s good, not before.</span></div>
+
+      </div>
+      <style>
+        .botshots{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+        .botshots figure{flex:1 1 300px;margin:0}
+        .botshots img{width:100%;display:block;border-radius:12px;border:1px solid rgba(148,163,184,.25)}
+        .botshots figcaption{margin-top:8px;font-size:13.5px;line-height:1.45;color:#cbd5e1}
+        .botshots figcaption b{color:#f8fafc;display:block;font-size:14px}
+        .botnote{margin-top:14px;font-size:13px;line-height:1.5;color:#94a3b8}
+      </style>
+      <div class="botshots">
+        <figure><img src="bot-render-plan.png" alt="Concept render — BLOC Assist: pick a kind of book, see the plan it will build" loading="lazy"><figcaption><b>Pick a book, see the plan</b>Answer a few questions and the bot lays out exactly what it will build.</figcaption></figure>
+        <figure><img src="bot-render-change.png" alt="Concept render — BLOC Assist: change the plan before it builds" loading="lazy"><figcaption><b>Change anything first</b>Weeks, days, pages, colors &mdash; nothing is built until you say so.</figcaption></figure>
+      </div>
+      <p class="botnote">Concept renders. BLOC Assist is still in development, so the finished screens may look different &mdash; the books it builds are real: in testing today it already puts together complete, linked planners start to finish.</p>
+      <div class="poll" id="nextPollCard" style="margin-top:22px">
+        <p class="pk">Your call</p>
+        <h3>What should BLOC build next?</h3>
+        <div class="opts" id="nextPollOpts"></div>
+        <p class="tot" id="nextPollTot"></p>
+        <p class="fine2">One tap. No sign-up, no account &mdash; the winner is what gets built first.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="features">
     <div class="wrap">
       <p class="kicker">Free builder — in action</p>
@@ -1715,6 +1754,110 @@
     load();
     try {
       var pending = localStorage.getItem('ct_poll_mac_pending');
+      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
+    } catch (e) {}
+  })();
+
+
+  // Poll 5: "What should BLOC build next?" Same counter service, its own
+  // namespace; votes also land on the site tracker as backup.
+  // ?nextdemo=buttons / ?nextdemo=results render sample numbers for previews.
+  (function () {
+    var NS = 'https://abacus.jasoncameron.dev';
+    var OPTIONS = [
+      ['assist', 'BLOC Assist \u2014 it builds the book for you'],
+      ['book', 'BLOC Book \u2014 planners that come alive on a tablet'],
+      ['templates', 'More templates and kits'],
+      ['other', 'Something else']
+    ];
+    var DEMO = { assist: 18, book: 11, templates: 7, other: 2 };
+    var box = document.getElementById('nextPollOpts');
+    var tot = document.getElementById('nextPollTot');
+    if (!box) return;
+    var dm = /[?&]nextdemo=(\w+)/.exec(location.search);
+    var demoMode = dm ? dm[1] : null;
+    var voted = null;
+    try { voted = localStorage.getItem('ct_poll_next_update'); } catch (e) {}
+    var counts = null;
+    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'assist'; }
+
+    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
+
+    function render() {
+      box.innerHTML = '';
+      if (!voted || !counts) {
+        OPTIONS.forEach(function (o) {
+          var b = document.createElement('button');
+          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
+          b.addEventListener('click', function () { vote(o[0]); });
+          box.appendChild(b);
+        });
+        tot.textContent = counts ? (total() + ' votes so far \u2014 tap yours') : '';
+        return;
+      }
+      var t = total();
+      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
+        var n = counts[o[0]] || 0;
+        var pct = t ? Math.round(n * 100 / t) : 0;
+        var row = document.createElement('div');
+        row.className = 'row' + (o[0] === voted ? ' mine' : '');
+        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
+        row.querySelector('.fill').style.width = pct + '%';
+        row.querySelector('b').textContent = o[1];
+        if (o[0] === voted) {
+          var pick = document.createElement('div');
+          pick.className = 'pick'; pick.textContent = 'Your pick';
+          row.querySelector('.nm').appendChild(pick);
+        }
+        row.querySelector('span').textContent = pct + '% \u00b7 ' + n;
+        box.appendChild(row);
+      });
+      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
+    }
+
+    function load() {
+      if (demoMode) { render(); return; }
+      var done = 0; var acc = {};
+      OPTIONS.forEach(function (o) {
+        fetch(NS + '/get/corystemplates-next-poll/' + o[0]).then(function (r) { return r.json(); })
+          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
+          .catch(function () { acc[o[0]] = 0; })
+          .then(function () {
+            if (++done === OPTIONS.length) {
+              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
+              counts = acc; render();
+            }
+          });
+      });
+    }
+
+    function sendHit(key, tries) {
+      fetch(NS + '/hit/corystemplates-next-poll/' + key).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && typeof j.value === 'number') {
+            try { localStorage.removeItem('ct_poll_next_pending'); } catch (e) {}
+            if (counts) { counts[key] = j.value; render(); }
+          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
+        })
+        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
+    }
+
+    function vote(key) {
+      voted = key;
+      try { localStorage.setItem('ct_poll_next_update', key); } catch (e) {}
+      siteEvent('next-poll-vote-' + key, 'Next Poll Vote: ' + key);
+      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
+      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
+      counts[key] = (counts[key] || 0) + 1;
+      render();
+      try { localStorage.setItem('ct_poll_next_pending', key); } catch (e) {}
+      sendHit(key, 3);
+    }
+
+    render();
+    load();
+    try {
+      var pending = localStorage.getItem('ct_poll_next_pending');
       if (pending && pending === voted && !demoMode) sendHit(pending, 2);
     } catch (e) {}
   })();
