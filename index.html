@@ -327,6 +327,29 @@
     .appbar .btns{justify-content:center}
   }
 </style>
+
+<style>
+  details.vsec{border-top:1px solid var(--line)}
+  details.vsec>summary{list-style:none;cursor:pointer;padding:26px 0 6px}
+  details.vsec>summary::-webkit-details-marker{display:none}
+  details.vsec>summary .sumline{display:flex;align-items:center;gap:12px}
+  details.vsec>summary h2{margin:0}
+  details.vsec>summary .chev{margin-left:auto;color:var(--accent-bright);font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:7px 14px;white-space:nowrap}
+  details.vsec>summary .chev::after{content:"Tap to open"}
+  details.vsec[open ]>summary .chev::after{content:"Tap to close"}
+  .vsplit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media (max-width:760px){.vsplit{grid-template-columns:1fr}}
+  .vcol{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(255,255,255,.03)}
+  .vcol.paid{border-color:var(--accent);background:rgba(91,140,192,.10)}
+  .vcol h3{font-size:18px;margin:0 0 4px}
+  .vcol .price{color:var(--accent-bright);font-weight:700;font-size:14.5px}
+  .vcol ul{margin:12px 0 0;padding:0;list-style:none}
+  .vcol li{padding:7px 0 7px 24px;position:relative;font-size:14.5px;line-height:1.5;color:#cbd5e1;border-top:1px solid rgba(148,163,184,.12)}
+  .vcol li:first-child{border-top:none}
+  .vcol li::before{content:"\2713";position:absolute;left:2px;color:#34d399;font-weight:700}
+  .vcol li.no{color:#94a3b8}
+  .vcol li.no::before{content:"\2014";color:#64748b}
+</style>
 </head>
 <body>
 
@@ -541,10 +564,51 @@
     </div>
   </section>
 
-  <section id="features">
+  <section id="compare">
     <div class="wrap">
-      <p class="kicker">Free builder — in action</p>
-      <h2>What the free builder does</h2>
+      <p class="kicker">Free vs the app</p>
+      <h2>The big differences</h2>
+      <p class="lede">The free builder is the trial &mdash; it is not crippled, and it is free forever. The app is where the depth lives.</p>
+      <div class="vsplit">
+        <div class="vcol">
+          <h3>Free builder</h3>
+          <span class="price">Free &mdash; in your browser, no account</span>
+          <ul>
+            <li>Build planners page by page, or let Express Build do it</li>
+            <li>Express Build: a finished planner up to a full month</li>
+            <li>Export a hyperlinked PDF for your tablet</li>
+            <li>Works on any computer or tablet with a browser</li>
+            <li class="no">Full-year planners</li>
+            <li class="no">The 52 editable templates</li>
+            <li class="no">Pages that date, sort and link themselves</li>
+          </ul>
+        </div>
+        <div class="vcol paid">
+          <h3>BLOC Planner &mdash; the app</h3>
+          <span class="price">$15.99 once &mdash; Windows, Mac and iPad</span>
+          <ul>
+            <li>Everything the free builder does</li>
+            <li>Full-year planners, built in one go</li>
+            <li>52 templates, every one fully editable</li>
+            <li>Daily, weekly and monthly pages that ask for dates, sort themselves into order and link themselves up</li>
+            <li>Assign Dates: stamp a hand-built planner in one pass</li>
+            <li>Works offline &mdash; your files stay on your machine</li>
+            <li>Free updates, BLOC Assist and BLOC Book included when they land</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sell-row">
+        <span class="note">Buy it once for each device. No subscription, no renewal &mdash; it is yours.</span>
+        <span style="flex:1"></span>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get it for Mac</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner-for-ipad/id6843899742">Get it for iPad</a>
+      </div>
+    </div>
+  </section>
+
+  <details class="vsec" id="features"><summary><div class="wrap"><div class="sumline"><h2>Watch: what the free builder does</h2><span class="chev"></span></div></div></summary>
+    <div class="wrap">
       <p class="lede">Short clips, recorded in the builder itself. No account, no cost — open it and try every one of these.</p>
       <div class="feat-grid">
 
@@ -604,7 +668,7 @@
 
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- EXAMPLES -->
   <section id="examples">
@@ -794,10 +858,8 @@
   </section>
 
   <!-- CLIPS -->
-  <section id="clips">
+  <details class="vsec" id="clips"><summary><div class="wrap"><div class="sumline"><h2>Watch: the planners, 15 seconds each</h2><span class="chev"></span></div></div></summary>
     <div class="wrap">
-      <p class="kicker">Short clips</p>
-      <h2>See the planners — 15 seconds each</h2>
       <p class="lede">Tap any clip for a quick flip-through. Like what you see, the link under it takes you straight to that planner.</p>
       <div class="clips">
 
@@ -875,13 +937,11 @@
 
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- LESSONS -->
-  <section id="lessons">
+  <details class="vsec" id="lessons"><summary><div class="wrap"><div class="sumline"><h2>Watch: video lessons, start to finish</h2><span class="chev"></span></div></div></summary>
     <div class="wrap">
-      <p class="kicker">Learn BLOC Planner</p>
-      <h2>Video lessons, start to finish</h2>
       <p class="lede">Two free series on YouTube. The beginner series takes you from a blank page to a finished, linked planner. The notebook series does the same for a digital notebook. Watch in order, or jump straight to the one you need.</p>
       <h3 class="yt-sub">Start here — The Complete Guide</h3>
       <p class="yt-note">One video, the whole app: every menu, widget and setting, in 14 chapters. It also previews the 1.0.4 update — a few features shown arrive with 1.0.4.</p>
@@ -1053,13 +1113,11 @@
       </div>
       <p class="yt-note">Everything lives on the <a href="https://www.youtube.com/@CorysTemplates">CorysTemplates YouTube channel</a>.</p>
     </div>
-  </section>
+  </details>
 
   <!-- PAID APP FEATURES -->
-  <section id="app-clips">
+  <details class="vsec" id="app-clips"><summary><div class="wrap"><div class="sumline"><h2>Watch: BLOC Planner in action</h2><span class="chev"></span></div></div></summary>
     <div class="wrap">
-      <p class="kicker">BLOC Planner — the full app</p>
-      <h2>What the paid app adds</h2>
       <p class="lede">Everything the free builder does, plus the big stuff. These clips are recorded in the app itself.</p>
       <div class="feat-grid">
 
@@ -1162,7 +1220,7 @@
         <a class="btn ghost" href="app-demo/">Try the web demo</a>
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- NEW IN 1.0.4 -->
   <section id="new">
@@ -1985,6 +2043,23 @@
     s.dataset.goatcounter = 'https://corystemplates-site.goatcounter.com/count';
     document.body.appendChild(s);
   }
+</script>
+<script>
+  // Collapsed video sections still open themselves when a nav link or
+  // shared link points at them (or at anything inside them).
+  (function () {
+    function openFromHash() {
+      var id = (location.hash || '').slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (el.tagName === 'DETAILS') el.open = true;
+      var d = el.closest ? el.closest('details') : null;
+      if (d) d.open = true;
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  })();
 </script>
 </body>
 </html>
