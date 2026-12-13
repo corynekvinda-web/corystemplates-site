@@ -70,6 +70,7 @@
     max-width:820px;margin:30px auto 0;
   }
   .hero h1 .hl{color:var(--accent-bright)}
+  .hero h1.mission{font-size:clamp(27px,4.2vw,42px);line-height:1.28;font-weight:750;max-width:760px}
   .hero p.sub{
     color:var(--muted);font-size:clamp(17px,2.4vw,20px);
     max-width:640px;margin:20px auto 0;
@@ -379,7 +380,7 @@
   <div class="hero">
     <div class="wrap">
       <img class="mark" src="logo.png" alt="Cory's Templates">
-      <h1>Build the planner <span class="hl">you</span> actually want.</h1>
+      <h1 class="mission">Everything you ever bought to plan, track, or write in was somebody else&rsquo;s idea. You settled because you had no choice. <span class="hl">Now you do.</span></h1>
       <p class="sub">A free planner builder, a pay-once planner app, and ready-made templates for e-ink tablets. No subscriptions. No accounts. No fluff.</p>
       <div class="btns">
         <a class="btn primary" href="https://gridcraft-studio-gules.vercel.app">Open the free builder</a>
@@ -390,6 +391,57 @@
       <p class="fine">Works with reMarkable, Kindle Scribe, BOOX, Supernote and iPad.</p>
     </div>
   </div>
+
+  <section id="compare">
+    <div class="wrap">
+      <p class="kicker">Free vs the app</p>
+      <h2>The big differences</h2>
+      <p class="lede">The free builder is the trial &mdash; it is not crippled, and it is free forever. The app is where the depth lives.</p>
+      <div class="vsplit">
+        <div class="vcol">
+          <h3>Free builder</h3>
+          <span class="price">Free &mdash; in your browser, no account</span>
+          <ul>
+            <li>Build planners page by page, or let Express Build do it</li>
+            <li>Express Build: a finished planner up to a full month</li>
+            <li>Export a hyperlinked PDF for your tablet</li>
+            <li>Works on any computer or tablet with a browser</li>
+            <li class="no">Full-year planners</li>
+            <li class="no">The 52 editable templates</li>
+            <li class="no">Pages that date, sort and link themselves</li>
+          </ul>
+        </div>
+        <div class="vcol paid">
+          <h3>BLOC Planner &mdash; the app</h3>
+          <span class="price">$15.99 once &mdash; Windows, Mac and iPad</span>
+          <ul>
+            <li>Everything the free builder does &mdash; with no month limit</li>
+            <li>Planners for any span: a full year, a school year, 18 months, a fiscal year, or your own start-to-finish range</li>
+            <li>52 templates, every one fully editable</li>
+            <li>US holidays printed right on the month calendars and daily pages</li>
+            <li>Assign Dates: stamp a hand-built planner in one pass</li>
+            <li>Restyle the whole planner at once &mdash; one color change and every page follows</li>
+            <li>Copy one box&rsquo;s look to every matching box, or stamp a box across a whole section</li>
+            <li>Save your own pages, planners and boxes as templates, and reuse them in the next one</li>
+            <li>A projects shelf inside the app &mdash; every planner saved, with previews</li>
+            <li>Fill any box with your own photo, and fade boxes to the strength you want</li>
+            <li>Shapes you can adjust and fill with your own images</li>
+            <li>Select several boxes at once and move them together &mdash; and rotate headings, buttons and shapes to any angle</li>
+            <li>45 device and paper sizes &mdash; the free builder has 8</li>
+            <li>Works offline &mdash; your files stay on your machine, no account</li>
+            <li>Free updates &mdash; BLOC Assist and BLOC Book included when they land</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sell-row">
+        <span class="note">Buy it once for each device. No subscription, no renewal &mdash; it is yours.</span>
+        <span style="flex:1"></span>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get it for Mac</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner-for-ipad/id6843899742">Get it for iPad</a>
+      </div>
+    </div>
+  </section>
 
   <!-- BUILDER VIDEO -->
   <div class="wrap showcase" id="builder">
@@ -582,56 +634,7 @@
     </div>
   </section>
 
-  <section id="compare">
-    <div class="wrap">
-      <p class="kicker">Free vs the app</p>
-      <h2>The big differences</h2>
-      <p class="lede">The free builder is the trial &mdash; it is not crippled, and it is free forever. The app is where the depth lives.</p>
-      <div class="vsplit">
-        <div class="vcol">
-          <h3>Free builder</h3>
-          <span class="price">Free &mdash; in your browser, no account</span>
-          <ul>
-            <li>Build planners page by page, or let Express Build do it</li>
-            <li>Express Build: a finished planner up to a full month</li>
-            <li>Export a hyperlinked PDF for your tablet</li>
-            <li>Works on any computer or tablet with a browser</li>
-            <li class="no">Full-year planners</li>
-            <li class="no">The 52 editable templates</li>
-            <li class="no">Pages that date, sort and link themselves</li>
-          </ul>
-        </div>
-        <div class="vcol paid">
-          <h3>BLOC Planner &mdash; the app</h3>
-          <span class="price">$15.99 once &mdash; Windows, Mac and iPad</span>
-          <ul>
-            <li>Everything the free builder does &mdash; with no month limit</li>
-            <li>Planners for any span: a full year, a school year, 18 months, a fiscal year, or your own start-to-finish range</li>
-            <li>52 templates, every one fully editable</li>
-            <li>US holidays printed right on the month calendars and daily pages</li>
-            <li>Assign Dates: stamp a hand-built planner in one pass</li>
-            <li>Restyle the whole planner at once &mdash; one color change and every page follows</li>
-            <li>Copy one box&rsquo;s look to every matching box, or stamp a box across a whole section</li>
-            <li>Save your own pages, planners and boxes as templates, and reuse them in the next one</li>
-            <li>A projects shelf inside the app &mdash; every planner saved, with previews</li>
-            <li>Fill any box with your own photo, and fade boxes to the strength you want</li>
-            <li>Shapes you can adjust and fill with your own images</li>
-            <li>Select several boxes at once and move them together &mdash; and rotate headings, buttons and shapes to any angle</li>
-            <li>45 device and paper sizes &mdash; the free builder has 8</li>
-            <li>Works offline &mdash; your files stay on your machine, no account</li>
-            <li>Free updates &mdash; BLOC Assist and BLOC Book included when they land</li>
-          </ul>
-        </div>
-      </div>
-      <div class="sell-row">
-        <span class="note">Buy it once for each device. No subscription, no renewal &mdash; it is yours.</span>
-        <span style="flex:1"></span>
-        <a class="btn ghost" href="https://apps.microsoft.com/detail/9PJZWFSBTDR9">Get BLOC Planner &mdash; $15.99 once</a>
-        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner/id6837909761">Get it for Mac</a>
-        <a class="btn ghost" href="https://apps.apple.com/app/bloc-planner-for-ipad/id6843899742">Get it for iPad</a>
-      </div>
-    </div>
-  </section>
+
 
   <details class="vsec" id="features"><summary><div class="wrap"><div class="sumline"><h2>Watch: what the free builder does</h2><span class="chev"></span></div></div></summary>
     <div class="wrap">
