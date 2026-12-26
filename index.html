@@ -123,10 +123,6 @@
   .poll .fine2{color:var(--muted);font-size:12.5px;margin-top:4px}
   @media (min-width:1400px){
     .wrap{max-width:1020px;margin-left:max(24px,calc(50% - 690px));margin-right:auto}
-    #pollCard{
-      position:fixed;top:108px;right:22px;width:250px;max-width:250px;margin:0;z-index:40;
-      box-shadow:0 18px 44px rgba(0,0,0,.35);
-    }
   }
 
   /* ---------- sections & cards ---------- */
@@ -353,6 +349,14 @@
   .vcol li::before{content:"\2713";position:absolute;left:2px;color:#34d399;font-weight:700}
   .vcol li.no{color:#94a3b8}
   .vcol li.no::before{content:"\2014";color:#64748b}
+  .manual-dock{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;width:148px;background:#0d1b2a;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 12px 10px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .manual-dock .md-k{color:#7fb0e3;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:9px}
+  .manual-dock a.md-item{display:block;text-decoration:none;margin-bottom:10px}
+  .manual-dock a.md-item img{width:100%;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.14)}
+  .manual-dock .md-name{display:block;color:#f2f6fb;font-size:13px;font-weight:700;text-align:center;margin-top:6px;line-height:1.3}
+  .manual-dock .md-get{display:block;color:#0d1b2a;background:#7fb0e3;font-size:12px;font-weight:700;text-align:center;border-radius:8px;padding:5px 4px;margin-top:5px}
+  .manual-dock .md-trial{color:#fbbf24;font-size:11.5px;font-weight:600;text-align:center;line-height:1.45;margin-top:2px}
+  @media (max-width:900px){.manual-dock{width:106px;right:8px;padding:9px}.manual-dock .md-name{font-size:11.5px}.manual-dock .md-trial{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -413,13 +417,6 @@
 
       </div>
       <p style="text-align:center;margin-top:26px"><a class="btn ghost" href="#book">See everything BLOC Book does &darr;</a></p>
-      <div class="poll" id="nextPollCard" style="margin-top:22px">
-        <p class="pk">Your call</p>
-        <h3>What should BLOC build next?</h3>
-        <div class="opts" id="nextPollOpts"></div>
-        <p class="tot" id="nextPollTot"></p>
-        <p class="fine2">One tap. No sign-up, no account &mdash; the winner is what gets built first.</p>
-      </div>
     </div>
   </section>
 
@@ -806,13 +803,6 @@
       <div class="soon">
         <div class="item"><b>Your planner, as a real book</b><span>Design it in the builder, then get it printed and bound &mdash; a proper hardcover or coil book of the exact planner you made. In the works now &mdash; samples first, then we&rsquo;ll see.</span></div>
       </div>
-      <div class="poll" id="printPollCard">
-        <p class="pk">Quick question</p>
-        <h3>Would you want your planner as a printed book?</h3>
-        <div class="opts" id="printPollOpts"></div>
-        <p class="tot" id="printPollTot"></p>
-        <p class="fine2">One tap. No sign-up, no account — just curious.</p>
-      </div>
     </div>
   </section>
 
@@ -1114,6 +1104,14 @@
         <span class="note">52 linked pages &middot; PDF &middot; about 12 MB</span>
       </div>
 
+      <h3 style="margin-top:44px">The BLOC Book Manual</h3>
+      <p>How BLOC Book works, from your library to writing, tasks, meetings and tables. Also a BLOC book itself: 31 linked pages with a contents page, side tabs and working Contents, Prev and Next buttons.</p>
+      <div class="sell-row">
+        <a class="btn primary" href="BLOC-Book-Manual.pdf" download>Download the Book manual (PDF)</a>
+        <a class="btn ghost" href="mailto:corystemplatecreations@gmail.com?subject=Book%20Manual%20feedback">Send feedback</a>
+        <span class="note">31 linked pages &middot; PDF &middot; about 7 MB</span>
+      </div>
+
       <h3 style="margin-top:44px">Make It Yours &mdash; BLOC Planner Field Guide</h3>
       <p>The BLOC Planner handbook, built in BLOC Planner itself. Twenty short chapters &mdash; how a feature works on the left page, the page those steps built on the right. Every tab and number in it is a working link, all 1,733 of them.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:4px 0 20px">
@@ -1136,17 +1134,6 @@
 
     </div>
   </section>
-
-  <!-- POLL -->
-  <div class="wrap">
-    <div class="poll" id="pollCard">
-      <p class="pk">Quick question</p>
-      <h3>What do you plan on?</h3>
-      <div class="opts" id="pollOpts"></div>
-      <p class="tot" id="pollTot"></p>
-      <p class="fine2">One tap. No sign-up, no account — just curious.</p>
-    </div>
-  </div>
 
   <!-- SHOP -->
   <section id="shop">
@@ -1443,528 +1430,8 @@
     else if (h.indexOf('Weekly-Planner.pdf') !== -1) siteEvent('download-weekly-planner', 'Download: Weekly Planner');
     else if (h.indexOf('BLOC-Planner-Field-Guide.pdf') !== -1) siteEvent('download-field-guide', 'Download: Field Guide');
     else if (h.indexOf('BLOC-Planner-Manual.pdf') !== -1) siteEvent('download-manual', 'Download: Manual');
+    else if (h.indexOf('BLOC-Book-Manual.pdf') !== -1) siteEvent('download-book-manual', 'Download: Book Manual');
   });
-
-  // Poll: "What do you plan on?" Tallies live on a tiny counter service;
-  // every vote also lands on the site's own tracker as a backup record.
-  // ?polldemo=buttons / ?polldemo=results render sample numbers for previews.
-  (function () {
-    var NS = 'https://abacus.jasoncameron.dev';
-    var OPTIONS = [
-      ['remarkable', 'reMarkable'],
-      ['supernote', 'Supernote'],
-      ['boox', 'BOOX'],
-      ['scribe', 'Kindle Scribe'],
-      ['ipad', 'iPad'],
-      ['other', 'Another tablet (Viwoods, iFLYTEK, Kobo…)'],
-      ['paper', 'Good old paper']
-    ];
-    var DEMO = { remarkable: 41, supernote: 27, boox: 18, scribe: 12, ipad: 9, other: 4, paper: 6 };
-    var box = document.getElementById('pollOpts');
-    var tot = document.getElementById('pollTot');
-    if (!box) return;
-    var dm = /[?&]polldemo=(\w+)/.exec(location.search);
-    var demoMode = dm ? dm[1] : null;
-    var voted = null;
-    try { voted = localStorage.getItem('ct_poll_plan_on'); } catch (e) {}
-    var counts = null;
-    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'remarkable'; }
-
-    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
-
-    function render() {
-      box.innerHTML = '';
-      if (!voted || !counts) {
-        OPTIONS.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
-          b.addEventListener('click', function () { vote(o[0]); });
-          box.appendChild(b);
-        });
-        tot.textContent = counts ? (total() + ' votes so far — tap yours') : '';
-        return;
-      }
-      var t = total();
-      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
-        var n = counts[o[0]] || 0;
-        var pct = t ? Math.round(n * 100 / t) : 0;
-        var row = document.createElement('div');
-        row.className = 'row' + (o[0] === voted ? ' mine' : '');
-        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
-        row.querySelector('.fill').style.width = pct + '%';
-        row.querySelector('b').textContent = o[1];
-        if (o[0] === voted) {
-          var pick = document.createElement('div');
-          pick.className = 'pick'; pick.textContent = 'Your pick';
-          row.querySelector('.nm').appendChild(pick);
-        }
-        row.querySelector('span').textContent = pct + '% · ' + n;
-        box.appendChild(row);
-      });
-      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
-    }
-
-    function load() {
-      if (demoMode) { render(); return; }
-      var done = 0; var acc = {};
-      OPTIONS.forEach(function (o) {
-        fetch(NS + '/get/corystemplates-poll/' + o[0]).then(function (r) { return r.json(); })
-          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
-          .catch(function () { acc[o[0]] = 0; })
-          .then(function () {
-            if (++done === OPTIONS.length) {
-              // Never let a slow tally load erase a vote cast while it loaded.
-              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
-              counts = acc; render();
-            }
-          });
-      });
-    }
-
-    function sendHit(key, tries) {
-      fetch(NS + '/hit/corystemplates-poll/' + key).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && typeof j.value === 'number') {
-            try { localStorage.removeItem('ct_poll_pending'); } catch (e) {}
-            if (counts) { counts[key] = j.value; render(); }
-          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
-        })
-        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
-    }
-
-    function vote(key) {
-      voted = key;
-      try { localStorage.setItem('ct_poll_plan_on', key); } catch (e) {}
-      siteEvent('poll-vote-' + key, 'Poll Vote: ' + key);
-      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
-      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
-      counts[key] = (counts[key] || 0) + 1;
-      render();
-      try { localStorage.setItem('ct_poll_pending', key); } catch (e) {}
-      sendHit(key, 3);
-    }
-
-    render();
-    load();
-    // If an earlier vote never reached the counter, send it again now.
-    try {
-      var pending = localStorage.getItem('ct_poll_pending');
-      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
-    } catch (e) {}
-  })();
-
-  // Poll 2: "Would you want your planner as a printed book?" Same counter
-  // service, its own namespace; votes also land on the site tracker as backup.
-  // ?printdemo=buttons / ?printdemo=results render sample numbers for previews.
-  (function () {
-    var NS = 'https://abacus.jasoncameron.dev';
-    var OPTIONS = [
-      ['yes', 'Yes — a real book, please'],
-      ['maybe', 'Maybe — depends on the price'],
-      ['no', 'No — digital is fine for me']
-    ];
-    var DEMO = { yes: 14, maybe: 9, no: 3 };
-    var box = document.getElementById('printPollOpts');
-    var tot = document.getElementById('printPollTot');
-    if (!box) return;
-    var dm = /[?&]printdemo=(\w+)/.exec(location.search);
-    var demoMode = dm ? dm[1] : null;
-    var voted = null;
-    try { voted = localStorage.getItem('ct_poll_print_book'); } catch (e) {}
-    var counts = null;
-    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'yes'; }
-
-    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
-
-    function render() {
-      box.innerHTML = '';
-      if (!voted || !counts) {
-        OPTIONS.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
-          b.addEventListener('click', function () { vote(o[0]); });
-          box.appendChild(b);
-        });
-        tot.textContent = counts ? (total() + ' votes so far — tap yours') : '';
-        return;
-      }
-      var t = total();
-      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
-        var n = counts[o[0]] || 0;
-        var pct = t ? Math.round(n * 100 / t) : 0;
-        var row = document.createElement('div');
-        row.className = 'row' + (o[0] === voted ? ' mine' : '');
-        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
-        row.querySelector('.fill').style.width = pct + '%';
-        row.querySelector('b').textContent = o[1];
-        if (o[0] === voted) {
-          var pick = document.createElement('div');
-          pick.className = 'pick'; pick.textContent = 'Your pick';
-          row.querySelector('.nm').appendChild(pick);
-        }
-        row.querySelector('span').textContent = pct + '% · ' + n;
-        box.appendChild(row);
-      });
-      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
-    }
-
-    function load() {
-      if (demoMode) { render(); return; }
-      var done = 0; var acc = {};
-      OPTIONS.forEach(function (o) {
-        fetch(NS + '/get/corystemplates-print-poll/' + o[0]).then(function (r) { return r.json(); })
-          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
-          .catch(function () { acc[o[0]] = 0; })
-          .then(function () {
-            if (++done === OPTIONS.length) {
-              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
-              counts = acc; render();
-            }
-          });
-      });
-    }
-
-    function sendHit(key, tries) {
-      fetch(NS + '/hit/corystemplates-print-poll/' + key).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && typeof j.value === 'number') {
-            try { localStorage.removeItem('ct_poll_print_pending'); } catch (e) {}
-            if (counts) { counts[key] = j.value; render(); }
-          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
-        })
-        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
-    }
-
-    function vote(key) {
-      voted = key;
-      try { localStorage.setItem('ct_poll_print_book', key); } catch (e) {}
-      siteEvent('print-poll-vote-' + key, 'Print Poll Vote: ' + key);
-      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
-      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
-      counts[key] = (counts[key] || 0) + 1;
-      render();
-      try { localStorage.setItem('ct_poll_print_pending', key); } catch (e) {}
-      sendHit(key, 3);
-    }
-
-    render();
-    load();
-    try {
-      var pending = localStorage.getItem('ct_poll_print_pending');
-      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
-    } catch (e) {}
-  })();
-
-
-
-  // Poll 3: "Waiting on the Mac version?" Same counter service, its own
-  // namespace; votes also land on the site tracker as backup.
-  // ?macdemo=buttons / ?macdemo=results render sample numbers for previews.
-  (function () {
-    var NS = 'https://abacus.jasoncameron.dev';
-    var OPTIONS = [
-      ['yes', 'Yes \u2014 I want it'],
-      ['windows', 'I\u2019m on Windows'],
-      ['free', 'The free builder is enough for me']
-    ];
-    var DEMO = { yes: 12, windows: 5, free: 3 };
-    var box = document.getElementById('macPollOpts');
-    var tot = document.getElementById('macPollTot');
-    if (!box) return;
-    var dm = /[?&]macdemo=(\w+)/.exec(location.search);
-    var demoMode = dm ? dm[1] : null;
-    var voted = null;
-    try { voted = localStorage.getItem('ct_poll_mac_version'); } catch (e) {}
-    var counts = null;
-    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'yes'; }
-
-    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
-
-    function render() {
-      box.innerHTML = '';
-      if (!voted || !counts) {
-        OPTIONS.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
-          b.addEventListener('click', function () { vote(o[0]); });
-          box.appendChild(b);
-        });
-        tot.textContent = counts ? (total() + ' votes so far \u2014 tap yours') : '';
-        return;
-      }
-      var t = total();
-      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
-        var n = counts[o[0]] || 0;
-        var pct = t ? Math.round(n * 100 / t) : 0;
-        var row = document.createElement('div');
-        row.className = 'row' + (o[0] === voted ? ' mine' : '');
-        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
-        row.querySelector('.fill').style.width = pct + '%';
-        row.querySelector('b').textContent = o[1];
-        if (o[0] === voted) {
-          var pick = document.createElement('div');
-          pick.className = 'pick'; pick.textContent = 'Your pick';
-          row.querySelector('.nm').appendChild(pick);
-        }
-        row.querySelector('span').textContent = pct + '% \u00b7 ' + n;
-        box.appendChild(row);
-      });
-      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
-    }
-
-    function load() {
-      if (demoMode) { render(); return; }
-      var done = 0; var acc = {};
-      OPTIONS.forEach(function (o) {
-        fetch(NS + '/get/corystemplates-mac-poll/' + o[0]).then(function (r) { return r.json(); })
-          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
-          .catch(function () { acc[o[0]] = 0; })
-          .then(function () {
-            if (++done === OPTIONS.length) {
-              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
-              counts = acc; render();
-            }
-          });
-      });
-    }
-
-    function sendHit(key, tries) {
-      fetch(NS + '/hit/corystemplates-mac-poll/' + key).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && typeof j.value === 'number') {
-            try { localStorage.removeItem('ct_poll_mac_pending'); } catch (e) {}
-            if (counts) { counts[key] = j.value; render(); }
-          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
-        })
-        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
-    }
-
-    function vote(key) {
-      voted = key;
-      try { localStorage.setItem('ct_poll_mac_version', key); } catch (e) {}
-      siteEvent('mac-poll-vote-' + key, 'Mac Poll Vote: ' + key);
-      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
-      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
-      counts[key] = (counts[key] || 0) + 1;
-      render();
-      try { localStorage.setItem('ct_poll_mac_pending', key); } catch (e) {}
-      sendHit(key, 3);
-    }
-
-    render();
-    load();
-    try {
-      var pending = localStorage.getItem('ct_poll_mac_pending');
-      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
-    } catch (e) {}
-  })();
-
-
-  // Poll 5: "What should BLOC build next?" Same counter service, its own
-  // namespace; votes also land on the site tracker as backup.
-  // ?nextdemo=buttons / ?nextdemo=results render sample numbers for previews.
-  (function () {
-    var NS = 'https://abacus.jasoncameron.dev';
-    var OPTIONS = [
-      ['assist', 'Habit trackers with days you choose'],
-      ['book', 'BLOC Book \u2014 planners that come alive on a tablet'],
-      ['templates', 'More templates and kits'],
-      ['other', 'Something else']
-    ];
-    var DEMO = { assist: 18, book: 11, templates: 7, other: 2 };
-    var box = document.getElementById('nextPollOpts');
-    var tot = document.getElementById('nextPollTot');
-    if (!box) return;
-    var dm = /[?&]nextdemo=(\w+)/.exec(location.search);
-    var demoMode = dm ? dm[1] : null;
-    var voted = null;
-    try { voted = localStorage.getItem('ct_poll_next_update'); } catch (e) {}
-    var counts = null;
-    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'assist'; }
-
-    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
-
-    function render() {
-      box.innerHTML = '';
-      if (!voted || !counts) {
-        OPTIONS.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
-          b.addEventListener('click', function () { vote(o[0]); });
-          box.appendChild(b);
-        });
-        tot.textContent = counts ? (total() + ' votes so far \u2014 tap yours') : '';
-        return;
-      }
-      var t = total();
-      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
-        var n = counts[o[0]] || 0;
-        var pct = t ? Math.round(n * 100 / t) : 0;
-        var row = document.createElement('div');
-        row.className = 'row' + (o[0] === voted ? ' mine' : '');
-        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
-        row.querySelector('.fill').style.width = pct + '%';
-        row.querySelector('b').textContent = o[1];
-        if (o[0] === voted) {
-          var pick = document.createElement('div');
-          pick.className = 'pick'; pick.textContent = 'Your pick';
-          row.querySelector('.nm').appendChild(pick);
-        }
-        row.querySelector('span').textContent = pct + '% \u00b7 ' + n;
-        box.appendChild(row);
-      });
-      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
-    }
-
-    function load() {
-      if (demoMode) { render(); return; }
-      var done = 0; var acc = {};
-      OPTIONS.forEach(function (o) {
-        fetch(NS + '/get/corystemplates-next-poll/' + o[0]).then(function (r) { return r.json(); })
-          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
-          .catch(function () { acc[o[0]] = 0; })
-          .then(function () {
-            if (++done === OPTIONS.length) {
-              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
-              counts = acc; render();
-            }
-          });
-      });
-    }
-
-    function sendHit(key, tries) {
-      fetch(NS + '/hit/corystemplates-next-poll/' + key).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && typeof j.value === 'number') {
-            try { localStorage.removeItem('ct_poll_next_pending'); } catch (e) {}
-            if (counts) { counts[key] = j.value; render(); }
-          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
-        })
-        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
-    }
-
-    function vote(key) {
-      voted = key;
-      try { localStorage.setItem('ct_poll_next_update', key); } catch (e) {}
-      siteEvent('next-poll-vote-' + key, 'Next Poll Vote: ' + key);
-      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
-      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
-      counts[key] = (counts[key] || 0) + 1;
-      render();
-      try { localStorage.setItem('ct_poll_next_pending', key); } catch (e) {}
-      sendHit(key, 3);
-    }
-
-    render();
-    load();
-    try {
-      var pending = localStorage.getItem('ct_poll_next_pending');
-      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
-    } catch (e) {}
-  })();
-
-
-  // Poll 4: "Waiting on the iPad version?" Same counter service, its own
-  // namespace; votes also land on the site tracker as backup.
-  // ?ipaddemo=buttons / ?ipaddemo=results render sample numbers for previews.
-  (function () {
-    var NS = 'https://abacus.jasoncameron.dev';
-    var OPTIONS = [
-      ['yes', 'Yes \u2014 I want it'],
-      ['pdfs', 'PDFs on my tablet are fine'],
-      ['noipad', 'I don\u2019t use an iPad']
-    ];
-    var DEMO = { yes: 10, pdfs: 6, noipad: 4 };
-    var box = document.getElementById('ipadPollOpts');
-    var tot = document.getElementById('ipadPollTot');
-    if (!box) return;
-    var dm = /[?&]ipaddemo=(\w+)/.exec(location.search);
-    var demoMode = dm ? dm[1] : null;
-    var voted = null;
-    try { voted = localStorage.getItem('ct_poll_ipad_version'); } catch (e) {}
-    var counts = null;
-    if (demoMode) { counts = DEMO; voted = (demoMode === 'buttons') ? null : 'yes'; }
-
-    function total() { return OPTIONS.reduce(function (s, o) { return s + (counts[o[0]] || 0); }, 0); }
-
-    function render() {
-      box.innerHTML = '';
-      if (!voted || !counts) {
-        OPTIONS.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'opt'; b.type = 'button'; b.textContent = o[1];
-          b.addEventListener('click', function () { vote(o[0]); });
-          box.appendChild(b);
-        });
-        tot.textContent = counts ? (total() + ' votes so far \u2014 tap yours') : '';
-        return;
-      }
-      var t = total();
-      OPTIONS.slice().sort(function (a, b) { return (counts[b[0]] || 0) - (counts[a[0]] || 0); }).forEach(function (o) {
-        var n = counts[o[0]] || 0;
-        var pct = t ? Math.round(n * 100 / t) : 0;
-        var row = document.createElement('div');
-        row.className = 'row' + (o[0] === voted ? ' mine' : '');
-        row.innerHTML = '<div class="fill"></div><div class="lbl"><div class="nm"><b></b></div><span></span></div>';
-        row.querySelector('.fill').style.width = pct + '%';
-        row.querySelector('b').textContent = o[1];
-        if (o[0] === voted) {
-          var pick = document.createElement('div');
-          pick.className = 'pick'; pick.textContent = 'Your pick';
-          row.querySelector('.nm').appendChild(pick);
-        }
-        row.querySelector('span').textContent = pct + '% \u00b7 ' + n;
-        box.appendChild(row);
-      });
-      tot.textContent = t + (t === 1 ? ' vote' : ' votes') + ' so far';
-    }
-
-    function load() {
-      if (demoMode) { render(); return; }
-      var done = 0; var acc = {};
-      OPTIONS.forEach(function (o) {
-        fetch(NS + '/get/corystemplates-ipad-poll/' + o[0]).then(function (r) { return r.json(); })
-          .then(function (j) { acc[o[0]] = (j && typeof j.value === 'number') ? j.value : 0; })
-          .catch(function () { acc[o[0]] = 0; })
-          .then(function () {
-            if (++done === OPTIONS.length) {
-              if (voted && counts) { OPTIONS.forEach(function (o) { acc[o[0]] = Math.max(acc[o[0]] || 0, counts[o[0]] || 0); }); }
-              counts = acc; render();
-            }
-          });
-      });
-    }
-
-    function sendHit(key, tries) {
-      fetch(NS + '/hit/corystemplates-ipad-poll/' + key).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && typeof j.value === 'number') {
-            try { localStorage.removeItem('ct_poll_ipad_pending'); } catch (e) {}
-            if (counts) { counts[key] = j.value; render(); }
-          } else if (tries > 0) { setTimeout(function () { sendHit(key, tries - 1); }, 1500); }
-        })
-        .catch(function () { if (tries > 0) setTimeout(function () { sendHit(key, tries - 1); }, 1500); });
-    }
-
-    function vote(key) {
-      voted = key;
-      try { localStorage.setItem('ct_poll_ipad_version', key); } catch (e) {}
-      siteEvent('ipad-poll-vote-' + key, 'iPad Poll Vote: ' + key);
-      if (!counts) { counts = {}; OPTIONS.forEach(function (o) { counts[o[0]] = 0; }); }
-      if (demoMode) { counts = Object.assign({}, DEMO); counts[key]++; render(); return; }
-      counts[key] = (counts[key] || 0) + 1;
-      render();
-      try { localStorage.setItem('ct_poll_ipad_pending', key); } catch (e) {}
-      sendHit(key, 3);
-    }
-
-    render();
-    load();
-    try {
-      var pending = localStorage.getItem('ct_poll_ipad_pending');
-      if (pending && pending === voted && !demoMode) sendHit(pending, 2);
-    } catch (e) {}
-  })();
 
   // YouTube lesson cards — swap the thumbnail for the player on click.
   document.querySelectorAll('.yt .thumb').forEach(function (b) {
@@ -2004,6 +1471,20 @@
     openFromHash();
   })();
 </script>
+<aside class="manual-dock" aria-label="Manuals">
+  <div class="md-k">The Manuals</div>
+  <a class="md-item" href="BLOC-Planner-Manual.pdf" download>
+    <img src="manual-planner-cover.jpg" alt="BLOC Planner Manual cover">
+    <span class="md-name">BLOC Planner Manual</span>
+    <span class="md-get">Download PDF</span>
+  </a>
+  <a class="md-item" href="BLOC-Book-Manual.pdf" download>
+    <img src="manual-book-cover.jpg" alt="BLOC Book Manual cover">
+    <span class="md-name">BLOC Book Manual</span>
+    <span class="md-get">Download PDF</span>
+  </a>
+  <p class="md-trial">BLOC Book is free to download. 30 days of writing free, then a one time $15.99 unlock. No subscription.</p>
+</aside>
 </body>
 </html>
 <!-- Redeploy trigger: BLOC Book live wording, Dec 23 2026 -->
