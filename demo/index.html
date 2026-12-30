@@ -85,12 +85,16 @@
     /* Table internal splitter hover */
     .col-splitter:hover, .col-splitter.active { background-color: #0284c7 !important; }
     .row-splitter:hover, .row-splitter.active { background-color: #0284c7 !important; }
+  
+    /* Restyle additions, Dec 30: shelf chips, inspector cards */
+    .shelf-book { font-size: 11px; line-height: 1.35; color: #94a3b8; background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.28); padding: 2px 7px; border-radius: 999px; opacity: 0.72; cursor: default; white-space: nowrap; }
+    #inspectorContent > div { background: rgba(30,41,59,0.55); border: 1px solid #334155; border-radius: 12px; padding: 12px; }
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col">
 
   <!-- TOP STUDIO TOOLBAR -->
-  <header class="min-h-14 bg-slate-900 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-1.5 shrink-0 z-30">
+  <header class="min-h-11 bg-slate-900 border-b border-slate-800 px-2.5 sm:px-3 py-1 flex items-center justify-between gap-1.5 shrink-0 z-30">
     <!-- Brand + Document Title -->
     <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
       <div class="flex items-center gap-2 shrink-0">
@@ -109,7 +113,7 @@
         <div id="newProjectMenu" class="hidden absolute left-0 mt-1.5 w-72 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl p-1.5 z-50 text-xs">
           <button onclick="startBlankProject()" class="w-full text-left px-2.5 py-2 rounded-md hover:bg-slate-800 text-slate-100 flex flex-col">
             <span class="font-semibold text-sky-400">Start from scratch</span>
-            <span class="text-[11px] text-slate-400">One empty page — add your own boxes</span>
+            <span class="text-[11px] text-slate-400">One empty page — add your own widgets</span>
           </button>
           <button onclick="openWizardModal(); closeAllMenus();" class="w-full text-left px-2.5 py-2 rounded-md hover:bg-slate-800 text-slate-100 flex flex-col">
             <span class="font-semibold text-indigo-400">Build a planner for me…</span>
@@ -174,6 +178,8 @@
 
     <!-- Center Quick Controls -->
     <div class="flex items-center gap-1 shrink-0">
+      <span id="progressReadout" class="hidden md:inline-block text-[11px] font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-md px-2 py-1.5 whitespace-nowrap" title="Pages made and working links in this project"></span>
+
       <!-- Undo / Redo Buttons -->
       <div class="flex items-center bg-slate-800 rounded-md border border-slate-700 overflow-hidden shrink-0">
         <button id="undoBtn" onclick="undoAction()" disabled
@@ -266,7 +272,7 @@
         </button>
         <button onclick="closeAllMenus(); openMyTemplates()" class="w-full text-left px-2.5 py-2 rounded-md hover:bg-slate-800 text-slate-100 flex flex-col">
           <span class="font-semibold text-emerald-300">My Templates</span>
-          <span class="text-[11px] text-slate-400">Pages, planners and boxes you saved, in folders</span>
+          <span class="text-[11px] text-slate-400">Pages, planners and widgets you saved, in folders</span>
         </button>
         <button onclick="closeAllMenus(); openRestyleModal()" class="w-full text-left px-2.5 py-2 rounded-md hover:bg-slate-800 text-slate-100 flex flex-col">
           <span class="font-semibold text-violet-300">Restyle the whole planner</span>
@@ -328,10 +334,11 @@
     <!-- LEFT SIDEBAR: PAGES + WIDGETS + STICKERS -->
     <aside class="w-64 lg:w-72 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 z-20">
       <!-- Sidebar Tabs -->
-      <div class="grid grid-cols-3 border-b border-slate-800 bg-slate-950/40 text-xs font-medium">
+      <div class="grid grid-cols-4 border-b border-slate-800 bg-slate-950/40 text-xs font-medium">
         <button data-side-tab="widgets" class="side-tab-btn py-2.5 text-sky-400 border-b-2 border-sky-500 bg-slate-900/60">Widgets</button>
         <button data-side-tab="pages" class="side-tab-btn py-2.5 text-slate-400 hover:text-slate-200 border-b-2 border-transparent">Pages (<span id="pageCountBadge">1</span>)</button>
         <button data-side-tab="stickers" class="side-tab-btn py-2.5 text-slate-400 hover:text-slate-200 border-b-2 border-transparent">Symbols</button>
+        <button data-side-tab="shelf" class="side-tab-btn py-2.5 text-slate-400 hover:text-slate-200 border-b-2 border-transparent">Shelf</button>
       </div>
 
       <!-- TAB 1: WIDGET LIBRARY -->
@@ -510,6 +517,7 @@
           </div>
         </div>
         <div id="pagesListContainer" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></div>
+        <div class="p-2.5 border-t border-slate-800"><button onclick="startFreshProject()" class="w-full py-1.5 px-2 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition">Start fresh<span class="block text-[10px] text-slate-500 mt-0.5">Clears the work saved in this browser</span></button></div>
       </div>
 
       <!-- (widget packs are appended to the Widgets tab by features.js) -->
@@ -520,6 +528,34 @@
         <div id="stickerGrid" class="grid grid-cols-3 gap-2"></div>
       </div>
 
+    
+      <!-- TAB 4: THE BOOK SHELF (display only) -->
+      <div id="tab-shelf" class="side-tab-pane hidden flex-1 overflow-y-auto p-3 space-y-2.5">
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-3">
+          <div class="text-xs font-semibold text-white">The book shelf</div>
+          <p class="text-[11px] text-slate-400 leading-snug mt-1">Every book below lives in the BLOC Planner app. Pick a book there and it builds itself, ready to write in. This shelf is here so you can see what the app holds.</p>
+        </div>
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Planners</span><span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-400">In the app</span></div>
+          <div class="flex flex-wrap gap-1"><span class="shelf-book">Full planner wizard</span><span class="shelf-book">Daily planner</span><span class="shelf-book">Weekly planner</span><span class="shelf-book">Monthly planner</span><span class="shelf-book">Work planner</span><span class="shelf-book">Teacher planner</span><span class="shelf-book">Student planner</span><span class="shelf-book">Lesson planner</span><span class="shelf-book">Project planner</span><span class="shelf-book">Meeting planner</span><span class="shelf-book">Appointment book</span><span class="shelf-book">Shift planner</span><span class="shelf-book">Content planner for social media</span><span class="shelf-book">Blog planner</span><span class="shelf-book">Video planner</span><span class="shelf-book">Wedding planner</span><span class="shelf-book">Event planner</span><span class="shelf-book">Travel planner</span><span class="shelf-book">Moving planner</span><span class="shelf-book">Renovation planner</span><span class="shelf-book">Holiday planner</span><span class="shelf-book">Homeschool planner</span><span class="shelf-book">Seller planner</span><span class="shelf-book">Small business planner</span></div>
+        </div>
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Journals</span><span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-400">In the app</span></div>
+          <div class="flex flex-wrap gap-1"><span class="shelf-book">Daily journal</span><span class="shelf-book">Gratitude journal</span><span class="shelf-book">Prayer journal</span><span class="shelf-book">Dream journal</span><span class="shelf-book">Reading journal</span><span class="shelf-book">Writing journal</span><span class="shelf-book">Novel planner</span><span class="shelf-book">Poetry journal</span><span class="shelf-book">Morning pages journal</span><span class="shelf-book">Mood journal</span><span class="shelf-book">Pregnancy journal</span><span class="shelf-book">Baby first year book</span><span class="shelf-book">School memory book</span><span class="shelf-book">Travel journal</span><span class="shelf-book">Garden journal</span><span class="shelf-book">Food journal</span><span class="shelf-book">Tasting journal</span><span class="shelf-book">Fishing journal</span><span class="shelf-book">Bird watching journal</span><span class="shelf-book">Pet journal</span></div>
+        </div>
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Trackers</span><span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-400">In the app</span></div>
+          <div class="flex flex-wrap gap-1"><span class="shelf-book">Habit tracker</span><span class="shelf-book">Workout tracker</span><span class="shelf-book">Weight tracker</span><span class="shelf-book">Food tracker</span><span class="shelf-book">Water tracker</span><span class="shelf-book">Sleep tracker</span><span class="shelf-book">Mood tracker</span><span class="shelf-book">Symptom tracker</span><span class="shelf-book">Medication tracker</span><span class="shelf-book">Blood pressure log</span><span class="shelf-book">Blood sugar log</span><span class="shelf-book">Pain tracker</span><span class="shelf-book">Cycle tracker</span><span class="shelf-book">Study tracker</span><span class="shelf-book">Reading tracker</span><span class="shelf-book">Savings tracker</span><span class="shelf-book">Debt payoff tracker</span><span class="shelf-book">Bill tracker</span><span class="shelf-book">Subscription tracker</span><span class="shelf-book">Chore tracker</span><span class="shelf-book">Homework tracker</span><span class="shelf-book">Music practice tracker</span><span class="shelf-book">Mileage tracker</span><span class="shelf-book">Screen time tracker</span></div>
+        </div>
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Log Books</span><span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-400">In the app</span></div>
+          <div class="flex flex-wrap gap-1"><span class="shelf-book">Work log</span><span class="shelf-book">Time log</span><span class="shelf-book">Mileage log</span><span class="shelf-book">Vehicle maintenance log</span><span class="shelf-book">Home maintenance log</span><span class="shelf-book">Inventory log</span><span class="shelf-book">Guest book</span><span class="shelf-book">Call log</span><span class="shelf-book">Delivery log</span><span class="shelf-book">Pet care log</span><span class="shelf-book">Baby feeding log</span><span class="shelf-book">Daycare daily log</span><span class="shelf-book">Babysitter log</span><span class="shelf-book">Equipment log</span><span class="shelf-book">Safety check log</span><span class="shelf-book">Training log</span><span class="shelf-book">Password log</span></div>
+        </div>
+        <div class="rounded-lg bg-slate-800/60 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Notebooks and Records</span><span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-400">In the app</span></div>
+          <div class="flex flex-wrap gap-1"><span class="shelf-book">Lined notebook</span><span class="shelf-book">Dotted notebook</span><span class="shelf-book">Grid notebook</span><span class="shelf-book">Cornell notebook</span><span class="shelf-book">Meeting notebook</span><span class="shelf-book">Recipe book</span><span class="shelf-book">Meal planner book</span><span class="shelf-book">Pantry and grocery book</span><span class="shelf-book">Home record book</span><span class="shelf-book">Family record book</span><span class="shelf-book">Medical record book</span><span class="shelf-book">Pet record book</span><span class="shelf-book">Car record book</span><span class="shelf-book">Address book</span><span class="shelf-book">Birthday book</span><span class="shelf-book">Budget book</span><span class="shelf-book">Client record book</span><span class="shelf-book">Order log book</span><span class="shelf-book">Grade book</span><span class="shelf-book">Attendance book</span><span class="shelf-book">Emergency info book</span><span class="shelf-book">Legacy book</span></div>
+        </div>
+      </div>
     </aside>
 
     <!-- CENTER WORKSPACE: FREEFORM CANVAS -->
@@ -570,7 +606,7 @@
       <!-- Bottom Status Hints -->
       <div class="h-7 bg-slate-900/90 border-t border-slate-800 px-3 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
         <div class="flex items-center gap-3 truncate">
-          <span class="hint-desktop">Drag boxes to move them • <strong class="text-slate-300">Page Up/Down</strong> flips pages • <strong class="text-slate-300">Arrow keys</strong> nudge • <strong class="text-slate-300">Del</strong> removes</span><span class="hint-touch">Drag to move • dots resize • pinch zooms • swipe flips pages</span>
+          <span class="hint-desktop">Drag widgets to move them • <strong class="text-slate-300">Page Up/Down</strong> flips pages • <strong class="text-slate-300">Arrow keys</strong> nudge • <strong class="text-slate-300">Del</strong> removes</span><span class="hint-touch">Drag to move • dots resize • pinch zooms • swipe flips pages</span>
         </div>
         <div id="cursorCoordsLabel" class="font-mono-code text-slate-400 shrink-0">768 × 1024 px</div>
       </div>
@@ -733,7 +769,7 @@
       </div>
       <div class="flex border-b border-slate-800 text-xs shrink-0" id="guideTabs">
         <button data-guide-tab="start" class="guide-tab px-4 py-2.5 border-b-2 border-sky-500 text-sky-400 font-semibold">Quick start</button>
-        <button data-guide-tab="boxes" class="guide-tab px-4 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200">What each box does</button>
+        <button data-guide-tab="boxes" class="guide-tab px-4 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200">What each widget does</button>
         <button data-guide-tab="export" class="guide-tab px-4 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200">Tablet &amp; printing</button>
         <button data-guide-tab="keys" class="guide-tab px-4 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200">Tips &amp; shortcuts</button>
       </div>
@@ -743,7 +779,7 @@
           <ol class="list-decimal pl-5 space-y-2">
             <li><strong>Get a planner going.</strong> Click <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-xs">Build a Planner</span> for a full year, month or week with every page made and linked. Or click <strong>New</strong> → <em>Start from scratch</em> for an empty page.</li>
             <li><strong>Pick your page size.</strong> With nothing selected, the right-hand panel shows <em>Page Properties</em> — choose iPad, Letter, A4 or your e-ink tablet under <em>Page size</em>.</li>
-            <li><strong>Add boxes.</strong> Click anything in the left list (Notes, To-Do List, Habit Tracker…) and it lands on the page. Drag it to move it; drag the small blue squares to resize it.</li>
+            <li><strong>Add widgets.</strong> Click anything in the left list (Notes, To-Do List, Habit Tracker…) and it lands on the page. Drag it to move it; drag the small blue squares to resize it.</li>
             <li><strong>Change a box.</strong> Click it, then use the right-hand panel: title, colors, number of lines, and where it links to.</li>
             <li><strong>Add pages.</strong> Use <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-xs">+ Page</span>. The <em>Pages</em> tab on the left lists them all; use ↑ ↓ to reorder.</li>
             <li><strong>Check your links.</strong> Turn on <em>Test Links</em> and click buttons and dates — it jumps just like the finished PDF will.</li>
@@ -790,7 +826,7 @@
             <li>Arrow keys nudge the selected box (hold <kbd class="px-1.5 rounded bg-slate-800 border border-slate-700">Shift</kbd> to move faster)</li>
             <li><kbd class="px-1.5 rounded bg-slate-800 border border-slate-700">Page Up</kbd> / <kbd class="px-1.5 rounded bg-slate-800 border border-slate-700">Page Down</kbd> previous / next page</li>
           </ul>
-          <p><strong>Snap</strong> lines boxes up neatly with each other and the page edges. Turn it off for free placement.</p>
+          <p><strong>Snap</strong> lines widgets up neatly with each other and the page edges. Turn it off for free placement.</p>
           <p>Changing the page size later scales every page to fit — but it is easiest to pick it first.</p>
           <p>Starting something new? You'll be asked if you want to save a copy of your current planner first.</p>
         </section>
@@ -811,6 +847,14 @@
       <div class="mt-5 space-y-2">
         <button id="welcomeBuildBtn" onclick="closeWelcome('build')" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Build my first planner</button>
         <button id="welcomeStartersBtn" onclick="closeWelcome('starters')" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Start from one of Cory's templates</button>
+        <div class="pt-3 mt-1 border-t border-slate-800">
+          <p class="text-[11px] text-slate-400 mb-2">Or start with one ready made page:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="loadQuickStarter('month'); closeWelcome('skip');" class="py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold">Planner month</button>
+            <button onclick="loadQuickStarter('journal'); closeWelcome('skip');" class="py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold">Journal</button>
+            <button onclick="loadQuickStarter('tracker'); closeWelcome('skip');" class="py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold">Tracker</button>
+          </div>
+        </div>
         <button id="welcomeGuideBtn" onclick="closeWelcome('guide')" class="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium">Show me how it works (2 minutes)</button>
         <button id="welcomeSkipBtn" onclick="closeWelcome('skip')" class="w-full py-2 text-slate-400 hover:text-slate-200">I'll look around first</button>
       </div>
@@ -828,7 +872,7 @@
       <div class="flex items-center justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-800">
         <div>
           <h2 class="text-lg font-semibold text-white">Cory's Starter Templates</h2>
-          <p class="text-[11px] text-slate-400">Each opens as a new planner with every page and link ready. Add your own boxes on top, change the page size, then export your PDF.</p>
+          <p class="text-[11px] text-slate-400">Each opens as a new planner with every page and link ready. Add your own widgets on top, change the page size, then export your PDF.</p>
         </div>
         <button onclick="closeStartersModal()" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300" title="Close (Esc)">✕</button>
       </div>
@@ -2941,7 +2985,7 @@ function renderInspector() {
         ${page.bgPdf ? `
           <div class="rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-2.5">
             <div class="text-emerald-300 font-semibold">Template page</div>
-            <p class="text-[11px] text-slate-300 mt-1">From “${escapeHtml(page.bgPdf.title || 'Starter template')}”, page ${(page.bgPdf.page | 0) + 1}. The design is locked as the background and its ${(page.bgPdf.links || []).length} link${(page.bgPdf.links || []).length === 1 ? '' : 's'} work in the PDF. Add your own boxes on top.</p>
+            <p class="text-[11px] text-slate-300 mt-1">From “${escapeHtml(page.bgPdf.title || 'Starter template')}”, page ${(page.bgPdf.page | 0) + 1}. The design is locked as the background and its ${(page.bgPdf.links || []).length} link${(page.bgPdf.links || []).length === 1 ? '' : 's'} work in the PDF. Add your own widgets on top.</p>
             <button onclick="removeTemplateBackground()" class="mt-2 py-1 px-2 rounded bg-slate-700 hover:bg-rose-600 text-slate-200 text-[11px]">Remove template background</button>
           </div>` : ''}
 
@@ -3129,7 +3173,7 @@ function renderInspector() {
       <div>
         <label class="block text-slate-400 mb-1">Check Style</label>
         <select onchange="updateWidgetProp('shape', this.value)" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100">
-          <option value="square" ${w.shape === 'square' ? 'selected' : ''}>Square Box</option>
+          <option value="square" ${w.shape === 'square' ? 'selected' : ''}>Square Widget</option>
           <option value="circle" ${w.shape === 'circle' ? 'selected' : ''}>Circle Bullet</option>
         </select>
       </div>
@@ -5528,5 +5572,156 @@ window.addEventListener('DOMContentLoaded', () => {
   })();
 </script>
 <script src="ios-touch.js"></script>
+
+<script>
+/* Restyle additions, Dec 30: quick starters, progress readout, start fresh */
+function gcCountWorkingLinks() {
+  var n = 0;
+  var ids = {};
+  appState.pages.forEach(function (p) { ids[p.id] = true; });
+  appState.pages.forEach(function (p, idx) {
+    (p.widgets || []).forEach(function (w) {
+      var t = w.targetPageId;
+      if (t === 'NAV_HOME') { if (appState.pages.length > 0) n += 1; }
+      else if (t === 'NAV_NEXT') { if (idx < appState.pages.length - 1) n += 1; }
+      else if (t === 'NAV_PREV') { if (idx > 0) n += 1; }
+      else if (t && ids[t]) { n += 1; }
+      if (w.type === 'index') {
+        try {
+          var r = resolveIndexEntries(w, p);
+          if (Array.isArray(r)) n += r.length;
+        } catch (e) { /* index count is a bonus, never a blocker */ }
+      }
+    });
+  });
+  return n;
+}
+function gcUpdateProgress() {
+  var el = document.getElementById('progressReadout');
+  if (!el) return;
+  var pc = appState.pages.length;
+  var lc = gcCountWorkingLinks();
+  el.textContent = pc + (pc === 1 ? ' page' : ' pages') + ' \u2022 ' + lc + (lc === 1 ? ' link' : ' links') + ' working';
+}
+(function () {
+  ['renderPagesList', 'renderCanvas'].forEach(function (fn) {
+    var orig = window[fn];
+    if (typeof orig === 'function') {
+      window[fn] = function () {
+        var r = orig.apply(this, arguments);
+        try { gcUpdateProgress(); } catch (e) {}
+        return r;
+      };
+    }
+  });
+})();
+function gcStarterPage(kind) {
+  var today = formatISO(new Date());
+  var dt = parseISODateLocal(today);
+  var page = { id: uid('page'), name: '', templateType: 'starter_' + kind, section: 'General', dateISO: today, bgColor: '#ffffff', bgImage: '', bgOpacity: 0.25, widgets: [] };
+  if (kind === 'month') {
+    var ml = dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    page.name = 'Planner Month';
+    page.section = 'Monthly';
+    page.widgets = [
+      createWidgetObject('navtab', { title: (ml + ' PLANNER').toUpperCase(), subtitle: 'Your month at a glance', x: 36, y: 32, width: 580, height: 56, fontSize: 16 }),
+      createWidgetObject('navtab', { title: '\u2302 Index', targetPageId: 'NAV_HOME', align: 'center', x: 628, y: 32, width: 104, height: 56, fontSize: 12 }),
+      createWidgetObject('calendar', { title: ml.toUpperCase(), year: dt.getFullYear(), month: dt.getMonth(), x: 36, y: 104, width: 696, height: 520, fontSize: 13 }),
+      createWidgetObject('priorities', { title: 'MONTH GOALS', count: 5, x: 36, y: 640, width: 338, height: 336 }),
+      createWidgetObject('checkboxes', { title: 'KEY DATES', rows: 8, x: 394, y: 640, width: 338, height: 336 })
+    ];
+  } else if (kind === 'journal') {
+    page.name = 'Journal Page';
+    page.section = 'General';
+    page.widgets = [
+      createWidgetObject('navtab', { title: 'DAILY JOURNAL', subtitle: formatReadableDate(today), x: 36, y: 32, width: 696, height: 56, fontSize: 16 }),
+      createWidgetObject('notes', { title: 'TODAY', pattern: 'ruled', x: 36, y: 104, width: 696, height: 560 }),
+      createWidgetObject('priorities', { title: 'GRATITUDE AND WINS', count: 3, x: 36, y: 680, width: 338, height: 296 }),
+      createWidgetObject('notes', { title: 'ONE LINE A DAY', pattern: 'dot', x: 394, y: 680, width: 338, height: 296 })
+    ];
+  } else {
+    page.name = 'Habit Tracker';
+    page.section = 'Reference';
+    page.widgets = [
+      createWidgetObject('navtab', { title: 'HABIT TRACKER', subtitle: 'One row for each habit, one column for each day', x: 36, y: 32, width: 696, height: 56, fontSize: 16 }),
+      createWidgetObject('habit', { title: '31 DAY HABIT TRACKER', days: 31, x: 36, y: 104, width: 696, height: 330 }),
+      createWidgetObject('logbook', { title: 'WEEKLY TOTALS', rows: 6, headers: ['Habit', 'Week 1', 'Week 2', 'Week 3', 'Week 4', 'Total'], colWidths: [0.3, 0.14, 0.14, 0.14, 0.14, 0.14], x: 36, y: 450, width: 696, height: 260 }),
+      createWidgetObject('notes', { title: 'NOTES AND ADJUSTMENTS', pattern: 'dot', x: 36, y: 726, width: 696, height: 250 })
+    ];
+  }
+  return page;
+}
+function gcApplyStartPreset() {
+  var s = document.getElementById('startPresetSelect');
+  var m = document.getElementById('pagePresetSelect');
+  if (s && m && s.value && s.value !== m.value) {
+    m.value = s.value;
+    m.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+function loadQuickStarter(kind) {
+  try { closeAllMenus(); } catch (e) {}
+  if (appState.pages.length > 0) pushUndoSnapshot();
+  if (kind === 'blank') {
+    var b = buildTypedPage('blank');
+    b.name = 'Page 1';
+    appState.title = 'Untitled Custom Template';
+    appState.pages = [b];
+  } else {
+    appState.title = kind === 'month' ? 'My Planner Month' : (kind === 'journal' ? 'My Journal' : 'My Habit Tracker');
+    appState.pages = [gcStarterPage(kind)];
+  }
+  var ti = document.getElementById('docTitleInput');
+  if (ti) ti.value = appState.title;
+  selectPage(appState.pages[0].id);
+  gcApplyStartPreset();
+  hideStartScreen();
+  var wm = document.getElementById('welcomeModal');
+  if (wm) { wm.classList.add('hidden'); wm.classList.remove('flex'); }
+  showToast('Your page is ready. Every widget on it can be moved, resized and restyled.');
+}
+function showStartScreen() {
+  var ss = document.getElementById('startScreen');
+  if (!ss) return;
+  ss.classList.remove('hidden');
+  ss.classList.add('flex');
+}
+function hideStartScreen() {
+  var ss = document.getElementById('startScreen');
+  if (!ss) return;
+  ss.classList.add('hidden');
+  ss.classList.remove('flex');
+}
+function startFreshProject() {
+  if (!window.confirm('Start fresh? This clears the work saved in this browser and opens a blank page.')) return;
+  try {
+    localStorage.removeItem(WORKBOOK_STORAGE_KEY);
+    if (typeof LEGACY_WORKBOOK_STORAGE_KEY !== 'undefined') localStorage.removeItem(LEGACY_WORKBOOK_STORAGE_KEY);
+  } catch (e) {}
+  if (appState.pages.length > 0) pushUndoSnapshot();
+  var b = buildTypedPage('blank');
+  b.name = 'Page 1';
+  appState.title = 'Untitled Custom Template';
+  appState.pages = [b];
+  var ti = document.getElementById('docTitleInput');
+  if (ti) ti.value = appState.title;
+  selectPage(b.id);
+  try { flushAutosaveNow(); } catch (e) {}
+  showToast('Started fresh. Your saved work in this browser was cleared.');
+  if (document.getElementById('startScreen')) showStartScreen();
+  else if (typeof openWelcome === 'function') openWelcome();
+}
+var gcHadSaveAtLoad = false;
+try { gcHadSaveAtLoad = !!localStorage.getItem(WORKBOOK_STORAGE_KEY); } catch (e) {}
+document.addEventListener('DOMContentLoaded', function () {
+  try { gcUpdateProgress(); } catch (e) {}
+  if (document.getElementById('startScreen') && !gcHadSaveAtLoad) {
+    try { closeExpressModal(); } catch (e) {}
+    try { closeWizardModal(); } catch (e) {}
+    setTimeout(function () { try { closeExpressModal(); } catch (e) {} try { closeWizardModal(); } catch (e) {} }, 1200);
+    showStartScreen();
+  }
+});
+</script>
 </body>
 </html>
